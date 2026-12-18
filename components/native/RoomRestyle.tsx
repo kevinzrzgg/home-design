@@ -85,16 +85,16 @@ export function RoomRestyle() {
       <ToolFrame id="room-restyle" label="Room restyle" state={state} error={state === "error" ? error : undefined}
       input={
         <div className="ss-stack" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
-          <Dropzone over={false} file={file ? <span>{file.name}</span> : undefined} choose={<PrimaryAction type="button" onClick={() => input.current?.click()}>Choose a photo</PrimaryAction>}>
+          <Dropzone over={false} file={<input ref={input} id="hdFile" data-tool-input="hdfile" type="file" accept="image/*" onChange={onChange} />} choose="Choose a photo">
             <p>Drop a photo of your room here, or choose one from your device. JPG, PNG or WebP, up to 15 MB. It never leaves your device.</p>
           </Dropzone>
-          <input ref={input} id="hdFile" type="file" accept="image/*" onChange={onChange} hidden />
+          {file ? <p role="status" aria-live="polite">Chosen: {file.name}</p> : null}
           <Field label="Design style" htmlFor="hdStyle">
-            <select id="hdStyle" value={style} onChange={(e) => setStyle(e.target.value as Style)}>
+            <select id="hdStyle" data-tool-input="hdstyle" value={style} onChange={(e) => setStyle(e.target.value as Style)}>
               {STYLES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </Field>
-          <PrimaryAction type="button" onClick={run} aria-disabled={!file || state === "working"}>Restyle my room</PrimaryAction>
+          <PrimaryAction type="button" onClick={run} data-tool-action="primary" aria-disabled={!file || state === "working"}>Restyle my room</PrimaryAction>
           {message ? <p role="status" aria-live="polite">{message}</p> : null}
         </div>
       }
