@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-18T09:56:03.354Z",
+  "assets": {
+    "/images/upload-example-room.png": {
+      "path": "/images/upload-example-room.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#d5c6ba",
+        "#d9cec3",
+        "#e3ddd7",
+        "#cdb7a4",
+        "#9a7557"
+      ],
+      "contentDescription": "A man sits on a beige couch in a living room holding a smartphone, with white shuttered windows, a wooden cabinet with framed photos, and a coffee table in view.",
+      "subjectTags": [
+        "living room",
+        "man",
+        "sofa",
+        "window",
+        "smartphone",
+        "home interior"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-18T09:56:03.354Z",
+      "sourceEtag": "6b817442913c0a3aaa0859332591802f"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-18T09:56:03.354Z"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "title": "Terms of Service - Home Design",
+  "description": "Terms of Service for Home Design: free use on your device, paid cloud renders and monthly allowances, shared room pages, and refunds.",
+  "h1": "Terms of Service for Home Design",
+  "heroText": "These terms govern your use of Home Design, an independent site run by its owner, with no company or design studio behind it. By using the tool you agree to them. The short version: the free tool is yours to use on your own device, and paid plans sell cloud renders by the month.",
+  "ctas": [
+    {
+      "label": "Read the Privacy Policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "free-use",
+      "title": "Free use",
+      "body": "The free tool needs no sign-in and no payment. It renders a redesigned image of your room on your own device, in the style you choose.",
+      "items": [
+        {
+          "title": "Your photos",
+          "body": "You may only upload photo files you took or have the right to use, such as your own living room or a kitchen you are allowed to photograph."
+        },
+        {
+          "title": "Your results",
+          "body": "The images you make and download are yours to keep and share."
+        }
+      ]
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans and credits",
+      "body": "Paid plans sell cloud renders, which a stronger cloud model draws. Every cloud render is paid.",
+      "items": [
+        {
+          "title": "Monthly allowance",
+          "body": "A subscription's cloud renders are counted per month and do not carry over. Unused renders are not refunded as cash."
+        },
+        {
+          "title": "One-time credits",
+          "body": "A credit pack is bought once and its credits never expire. There are no free credits for cloud renders on any plan."
+        },
+        {
+          "title": "Renewal",
+          "body": "A subscription renews each month or year until you cancel. Cancelling keeps your remaining allowance until the end of the period you paid for."
+        }
+      ]
+    },
+    {
+      "id": "shared-results",
+      "title": "Shared results",
+      "body": "If you save a room redesign as a shared page, you allow Home Design to show that before-and-after pair to anyone with the link.",
+      "items": [
+        {
+          "title": "Your responsibility",
+          "body": "You are responsible for the photos you share. Remove anything private before you share a result."
+        },
+        {
+          "title": "Removal",
+          "body": "Home Design may remove a shared page that shows private or unlawful material."
+        }
+      ]
+    },
+    {
+      "id": "as-provided",
+      "title": "The tool is provided as is",
+      "body": "A restyled image is a design suggestion, not building advice or a measured drawing.",
+      "items": [
+        {
+          "title": "No measurements",
+          "body": "The tool does not check whether a suggested layout fits your room. Confirm sizes before you buy or build anything."
+        },
+        {
+          "title": "No guarantee of results",
+          "body": "Home Design is not liable for losses that follow from acting on an image, to the extent the law allows."
+        }
+      ]
+    },
+    {
+      "id": "independent-site",
+      "title": "An independent site",
+      "body": "Home Design is run by one person and is not affiliated with any furniture brand, design studio or other design tool. Style names describe a look, not a company."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service for Home Design",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Home Design"
+    }
+  }
+}

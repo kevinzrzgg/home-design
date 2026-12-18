@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-18 · 首页草稿里我写的 data-split 栅格把工具卡压成了约 70px 的窄条，手机上主按钮落到首屏中部以下。 — why: 工作台的栅格由布局套件负责，自己的样式不要覆盖 ss-tool-body 的分栏；部件只设 min-width:0，结构交给套件。 (from run_ea6bd066-bca-design)

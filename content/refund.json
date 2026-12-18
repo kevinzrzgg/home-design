@@ -1,0 +1,140 @@
+{
+  "title": "Refund and Cancellation Policy - Home Design",
+  "description": "How to cancel a Home Design plan, what happens to your cloud renders after you cancel, and how to ask about a charge.",
+  "h1": "Refunds and cancellation",
+  "heroText": "This page covers what happens after you have paid for a plan or a credit pack on Home Design: how to stop a renewal, what you keep once you cancel, and how to ask us to look at a charge. The free tool on the home page needs no sign-in and no payment, so nothing here applies to it.",
+  "ctas": [
+    {
+      "label": "Ask about a charge",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancel-anytime",
+      "title": "Cancel anytime",
+      "body": "Every paid plan can be cancelled at any point, and cancelling stops the next charge. Your plan stays active until the end of the period you already paid for, so any cloud renders left in that month's allowance are still yours to use."
+    },
+    {
+      "id": "after-you-cancel",
+      "title": "What each purchase does after cancel",
+      "body": "Each plan and pack ends differently. The table shows the state of every paid option on this site.",
+      "table": {
+        "caption": "Paid options and what happens when you stop",
+        "columns": [
+          "Plan",
+          "Price",
+          "When it renews",
+          "After you cancel"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro",
+              "$9 a month",
+              "Every month, after a first month at the new-customer price",
+              "No further charge; unused cloud renders stay until the month ends"
+            ],
+            "status": "working",
+            "recordKey": "pro-monthly",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Pro (yearly)",
+              "$90 a year",
+              "Every year",
+              "No further charge; the plan runs to the end of the year paid for"
+            ],
+            "status": "working",
+            "recordKey": "pro-yearly",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Studio",
+              "$24 a month",
+              "Every month",
+              "No further charge; unused cloud renders stay until the month ends"
+            ],
+            "status": "working",
+            "recordKey": "studio-monthly",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Studio (yearly)",
+              "$240 a year",
+              "Every year",
+              "No further charge; the plan runs to the end of the year paid for"
+            ],
+            "status": "working",
+            "recordKey": "studio-yearly",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "20 Credits",
+              "$5.90, once",
+              "Never",
+              "Nothing to cancel; the credits never expire"
+            ],
+            "status": "working",
+            "recordKey": "credits-20",
+            "observedAt": "2026-12-18"
+          }
+        ],
+        "lastCheckedAt": "2026-12-18"
+      }
+    },
+    {
+      "id": "renewal-price",
+      "title": "A renewal is not a duplicate charge",
+      "body": "New customers pay a lower first month on Pro; from the second month the plan renews at the regular price shown on the [pricing page](/pricing/). If a card statement shows two different Pro amounts close together, that is the first month and its renewal, not a double billing.",
+      "steps": [
+        {
+          "title": "Check the date and amount",
+          "body": "Compare the charge with the renewal date in [your account](/account/)."
+        },
+        {
+          "title": "Tell us if it still looks wrong",
+          "body": "Send the date and amount through the [contact form](/contact/) and we will check the payment record."
+        }
+      ]
+    },
+    {
+      "id": "ask-about-a-charge",
+      "title": "How to ask about a charge",
+      "body": "Write through the form on the contact page and include what lets us find the payment. Every message is read and answered by the person who runs the site.",
+      "items": [
+        {
+          "title": "The plan or pack",
+          "body": "Which paid option the charge belongs to, such as Pro or 20 Credits."
+        },
+        {
+          "title": "Date and amount",
+          "body": "The date on your card statement and the amount charged, so it matches the payment record."
+        },
+        {
+          "title": "The email used at checkout",
+          "body": "The address you signed in with when you bought, so the order can be found."
+        },
+        {
+          "title": "What you expected",
+          "body": "For example a cloud render that did not arrive, or a design style such as scandinavian for a living room or a bathroom that you never got to use."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund and Cancellation Policy",
+    "url": "https://site.example/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Home Design"
+    }
+  }
+}

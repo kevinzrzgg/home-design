@@ -1,0 +1,79 @@
+{
+  "title": "About Home Design",
+  "description": "Home Design restyles a room photo in a chosen style. Here is how a result is made, where it runs, what the tool leaves out, and who runs the site.",
+  "h1": "About Home Design",
+  "heroText": "Home Design is a room redesign tool for homeowners, renters, hosts and agents who want to see their own room in a new style before spending money on it.",
+  "ctas": [
+    {
+      "label": "Redesign my room",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "The tool reads one photograph of a room and returns that room redrawn in a style, beside the original. Which route the picture takes depends on whether the render is free or paid.",
+      "items": [
+        {
+          "title": "What it reads",
+          "body": "One photo, taken on a phone or camera. The free route accepts files up to 15 MB; a paid cloud render accepts up to 30 MB. It reads walls, windows, doors and furniture to keep the room's layout."
+        },
+        {
+          "title": "The free route",
+          "body": "The image model loads into your browser and runs on your own device. The photo never leaves it. It needs a recent browser such as Chrome or Edge, and on an older phone it can take long or fail to start."
+        },
+        {
+          "title": "The paid route",
+          "body": "The photo goes to the site's server and on to a stronger cloud model, which returns a sharper image. The server removes the photo within 24 hours. This route is sold on the [paid plans](/pricing/) only."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it leaves out",
+      "body": "Home Design does one job on purpose.",
+      "items": [
+        {
+          "title": "No drawings",
+          "body": "It does not draw floor plans, move walls or produce anything a builder could work from."
+        },
+        {
+          "title": "No measurements or costs",
+          "body": "It does not measure a room, price a piece of furniture or link to a shop."
+        },
+        {
+          "title": "No editing by hand",
+          "body": "You cannot drag a sofa or repaint one wall. To change the result, choose another style and render again."
+        },
+        {
+          "title": "No guaranteed outcome",
+          "body": "A render is an impression of a style. How a real room turns out depends on the paint, fabric and furniture you actually buy."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs Home Design",
+      "body": "Home Design is an independent site run by its owner, with no company or design studio behind it. It is not affiliated with any other design tool or brand. It was built so the first render needs no account, and questions go through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About Home Design",
+    "description": "How Home Design makes a room redesign, what it leaves out, and who runs it.",
+    "author": {
+      "@type": "Organization",
+      "name": "Home Design",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Home Design",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": "https://site.example/about/"
+  }
+}

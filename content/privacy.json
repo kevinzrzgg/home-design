@@ -1,0 +1,99 @@
+{
+  "title": "Privacy Policy - Home Design",
+  "description": "Privacy Policy for Home Design: what stays on your device when you restyle a room for free, what a paid cloud render sends, and how shared pages work.",
+  "h1": "Privacy Policy at Home Design",
+  "heroText": "Home Design is an independent site run by its owner, with no company or design studio behind it. This policy covers the room photos you give the tool, the account you can open, and the pages you share. It is written in plain words so you know where your photo goes before you upload photo files of your home.",
+  "ctas": [
+    {
+      "label": "Read the Terms of Service",
+      "href": "/terms/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-stays-on-your-device",
+      "title": "What stays on your device",
+      "body": "The free tool runs in your browser, on your own device. Your photo is processed there and that file is never uploaded to Home Design or to anyone else.",
+      "items": [
+        {
+          "title": "Device requirement",
+          "body": "The free tool needs a recent desktop browser such as Chrome or Edge. An older browser cannot run it on the device."
+        },
+        {
+          "title": "Your downloads",
+          "body": "The before-and-after image you save goes straight to your computer. Home Design holds no copy of it."
+        }
+      ]
+    },
+    {
+      "id": "cloud-renders",
+      "title": "What a cloud render sends",
+      "body": "When you use a paid cloud render, your room photo is sent to the Home Design server and passed to the cloud service that draws the restyled image. That is needed because the stronger cloud model does not run on your device.",
+      "items": [
+        {
+          "title": "What is sent",
+          "body": "Only the photo you choose and the style you pick. The tool does not look through other files on your computer or phone."
+        },
+        {
+          "title": "Why it is never free",
+          "body": "Each cloud render has a real running cost, so it is sold on the paid plans only. There are no free credits for it."
+        }
+      ]
+    },
+    {
+      "id": "shared-pages",
+      "title": "Shared room pages",
+      "body": "A room redesign can be saved as a page with its own link. Only a result you choose to share gets one. Do not share a photo that shows people, documents or anything you would rather keep private.",
+      "items": [
+        {
+          "title": "Who can open it",
+          "body": "Anyone who has the link can view the original and the restyled image. Search engines are told not to list these pages."
+        },
+        {
+          "title": "Removing it",
+          "body": "Write through the [contact page](/contact/) with the page link and it will be taken down."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-payments",
+      "title": "Accounts and payments",
+      "body": "Signing in and paying are optional and only needed for cloud renders.",
+      "items": [
+        {
+          "title": "Sign-in",
+          "body": "When you sign in with Google, Home Design receives your name and email address to identify your account."
+        },
+        {
+          "title": "Payment",
+          "body": "Card details go to the payment provider and are never stored by Home Design. The site keeps only which plan you bought."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and questions",
+      "body": "You can ask what Home Design holds about you, have it corrected, or deleted. Deletion removes your account and your saved shared pages.",
+      "items": [
+        {
+          "title": "How to ask",
+          "body": "Use the message form on the [contact page](/contact/) with the email you sign in with, so the request can be matched to your account."
+        },
+        {
+          "title": "Cookies",
+          "body": "What the site stores in your browser is listed in the [cookie policy](/cookies/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy at Home Design",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Home Design"
+    }
+  }
+}
