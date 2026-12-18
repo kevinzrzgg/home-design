@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Sign-in session",
-          "body": "After you sign in with Google, a cookie keeps you logged in on [your account page](/account/) so you need not sign in again on every visit. It holds no personal details itself."
+          "body": "Only when a sign-in session exists, a cookie keeps it alive so you need not sign in again on every visit. It holds no personal details itself."
         },
         {
           "title": "Advertising",

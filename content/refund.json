@@ -95,7 +95,7 @@
       "steps": [
         {
           "title": "Check the date and amount",
-          "body": "Compare the charge with the renewal date in [your account](/account/)."
+          "body": "Compare the charge with the renewal date and the plan's regular price shown on the [pricing page](/pricing/)."
         },
         {
           "title": "Tell us if it still looks wrong",

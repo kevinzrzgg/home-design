@@ -81,7 +81,8 @@ export function RoomRestyle() {
   const onChange = (e: ChangeEvent<HTMLInputElement>) => { accept(e.target.files?.[0]); e.target.value = ""; };
 
   return (
-    <ToolFrame id="room-restyle" label="Room restyle" state={state} error={state === "error" ? error : undefined}
+    <div data-capability="room-restyle" data-operation="room-restyle" data-state={state}>
+      <ToolFrame id="room-restyle" label="Room restyle" state={state} error={state === "error" ? error : undefined}
       input={
         <div className="ss-stack" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
           <Dropzone over={false} file={file ? <span>{file.name}</span> : undefined} choose={<PrimaryAction type="button" onClick={() => input.current?.click()}>Choose a photo</PrimaryAction>}>
@@ -112,6 +113,7 @@ export function RoomRestyle() {
           ) : !state === false && state !== "working" ? <p data-state="empty">Your before and after appear here.</p> : null}
         </div>
       }
-    />
+      />
+    </div>
   );
 }
