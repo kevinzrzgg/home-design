@@ -2,13 +2,12 @@
   "title": "Sign In - Home Design",
   "description": "Sign in to Home Design to use your paid cloud renders, see your plan and reopen the room redesigns you saved. The free tool needs no account.",
   "h1": "Sign In to Home Design",
-  "heroText": "Sign in with your Google account to reach your paid plan and your saved room redesigns. You do not need an account to try the tool: the free redesign of a room from a photo runs on your device with no sign-in and no count.",
+  "heroText": "Home Design is free to use on your own device with no sign-in and no watermark. Paid plans are not on sale yet, so there is nothing to sign in for.",
   "ctas": [
     {
-      "label": "Continue with Google",
-      "href": "/login/",
-      "primary": true,
-      "action": "google_login"
+      "label": "Use the free tool",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [

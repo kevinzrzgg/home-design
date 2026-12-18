@@ -8,41 +8,6 @@
       "label": "Use the free tool",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Start Pro",
-      "href": "/checkout/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
-    },
-    {
-      "label": "Start Pro yearly",
-      "href": "/checkout/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual"
-    },
-    {
-      "label": "Start Studio",
-      "href": "/checkout/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Start Studio yearly",
-      "href": "/checkout/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual"
-    },
-    {
-      "label": "Buy 20 credits",
-      "href": "/checkout/",
-      "primary": false,
-      "action": "checkout",
-      "product": "credits-20"
     }
   ],
   "sections": [
