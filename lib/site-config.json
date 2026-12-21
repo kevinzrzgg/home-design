@@ -927,12 +927,12 @@
           "actions": [
             {
               "do": "upload",
-              "target": "hdFile",
+              "target": "hdfile",
               "fixture": "image-png"
             },
             {
               "do": "select",
-              "target": "hdStyle",
+              "target": "[data-tool-input=\"hdstyle\"]",
               "value": "Scandinavian"
             },
             {
@@ -978,12 +978,12 @@
           "actions": [
             {
               "do": "upload",
-              "target": "hdFile",
+              "target": "hdfile",
               "fixture": "text-csv"
             },
             {
               "do": "assert-text",
-              "target": "[data-tool]",
+              "target": "section.ss-tool",
               "contains": "not an image"
             }
           ]

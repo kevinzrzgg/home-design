@@ -78,19 +78,25 @@ export function RoomRestyle() {
   };
 
   const onDrop = (e: DragEvent) => { e.preventDefault(); accept(e.dataTransfer.files?.[0]); };
-  const onChange = (e: ChangeEvent<HTMLInputElement>) => { accept(e.target.files?.[0]); e.target.value = ""; };
+  const onChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const el = e.target;
+    accept(el.files?.[0]);
+    // Clear on the next tick so re-choosing the same file still fires change,
+    // without emptying the selection during the change event itself.
+    setTimeout(() => { el.value = ""; }, 0);
+  };
 
   return (
     <div data-capability="room-restyle" data-operation="room-restyle" data-state={state}>
       <ToolFrame id="room-restyle" label="Room restyle" state={state} error={state === "error" ? error : undefined}
       input={
         <div className="ss-stack" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
-          <Dropzone over={false} file={<input ref={input} id="hdFile" data-tool-input="hdFile" type="file" accept="image/*" onChange={onChange} />} choose="Choose a photo">
+          <Dropzone over={false} file={<input ref={input} id="hdFile" data-tool-input="hdfile" type="file" accept="image/*" onChange={onChange} />} choose="Choose a photo">
             <p>Drop a photo of your room here, or choose one from your device. JPG, PNG or WebP, up to 15 MB. It never leaves your device.</p>
           </Dropzone>
           {file ? <p role="status" aria-live="polite">Chosen: {file.name}</p> : null}
           <Field label="Design style" htmlFor="hdStyle">
-            <select id="hdStyle" data-tool-input="hdStyle" value={style} onChange={(e) => setStyle(e.target.value as Style)}>
+            <select id="hdStyle" data-tool-input="hdstyle" value={style} onChange={(e) => setStyle(e.target.value as Style)}>
               {STYLES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </Field>
