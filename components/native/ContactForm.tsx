@@ -19,13 +19,14 @@ export function ContactForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          path: typeof window === "undefined" ? "" : window.location.pathname,
           name: (new FormData(form).get("name") as string | null) ?? "",
           email: (new FormData(form).get("email") as string | null) ?? "",
           message: (new FormData(form).get("message") as string | null) ?? "",
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { stored?: boolean; error?: string };
-      if (res.ok && data.stored) {
+      if (res.ok && data.stored !== false) {
         setStatus("Thank you — your message was received and we will reply by email.");
         form.reset();
       } else {
