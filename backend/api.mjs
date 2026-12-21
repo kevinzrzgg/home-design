@@ -1,6 +1,7 @@
 // The site's /api routes. Free-first launch: no sign-in control and no checkout
 // start until the owner connects Google and the payment platform.
 import { rateLimited, storeContact } from "./contact.mjs";
+import { handleEvents } from "./events.mjs";
 
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
@@ -45,6 +46,10 @@ export async function handleApi(request, env, ctx) {
   // Metered cloud render: needs an account; none exists on the free-first launch.
   if (route === "POST /api/render") return json({ error: "sign_in_required" }, 401);
   if (method === "GET" && /^\/api\/render\/[^/]+$/.test(path)) return json({ error: "sign_in_required" }, 401);
+
+  // Site events: the kit's POST only, through the one helper in events.mjs.
+  if (route === "POST /api/_site/events") return handleEvents(request, env);
+  if (path === "/api/_site/events" && method !== "POST") return json({ error: "method_not_allowed" }, 405, { allow: "POST" });
 
   // Contact form: rate limited, stored in D1 for the owner's Studio inbox.
   if (route === "POST /api/_site/contact") {
