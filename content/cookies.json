@@ -1,0 +1,69 @@
+{
+  "title": "Cookie Policy - Home Design",
+  "description": "Cookie Policy for Home Design: the sign-in session cookie the site sets, what the payment provider sets at checkout, and how to block cookies in your browser.",
+  "h1": "Cookie Policy at Home Design",
+  "heroText": "Home Design sets very few cookies. The free tool itself works without any: it runs in your browser and does not need to remember you. This page lists what is stored in your browser and when.",
+  "ctas": [
+    {
+      "label": "Read the Privacy Policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookies-we-set",
+      "title": "Cookies Home Design sets",
+      "body": "Only a signed-in session uses a cookie.",
+      "items": [
+        {
+          "title": "Sign-in session",
+          "body": "Only when a sign-in session exists, a cookie keeps it alive so you need not sign in again on every visit. It holds no personal details itself."
+        },
+        {
+          "title": "Advertising",
+          "body": "Home Design sells no advertising and sets no ad-targeting cookies of its own."
+        }
+      ]
+    },
+    {
+      "id": "service-cookies",
+      "title": "Cookies set by services",
+      "body": "Two outside services can store something in your browser when you use them.",
+      "items": [
+        {
+          "title": "Payment provider",
+          "body": "The secure payment form at [checkout](/checkout/) is run by the payment provider, which uses its own cookies to keep the payment safe."
+        },
+        {
+          "title": "Sign-in provider",
+          "body": "Google sets its own cookies when you sign in, under Google's policy."
+        }
+      ]
+    },
+    {
+      "id": "browser-settings",
+      "title": "Managing cookies",
+      "body": "You can block or delete cookies in your browser settings.",
+      "items": [
+        {
+          "title": "If you block them",
+          "body": "The free tool keeps working. Staying signed in and paying online may not."
+        },
+        {
+          "title": "Signing out",
+          "body": "Signing out from your account page ends the session on that browser."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie Policy at Home Design",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Home Design"
+    }
+  }
+}

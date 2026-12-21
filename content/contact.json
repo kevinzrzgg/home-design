@@ -1,0 +1,60 @@
+{
+  "title": "Contact Home Design",
+  "description": "Write to Home Design through the form on this page: a result that looks wrong, a render that did not finish, a plan or billing question, or a privacy request.",
+  "h1": "Contact Home Design",
+  "heroText": "Use the form on this page to write to Home Design. Messages are read by the person who runs the site.",
+  "ctas": [
+    {
+      "label": "Redesign my room",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Say which of these your message is and add the details listed, so it can be acted on without a second email.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Attach the photo you uploaded, name the style you chose and describe what you expected instead. Say whether it was a free or a paid render and roughly when you made it."
+        },
+        {
+          "title": "A render that did not finish",
+          "body": "Give the device and browser you used, whether it was free or paid, and what you saw on screen. A screenshot of the stuck state helps."
+        },
+        {
+          "title": "A plan, credits or a charge",
+          "body": "Use the email you signed in with, name the plan and give the date of the charge. Say what you expected the credits or the renewal to do."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Give the email of your account and say what you want removed: an uploaded photo, an account, or purchase records."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What the site cannot help with",
+      "body": "No one here can advise on building work, recommend tradespeople or shops, or restyle a photo by hand. Most questions about results are answered in [how a result is made](/about/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Home Design",
+    "description": "How to write to Home Design and what to include.",
+    "author": {
+      "@type": "Organization",
+      "name": "Home Design",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Home Design",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": "https://site.example/contact/"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Sign In - Home Design",
+  "description": "Sign in to Home Design to use your paid cloud renders, see your plan and reopen the room redesigns you saved. The free tool needs no account.",
+  "h1": "Sign In to Home Design",
+  "heroText": "Home Design is free to use on your own device with no sign-in and no watermark. Paid plans are not on sale yet, so there is nothing to sign in for.",
+  "ctas": [
+    {
+      "label": "Use the free tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-get",
+      "title": "What your account holds",
+      "body": "An account is created when you buy a plan, and it is how the site knows which cloud renders are yours.",
+      "items": [
+        {
+          "title": "Your allowance",
+          "body": "The cloud renders left on your plan this month, shown on [your account page](/account/)."
+        },
+        {
+          "title": "Saved results",
+          "body": "Shared pages you made while signed in are listed there, ready to reopen."
+        }
+      ]
+    },
+    {
+      "id": "out-of-renders",
+      "title": "Out of cloud renders",
+      "body": "If this month's allowance is used, the account page says so and shows when it comes back. Meanwhile the free tool on the [home page](/) still works without an account.",
+      "items": [
+        {
+          "title": "No free credits",
+          "body": "Cloud renders are never given away as free credits, so signing in does not add any."
+        },
+        {
+          "title": "Need more now",
+          "body": "A larger plan or a credit pack is on the [pricing page](/pricing/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Sign In - Home Design"
+  }
+}

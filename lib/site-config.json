@@ -1,0 +1,1413 @@
+{
+  "title": "Home Design - Redesign Your Room From a Photo, Free",
+  "description": "Upload a room photo, pick a style, and see your own room redesigned. No sign-up, no watermark. Free on your device, or faster HD renders with credits.",
+  "brandName": "Home Design",
+  "domain": "home-design.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Home Design: Redesign Your Room From a Photo, Free",
+      "description": "Home Design restyles a room photo in the style you choose. Free on your own device with no sign-in and no watermark. Download the before and after.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home Design",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "7473536e8922a05307037c0489745b49ff02e5f3540cfb250545354b471a63cb",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:1c4117407ad30a788efbd7d1137ac4df9c720e2c0e8f1841349742cc69165350",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Home Design: AI Home Design Pricing and a Free Tool",
+      "description": "Home Design pricing: the room redesign tool is free on your device. Paid plans and a credit pack buy sharper cloud renders in about 20 seconds. Cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "7473536e8922a05307037c0489745b49ff02e5f3540cfb250545354b471a63cb",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:8797e0089a0fb55006933e810f48cd33267c11cf4e89b663e3b7e863cf8c5314",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Home Design",
+      "description": "Home Design restyles a room photo in a chosen style. Here is how a result is made, where it runs, what the tool leaves out, and who runs the site.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6ffede0a5119c21f00da58924feb9890b08fec695f9c8f7aacb1e9f92df7db4d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Home Design",
+      "description": "Write to Home Design through the form on this page: a result that looks wrong, a render that did not finish, a plan or billing question, or a privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:3ea03a52b45fe057f0f73101319540389d1083a301e6dadaf073d4f509c1f546",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy - Home Design",
+      "description": "Privacy Policy for Home Design: what stays on your device when you restyle a room for free, what a paid cloud render sends, and how shared pages work.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fa7f33afd07e0a3d655c9bc24d6e8e149cdb7c52a5a0df787d6c6964fe88815b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service - Home Design",
+      "description": "Terms of Service for Home Design: free use on your device, paid cloud renders and monthly allowances, shared room pages, and refunds.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Service",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:48b67ee72a701b783c61a1fee395de3536bcd73262ff077662c8dffc2d22368f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/checkout/",
+      "contentKey": "checkout",
+      "title": "Checkout - Home Design",
+      "description": "Checkout for Home Design paid plans: see the plan you picked, its price, how often it renews and the intro price for new customers, then pay securely.",
+      "index": false,
+      "canonical": "/checkout/",
+      "navLabel": "Checkout",
+      "role": "feature",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:84c9b3aaf0f33a82134ddfedb4c8f015165615275229073e596e9cb834d233fc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy - Home Design",
+      "description": "Cookie Policy for Home Design: the sign-in session cookie the site sets, what the payment provider sets at checkout, and how to block cookies in your browser.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy - Home Design",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fde5d6b33c16e853318ba770bf5a208f8a0d0a82fd0e10a1fdf7ae19f42fec23",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund and Cancellation Policy - Home Design",
+      "description": "How to cancel a Home Design plan, what happens to your cloud renders after you cancel, and how to ask about a charge.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund and Cancellation Policy - Home Design",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:0eb16dd47562766c39daac2816e78800f962b9f7b493ad22ec0db2802dafb052",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home Design",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#d9a441",
+    "surface": "#f7f1e3",
+    "text": "#16343a",
+    "accent": "#16343a",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "how-it-works",
+      "styles-examples",
+      "free-elsewhere-limitations"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      ""
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 82,
+    "maxWidth": 1320,
+    "colors": {
+      "background": "#d9a441",
+      "surface": "#f7f1e3",
+      "text": "#16343a",
+      "accent": "#16343a",
+      "secondary": "#7a5a12",
+      "gradient": {
+        "angle": 150,
+        "from": "#c29740",
+        "to": "#9f823f"
+      },
+      "font": "'Be Vietnam Pro', system-ui, sans-serif",
+      "headingFont": "'Zilla Slab', Georgia, serif"
+    },
+    "variantDefaults": {
+      "tool": "",
+      "cards": "",
+      "faq": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
+      },
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "What would your room look like in Scandinavian?",
+      "lede": "Upload a room photo, pick a style, and get a before and after of your own room, free, with no sign-in."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "接缝工作台：一张浅色卡，左侧上传框与风格，右侧结果位；出图后结果是一张带可拖接缝的前后对比，下载紧贴其下",
+          "capability": "room-restyle",
+          "motion": "结果到达时图片淡入，接缝从中间落到四分之一处；减少动效时直接显示"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "无图标的标题段落，像涂料罐上的说明",
+                  "source": "styles"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "source": "examples",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "table",
+                  "source": "free-elsewhere",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "limitations"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "actions",
+          "source": "start-now"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "接缝工作台：一张浅色卡，左侧上传框与风格，右侧结果位；出图后结果是一张带可拖接缝的前后对比，下载紧贴其下",
+            "capability": "room-restyle",
+            "motion": "结果到达时图片淡入，接缝从中间落到四分之一处；减少动效时直接显示"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "无图标的标题段落，像涂料罐上的说明",
+                    "source": "styles"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "examples",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "table",
+                    "source": "free-elsewhere",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limitations"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "start-now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "接缝工作台：一张浅色卡，左侧上传框与风格，右侧结果位；出图后结果是一张带可拖接缝的前后对比，下载紧贴其下",
+            "capability": "room-restyle",
+            "motion": "结果到达时图片淡入，接缝从中间落到四分之一处；减少动效时直接显示"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "无图标的标题段落，像涂料罐上的说明",
+                    "source": "styles"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "examples",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "table",
+                    "source": "free-elsewhere",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limitations"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "start-now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/login/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "接缝工作台：一张浅色卡，左侧上传框与风格，右侧结果位；出图后结果是一张带可拖接缝的前后对比，下载紧贴其下",
+            "capability": "room-restyle",
+            "motion": "结果到达时图片淡入，接缝从中间落到四分之一处；减少动效时直接显示"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "无图标的标题段落，像涂料罐上的说明",
+                    "source": "styles"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "examples",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "table",
+                    "source": "free-elsewhere",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limitations"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "start-now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/account/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "接缝工作台：一张浅色卡，左侧上传框与风格，右侧结果位；出图后结果是一张带可拖接缝的前后对比，下载紧贴其下",
+            "capability": "room-restyle",
+            "motion": "结果到达时图片淡入，接缝从中间落到四分之一处；减少动效时直接显示"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "无图标的标题段落，像涂料罐上的说明",
+                    "source": "styles"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "examples",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "table",
+                    "source": "free-elsewhere",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limitations"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "start-now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "room-restyle",
+      "title": "Room restyle",
+      "jtbd": "From a room photo and a chosen style, render a redesigned image of that same room in the style, and show it beside the original as a before-and-after comparison the visitor can download without a watermark.",
+      "inputs": [
+        {
+          "id": "hdfile",
+          "kind": "file",
+          "label": "Your room photo",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "a 12 MP phone JPEG of a room, 3-6 MB"
+          }
+        }
+      ],
+      "output": {
+        "label": "Before and after",
+        "description": "The result container is [data-tool-output] with data-state; it shows the original photo and the restyled image side by side with a draggable seam [data-seam], and the button Download before-and-after"
+      },
+      "acceptance": [
+        {
+          "id": "restyle-download",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "hdfile",
+              "fixture": "image-png"
+            },
+            {
+              "do": "select",
+              "target": "[data-tool-input=\"hdstyle\"]",
+              "value": "Scandinavian"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "done",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Scandinavian"
+            },
+            {
+              "do": "download",
+              "target": "Download before-and-after (no watermark)",
+              "type": "png"
+            }
+          ]
+        },
+        {
+          "id": "needs-photo",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "assert-attr",
+              "target": "@primary",
+              "attr": "aria-disabled",
+              "equals": "true"
+            }
+          ]
+        },
+        {
+          "id": "bad-file",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "hdfile",
+              "fixture": "text-csv"
+            },
+            {
+              "do": "assert-text",
+              "target": "section.ss-tool",
+              "contains": "not an image"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "A model is loaded into the browser after the visitor presses the button; the photo never leaves the device."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "From a room photo and a chosen style, render a redesigned image of that same room in the style, and show it beside the original as a before-and-after comparison the visitor can download without a watermark."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "913cf6da3c4a6a183ae6c4845dca2a44e079fe964fd99193e67eea64241b7bb0",
+  "assetPlan": [
+    {
+      "path": "/images/upload-example-room.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "A living room photographed from the corner on a phone, with the window in frame",
+      "source": "https://images.pexels.com/photos/6414646/pexels-photo-6414646.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/man-sitting-on-couch-while-using-cellphone-6414646/",
+      "license": "pexels-license",
+      "attribution": "RDNE Stock project via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "caption": "A phone photo like this, taken from the corner with the lights on, is all the free render needs."
+    },
+    {
+      "path": "/images/entities/roomsketcher-free.svg",
+      "subject": "RoomSketcher",
+      "purpose": "",
+      "alt": "RoomSketcher",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "roomsketcher-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ai-home-design-free.svg",
+      "subject": "AI Home Design",
+      "purpose": "",
+      "alt": "AI Home Design",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ai-home-design-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/reimaginehome-free.svg",
+      "subject": "REimagineHome",
+      "purpose": "",
+      "alt": "REimagineHome",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "reimaginehome-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-price-per-render.svg",
+      "subject": "Price per render",
+      "purpose": "",
+      "alt": "Price per render",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-price-per-render",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-runtime.svg",
+      "subject": "Where the render is made",
+      "purpose": "",
+      "alt": "Where the render is made",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-runtime",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-time.svg",
+      "subject": "Time per render",
+      "purpose": "",
+      "alt": "Time per render",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-time",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-resolution.svg",
+      "subject": "Image size",
+      "purpose": "",
+      "alt": "Image size",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-resolution",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-styles.svg",
+      "subject": "Styles",
+      "purpose": "",
+      "alt": "Styles",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-styles",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-queue.svg",
+      "subject": "Rooms rendered in a row",
+      "purpose": "",
+      "alt": "Rooms rendered in a row",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-queue",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-upload.svg",
+      "subject": "Largest photo",
+      "purpose": "",
+      "alt": "Largest photo",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-upload",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-credits.svg",
+      "subject": "Credits",
+      "purpose": "",
+      "alt": "Credits",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-credits",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-renewal.svg",
+      "subject": "Renewal",
+      "purpose": "",
+      "alt": "Renewal",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-renewal",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pro-monthly.svg",
+      "subject": "Pro",
+      "purpose": "",
+      "alt": "Pro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pro-monthly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pro-yearly.svg",
+      "subject": "Pro (yearly)",
+      "purpose": "",
+      "alt": "Pro (yearly)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pro-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/studio-monthly.svg",
+      "subject": "Studio",
+      "purpose": "",
+      "alt": "Studio",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "studio-monthly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/studio-yearly.svg",
+      "subject": "Studio (yearly)",
+      "purpose": "",
+      "alt": "Studio (yearly)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "studio-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/credits-20.svg",
+      "subject": "20 Credits",
+      "purpose": "",
+      "alt": "20 Credits",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "credits-20",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#d9a441;--surface:#f7f1e3;--text:#16343a;--accent:#16343a;--on-accent:#f7f1e3;--secondary:#7a5a12;--radius:14px}\nbody{font-family:'Be Vietnam Pro',system-ui,sans-serif;line-height:1.6;color:var(--text)}\nh1,h2,h3{font-family:'Zilla Slab',Georgia,serif;font-weight:600;letter-spacing:0}\n.ss-primary{border-radius:10px;background:var(--accent);color:var(--on-accent)}\n.ss-primary[aria-disabled=\"true\"]{opacity:.55}\n.ss-primary:hover{background:#0f262b}\n.ss-primary:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}\n.ss-drop{border-radius:14px;border:2px dashed var(--text)}\n.ss-drop:hover,.ss-drop.is-over{background:#efe4c8}\n[data-seam]{cursor:ew-resize}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "room-restyle"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/upload-example-room.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Home Design",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refunds and cancellation",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Home Design is an independent site run by its owner. Free renders are made on your own device; a result is a preview of a mood, not a plan of what to buy.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
+}

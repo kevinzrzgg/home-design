@@ -1,0 +1,290 @@
+{
+  "title": "Home Design: AI Home Design Pricing and a Free Tool",
+  "description": "Home Design pricing: the room redesign tool is free on your device. Paid plans and a credit pack buy sharper cloud renders in about 20 seconds. Cancel anytime.",
+  "h1": "Home Design pricing: free tool, sharper paid renders",
+  "heroText": "The [free tool](/) restyles a room on your own device at no cost. The plans below are for people who want each render sharper and faster: homeowners redoing several rooms, hosts and agents with many listings, and anyone who wants a few crisp images without a subscription.",
+  "ctas": [
+    {
+      "label": "Use the free tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans and credits",
+      "body": "Monthly billing is shown first. Each yearly plan is the same allowance as its monthly twin, paid in one go.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "See your own room in a new style on your phone or computer, with no sign-in and no count, and download the before and after with no watermark. $0, for as long as you like."
+        },
+        {
+          "title": "Pro",
+          "body": "Recommended. Sharper, more realistic renders of a room you are redoing. $2.90 for your first month as a new customer, then $9 a month. Cancel anytime. 50 cloud renders a month."
+        },
+        {
+          "title": "Pro, billed yearly",
+          "body": "The same 50 cloud renders a month at a lower rate. $7.50 a month, save 17%, billed $90 a year."
+        },
+        {
+          "title": "Studio",
+          "body": "Get every room and listing done without watching a queue. Everything in Pro. $24 a month, cancel anytime. 200 cloud renders a month."
+        },
+        {
+          "title": "Studio, billed yearly",
+          "body": "The same 200 cloud renders a month at a lower rate. $20 a month, save 17%, billed $240 a year."
+        },
+        {
+          "title": "20 Credits",
+          "body": "A few crisp renders, bought once and used whenever. $5.90 once, no renewal. 20 cloud renders that never expire."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Every cloud render takes one credit. The rows below are the only differences between the plans.",
+      "table": {
+        "caption": "Free tool against the paid plans and the credit pack",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio",
+          "20 Credits"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price per render",
+              "Nothing",
+              "$0.18 at the monthly price",
+              "$0.12 at the monthly price"
+            ],
+            "recordKey": "row-price-per-render"
+          },
+          {
+            "cells": [
+              "Where the render is made",
+              "On your device; the photo never leaves it",
+              "On the site's server",
+              "On the site's server"
+            ],
+            "recordKey": "row-runtime"
+          },
+          {
+            "cells": [
+              "Time per render",
+              "About 1 to 5 minutes",
+              "About 20 seconds",
+              "About 20 seconds"
+            ],
+            "recordKey": "row-time"
+          },
+          {
+            "cells": [
+              "Image size",
+              "768 pixels",
+              "1024 pixels",
+              "1024 pixels"
+            ],
+            "recordKey": "row-resolution"
+          },
+          {
+            "cells": [
+              "Styles",
+              "8",
+              "20, including one you describe yourself",
+              "30, including one you describe yourself"
+            ],
+            "recordKey": "row-styles"
+          },
+          {
+            "cells": [
+              "Rooms rendered in a row",
+              "1",
+              "1",
+              "Up to 3"
+            ],
+            "recordKey": "row-queue"
+          },
+          {
+            "cells": [
+              "Largest photo",
+              "15 MB",
+              "30 MB",
+              "30 MB"
+            ],
+            "recordKey": "row-upload"
+          },
+          {
+            "cells": [
+              "Credits",
+              "None",
+              "50 a month, reset each cycle",
+              "200 a month, reset each cycle"
+            ],
+            "recordKey": "row-credits"
+          },
+          {
+            "cells": [
+              "Renewal",
+              "Nothing to renew",
+              "Monthly or yearly, cancel anytime",
+              "Monthly or yearly, cancel anytime"
+            ],
+            "recordKey": "row-renewal"
+          }
+        ],
+        "lastCheckedAt": "2026-12-18"
+      }
+    },
+    {
+      "id": "trust-line",
+      "title": "Secure checkout",
+      "body": "Payment is handled by a verified checkout: card, Apple Pay or Google Pay. Cancellation and refunds are covered below."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What am I charged, and when does it renew?",
+      "answer": "Subscriptions renew on their own at the end of each month or year until you cancel. The amount due today and the renewal amount are both shown before you pay, and any tax is shown at checkout."
+    },
+    {
+      "question": "How do I cancel, and what happens to my credits?",
+      "answer": "Cancel at any time through the [contact form](/contact/). You keep the plan and the credits left until the end of the period you already paid for, and nothing is charged after that."
+    },
+    {
+      "question": "Do unused credits carry over?",
+      "answer": "No. Credits on a monthly or yearly subscription reset to the plan's allowance at the start of each cycle. Credits from the 20 Credits pack never expire."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow the [refund policy](/refund/), which sets out what qualifies and how to ask. A cloud render already made counts as used."
+    },
+    {
+      "question": "Does the first-month price come back?",
+      "answer": "No. The introductory first month is for a first purchase only and never returns, even after a cancellation. Renewals are at the regular price shown on the card."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "Only to buy. The free tool works with no sign-in; checkout signs you in so your plan and credits are kept for you, as described in the [terms of service](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#org",
+        "name": "Home Design",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "Product",
+        "@id": "https://site.example/#pro",
+        "name": "Home Design Pro",
+        "description": "50 cloud room renders a month at 1024 pixels, 20 styles, cancel anytime.",
+        "offers": {
+          "@type": "Offer",
+          "price": "9",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://site.example/#pro-annual",
+        "name": "Home Design Pro, billed yearly",
+        "offers": {
+          "@type": "Offer",
+          "price": "90",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://site.example/#studio",
+        "name": "Home Design Studio",
+        "offers": {
+          "@type": "Offer",
+          "price": "24",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://site.example/#studio-annual",
+        "name": "Home Design Studio, billed yearly",
+        "offers": {
+          "@type": "Offer",
+          "price": "240",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://site.example/#credits-20",
+        "name": "Home Design 20 Credits",
+        "offers": {
+          "@type": "Offer",
+          "price": "5.90",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What am I charged, and when does it renew?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Subscriptions renew on their own at the end of each month or year until you cancel. The amount due today and the renewal amount are both shown before you pay, and any tax is shown at checkout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel, and what happens to my credits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from your account at any time. You keep the plan and the credits left until the end of the period you already paid for, and nothing is charged after that."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do unused credits carry over?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Credits on a monthly or yearly subscription reset to the plan's allowance at the start of each cycle. Credits from the 20 Credits pack never expire."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds follow the refund policy, which sets out what qualifies and how to ask. A cloud render already made counts as used."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the first-month price come back?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The introductory first month is for a first purchase only and never returns, even after a cancellation. Renewals are at the regular price shown on the card."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only to buy. The free tool works with no sign-in; checkout signs you in so your plan and credits are kept for you, as described in the terms of service."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

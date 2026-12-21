@@ -1,0 +1,16 @@
+{
+  "name": "Home Design",
+  "short_name": "Home Design",
+  "description": "Upload a room photo, pick a style, and see your own room redesigned. No sign-up, no watermark. Free on your device, or faster HD renders with credits.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#d9a441",
+  "theme_color": "#d9a441",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

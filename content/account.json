@@ -1,0 +1,73 @@
+{
+  "title": "Your Account - Home Design",
+  "description": "Your Home Design account: the cloud renders left this month, the room redesigns you saved, and how to change or cancel your plan.",
+  "h1": "Your Account at Home Design",
+  "heroText": "This page shows your plan, the cloud renders you have left and the room redesigns you saved. Nothing here is needed for the free tool, which works on your device without an account.",
+  "ctas": [
+    {
+      "label": "Redesign a room now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plan-and-renders",
+      "title": "Your plan and renders",
+      "body": "Your current plan is listed with the cloud renders still available this month.",
+      "items": [
+        {
+          "title": "Monthly reset",
+          "body": "The allowance starts again with each new billing month. Renders not used do not carry over."
+        },
+        {
+          "title": "Allowance used",
+          "body": "When the count reaches zero, cloud renders pause until the reset. The message here says the date."
+        },
+        {
+          "title": "Free credits",
+          "body": "None are added here: cloud renders are sold only with a paid plan or a credit pack."
+        }
+      ]
+    },
+    {
+      "id": "saved-redesigns",
+      "title": "Your saved redesigns",
+      "body": "Each room redesign you saved has its own link, opening a before-and-after page.",
+      "items": [
+        {
+          "title": "Open one",
+          "body": "A saved page, such as a minimalist bedroom or a kitchen in a modern style, shows the original photo beside the restyled image."
+        },
+        {
+          "title": "Delete one",
+          "body": "Removing a saved redesign takes its shared page down as well."
+        }
+      ]
+    },
+    {
+      "id": "manage",
+      "title": "Change or cancel your plan",
+      "body": "You can move to a larger plan, buy a credit pack or cancel from here.",
+      "items": [
+        {
+          "title": "Compare plans",
+          "body": "Allowances and prices are on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "After cancelling",
+          "body": "Your remaining renders stay usable to the end of the period you paid for. Refunds follow the [refund policy](/refund/)."
+        },
+        {
+          "title": "Close your account",
+          "body": "Ask through the [contact page](/contact/). This deletes your account and saved redesigns."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your Account - Home Design"
+  }
+}
