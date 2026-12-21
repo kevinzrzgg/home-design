@@ -60,8 +60,8 @@ export async function handleApi(request, env, ctx) {
     const email = String(body?.email ?? "").trim(), message = String(body?.message ?? "").trim(), name = String(body?.name ?? "").trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 5 || message.length > 5000) return json({ error: "invalid" }, 400);
     if (!env.DB) return json({ error: "store_unavailable" }, 503);
-    await storeContact(env.DB, { email, message, name, page: String(body?.page ?? ""), ip });
-    return json({ ok: true });
+    await storeContact(env.DB, { email, message, name, path: String(body?.path ?? ""), ip });
+    return json({ ok: true, stored: true });
   }
   if (path === "/api/_site/contact" && method !== "POST") return json({ error: "method_not_allowed" }, 405, { allow: "POST" });
 
