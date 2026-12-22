@@ -1413,6 +1413,12 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-XW6F3R10W1"
+    "ga4": "G-XW6F3R10W1",
+    "clarity": "zwsbl5h52u",
+    "gtm": "GTM-N3ZSRWCV",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "home-design.space"
+    }
   }
 }
