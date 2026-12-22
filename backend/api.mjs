@@ -3,6 +3,7 @@
 import { rateLimited, storeContact } from "./contact.mjs";
 import { handleEvents } from "./events.mjs";
 import { startGoogleAuth, handleGoogleCallback, getSessionUser, endSession, signOutHeaders, googleConfigured } from "./auth.mjs";
+import { payStatus, payPlan, payCheckout, payReturn, payPortal, payWebhook } from "./pay.mjs";
 
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
@@ -10,12 +11,13 @@ const json = (body, status = 200, headers = {}) =>
 const TIERS = [
   { id: "free", name: "Free", cloud_renders_per_month: 0 },
   { id: "pro", name: "Pro", cloud_renders_per_month: 50 },
+  { id: "pro-annual", name: "Pro yearly", cloud_renders_per_month: 50 },
   { id: "studio", name: "Studio", cloud_renders_per_month: 200 },
+  { id: "studio-annual", name: "Studio yearly", cloud_renders_per_month: 200 },
   { id: "credits-20", name: "20 Credits", cloud_renders_per_month: 20, expires: false },
 ];
 
-const hasKeys = (env) => Boolean(env.SHIPSITE_SECRET_PAYMENT_MERCHANT_ID && env.SHIPSITE_SECRET_PAYMENT_PRIVATE_KEY);
-const live = (env) => env.SHIPSITE_ENVIRONMENT === "production" && hasKeys(env);
+
 
 export async function handleApi(request, env, ctx) {
   const url = new URL(request.url);
@@ -42,8 +44,8 @@ export async function handleApi(request, env, ctx) {
   // redirect, never on a raw JSON error; the page's own fetch calls keep JSON.
   if (path === "/api/pay/status") return payStatus(request, env);
   if (path === "/api/pay/plan") return payPlan(request, env);
-  if (path === "/api/pay/checkout" && (method === "GET" || method === "POST")) return payCheckout(request, env);
-  if (path === "/api/pay/return" && (method === "GET" || method === "POST")) return payReturn(request, env);
+  if (path === "/api/pay/checkout" && (method === "GET" || method === "POST")) return payCheckout(request, env, url);
+  if (path === "/api/pay/return" && (method === "GET" || method === "POST")) return payReturn(request, env, url);
   if (path === "/api/pay/portal") return payPortal(request, env);
   if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
   if (path === "/api/pay/webhook") return json({ error: "method_not_allowed" }, 405, { allow: "POST" });
