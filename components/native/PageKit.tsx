@@ -62,8 +62,8 @@ export function DataTable({ table }: { table: NonNullable<PageSection["table"]> 
   );
 }
 
-/** The copy's sections in their order: body, items as cards, steps as ordered points, tables. */
-export function Sections({ sections }: { sections: PageSection[] }) {
+/** The copy's sections in their order: body, items as cards, steps as ordered points, tables. `tail` adds one closing element inside a named section (e.g. the manage entry under the plan cards). */
+export function Sections({ sections, tail }: { sections: PageSection[]; tail?: (section: PageSection) => ReactNode }) {
   return (
     <>
       {sections.map((s) => (
@@ -77,6 +77,7 @@ export function Sections({ sections }: { sections: PageSection[] }) {
               {s.image.caption ? <figcaption>{s.image.caption}</figcaption> : null}
             </figure>
           ) : null}
+          {tail?.(s)}
         </Section>
       ))}
     </>

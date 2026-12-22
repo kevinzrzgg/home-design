@@ -169,7 +169,7 @@
     },
     {
       "question": "How do I cancel, and what happens to my credits?",
-      "answer": "Cancel at any time through the [contact form](/contact/). You keep the plan and the credits left until the end of the period you already paid for, and nothing is charged after that."
+      "answer": "You can manage or cancel from the account menu at the top right (Manage subscription), or from the Manage link on this page while signed in. You keep the plan and the credits left until the end of the period you already paid for, and nothing is charged after that."
     },
     {
       "question": "Do unused credits carry over?",
@@ -268,7 +268,7 @@
             "name": "How do I cancel, and what happens to my credits?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel at any time through the contact form (https://site.example/contact/). You keep the plan and the credits left until the end of the period you already paid for, and nothing is charged after that."
+              "text": "You can manage or cancel from the account menu at the top right (Manage subscription), or from the Manage link on this page while signed in. You keep the plan and the credits left until the end of the period you already paid for, and nothing is charged after that."
             }
           },
           {

@@ -1,6 +1,7 @@
 import { Chrome, Faqs, Sections } from "./PageKit";
 import { Section } from "../Layout";
 import CheckoutErrorNotice from "../CheckoutErrorNotice";
+import ManageSubscriptionLink from "./ManageSubscriptionLink";
 import type { NativeRouteProps } from "./registry";
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
@@ -12,7 +13,10 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           <a key={i} className={c.primary ? "ss-primary" : "ss-secondary"} href={c.href} data-shipsite-cta="">{c.label}</a>
         ))}
       </Section>
-      <Sections sections={content.sections} />
+      <Sections
+        sections={content.sections}
+        tail={(s) => (s.id === "plans" ? <ManageSubscriptionLink /> : null)}
+      />
       <Faqs faq={content.faq} />
     </Chrome>
   );
