@@ -18,28 +18,34 @@
       "items": [
         {
           "title": "Free",
-          "body": "See your own room in a new style on your phone or computer, with no sign-in and no count, and download the before and after with no watermark. $0, for as long as you like."
+          "body": "See your own room in a new style on your phone or computer, with no sign-in and no count, and download the before and after with no watermark. $0, for as long as you like.",
+          "cta": { "label": "Use the free tool", "href": "/" }
         },
         {
           "title": "Pro",
           "price": { "amount": "$2.90", "regular": "$9", "note": "then $9/mo" },
-          "body": "Recommended. Sharper, more realistic renders of a room you are redoing. $2.90 for your first month as a new customer, then $9 a month. Cancel anytime. 50 cloud renders a month."
+          "body": "Recommended. Sharper, more realistic renders of a room you are redoing. $2.90 for your first month as a new customer, then $9 a month. Cancel anytime. 50 cloud renders a month.",
+          "cta": { "label": "Get Pro", "href": "/api/pay/checkout?plan=pro" }
         },
         {
           "title": "Pro, billed yearly",
-          "body": "One charge covers the year, and nothing more is due until the same date next year. $7.50 a month, save 17%, billed $90 a year."
+          "body": "One charge covers the year, and nothing more is due until the same date next year. $7.50 a month, save 17%, billed $90 a year.",
+          "cta": { "label": "Get Pro yearly", "href": "/api/pay/checkout?plan=pro-annual" }
         },
         {
           "title": "Studio",
-          "body": "Get every room and listing done without watching a queue. Everything in Pro. $24 a month, cancel anytime. 200 cloud renders a month."
+          "body": "Get every room and listing done without watching a queue. Everything in Pro. $24 a month, cancel anytime. 200 cloud renders a month.",
+          "cta": { "label": "Get Studio", "href": "/api/pay/checkout?plan=studio" }
         },
         {
           "title": "Studio, billed yearly",
-          "body": "An example: a host with three listings of four rooms each, restyling every room once a month, stays well inside the allowance. $20 a month, save 17%, billed $240 a year."
+          "body": "An example: a host with three listings of four rooms each, restyling every room once a month, stays well inside the allowance. $20 a month, save 17%, billed $240 a year.",
+          "cta": { "label": "Get Studio yearly", "href": "/api/pay/checkout?plan=studio-annual" }
         },
         {
           "title": "20 Credits",
-          "body": "A few crisp renders, bought once and used whenever. $5.90 once, no renewal. 20 cloud renders that never expire."
+          "body": "A few crisp renders, bought once and used whenever. $5.90 once, no renewal. 20 cloud renders that never expire.",
+          "cta": { "label": "Buy 20 Credits", "href": "/api/pay/checkout?plan=credits-20" }
         }
       ]
     },

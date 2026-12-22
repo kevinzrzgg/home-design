@@ -23,4 +23,5 @@ _(none yet)_
 - 2026-12-18 · Room restyle as an in-browser SD-Turbo img2img has no working path yet: the only open ONNX export (jdp8/sd-turbo-onnx) is 2.6 GB fp32 with no licence file, and the check runner's Chromium has no WebGPU at all, so the too — why: Measured on 2026-12-18: navigator.gpu false in Playwright Chromium with WebGPU flags; Hugging Face file listing shows unet 1738 MB, text_encoder 682 MB, vae 236 MB. (from run_8fc4b505-a5c)
 
 ## Lessons
+- 2026-12-22 · Production analytics CSP: the served script-src only appears when wrangler.toml [env.production.vars] sets CSP_SCRIPT_SRC="enforce"; without it worker.mjs sends no script-src and withMeasurementHosts never runs. Tag host — why: The worker's CSP pass skips script-src unless the var is "enforce", and the measurement-hosts merge only runs when the policy already has script-src — a missing var silently drops GA4/Clarity/GTM hosts with no build error. (from run_3e95473d-fe3)
 - 2026-12-18 · 首页草稿里我写的 data-split 栅格把工具卡压成了约 70px 的窄条，手机上主按钮落到首屏中部以下。 — why: 工作台的栅格由布局套件负责，自己的样式不要覆盖 ss-tool-body 的分栏；部件只设 min-width:0，结构交给套件。 (from run_ea6bd066-bca-design)
