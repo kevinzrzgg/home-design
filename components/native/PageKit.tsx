@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { Brand, Cards, Faq, Footer, Header, Points, Section, type FaqEntry, type Point } from "../Layout";
-import AccountArea from "../AccountArea";
+import { AccountArea } from "../AccountArea";
 import type { PageContent, PageSection } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 
