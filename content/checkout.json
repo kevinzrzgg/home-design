@@ -1,54 +1,28 @@
 {
   "title": "Checkout - Home Design",
-  "description": "Checkout for Home Design paid plans: see the plan you picked, its price, how often it renews and the intro price for new customers, then pay securely.",
-  "h1": "Checkout at Home Design",
-  "heroText": "Checkout is where you pay for the plan you chose on the pricing page. The order summary shows the plan name, the price you pay today and how often it renews, so nothing is a surprise on your statement.",
-  "ctas": [
-    {
-      "label": "Compare plans and prices",
-      "href": "/pricing/",
-      "primary": true
-    }
-  ],
+  "description": "Buy a Home Design plan through Stripe checkout: pick a plan on the pricing page, pay, and your cloud images unlock right away.",
+  "h1": "Checkout",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-you-pay-today",
-      "title": "What you pay today",
-      "body": "The first figure on the order is always the amount charged now.",
-      "items": [
-        {
-          "title": "Pro for new customers",
-          "body": "The first month costs $2.90. After it, Pro is $9 a month and you can cancel anytime."
-        },
-        {
-          "title": "Credit packs",
-          "body": "A pack is charged once. Its credits never expire."
-        }
-      ]
+      "id": "how-checkout-works",
+      "title": "How checkout works",
+      "body": "Checkout is handled by Stripe, so you pay on a Stripe-hosted page and card details never touch this site. Your account is created with the purchase: sign-in comes with buying, and there is no separate sign-up step."
     },
     {
-      "id": "before-you-pay",
-      "title": "Before you pay",
-      "body": "Two things are worth knowing about a paid plan.",
-      "items": [
-        {
-          "title": "Cloud renders are paid only",
-          "body": "Plans buy cloud renders, drawn by a stronger cloud model. There are no free credits, before or after checkout."
-        },
-        {
-          "title": "Your room photo",
-          "body": "A cloud render sends your photo to the Home Design server. Details are in the [privacy policy](/privacy/)."
-        },
-        {
-          "title": "Refunds and cancelling",
-          "body": "How to cancel and get a refund is on the [refund policy page](/refund/), and the rules of purchase are in the [terms of service](/terms/)."
-        }
-      ]
+      "id": "what-you-get",
+      "title": "What you get",
+      "body": "The plan you buy unlocks its cloud images right away and shows its allowance in your account. Paid cloud images work alongside the free path that runs on your own device. Exact prices, allowances and the one-time credit pack are on the pricing page."
+    },
+    {
+      "id": "problems-with-a-payment",
+      "title": "Problems with a payment",
+      "body": "If a charge looks wrong or a plan did not unlock, write through [the contact page](/contact/) with the plan name, the charge date and the email you paid with, and we will fix it or refund it under [the refund policy](/refund/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Checkout - Home Design"
+    "@type": "WebPage"
   }
 }

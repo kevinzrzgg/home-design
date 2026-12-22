@@ -2,23 +2,11 @@
   "available": [
     "/images/upload-example-room.png",
     "/images/vision-manifest.json",
-    "/images/entities/roomsketcher-free.svg",
-    "/images/entities/ai-home-design-free.svg",
-    "/images/entities/reimaginehome-free.svg",
-    "/images/entities/row-price-per-render.svg",
-    "/images/entities/row-runtime.svg",
-    "/images/entities/row-time.svg",
-    "/images/entities/row-resolution.svg",
-    "/images/entities/row-styles.svg",
-    "/images/entities/row-queue.svg",
-    "/images/entities/row-upload.svg",
-    "/images/entities/row-credits.svg",
-    "/images/entities/row-renewal.svg",
-    "/images/entities/pro-monthly.svg",
-    "/images/entities/pro-yearly.svg",
-    "/images/entities/studio-monthly.svg",
-    "/images/entities/studio-yearly.svg",
-    "/images/entities/credits-20.svg"
+    "/images/entities/plan-price.svg",
+    "/images/entities/plan-quota.svg",
+    "/images/entities/plan-runtime.svg",
+    "/images/entities/plan-expiry.svg",
+    "/images/entities/plan-renewal.svg"
   ],
   "missing": []
 }

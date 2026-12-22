@@ -1,245 +1,191 @@
 {
   "title": "Home Design: Redesign Your Room From a Photo, Free",
-  "description": "Home Design restyles a room photo in the style you choose. Free on your own device with no sign-in and no watermark. Download the before and after.",
-  "h1": "Home Design: your room, restyled from a photo",
-  "heroText": "Upload a room photo, pick a design style and see your room restyled beside the original — free, on your own device, with no sign-in and no daily count.",
+  "description": "Redesign a room from a photo in your browser. Pick a style, see a before-and-after of your own space, and download the result free, with no sign-up.",
+  "h1": "Home Design",
+  "heroText": "Upload a photo of your room, choose a style, and get a redesigned version of the same space beside the original. The free result is made on your own device: no sign-up, no account, and the photo never leaves it. Download the before-and-after without a watermark and use it however you like.",
   "ctas": [
     {
       "label": "Redesign my room",
-      "href": "#room-restyle",
-      "primary": false
+      "href": "/",
+      "primary": true
     },
     {
-      "label": "See plans and credits",
+      "label": "See what the cloud plan adds",
       "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "There is nothing to install and nothing to learn. Three steps sit between the photo on your phone and a picture of your room in another style.",
+      "id": "tool-explanation",
+      "title": "How the room redesign works",
+      "body": "The tool does one job: it takes the room photo you already have and returns a redesigned image of that same room in the style you picked. You keep both versions, so the change is easy to judge. Here is what happens from the moment you pick a file.",
       "steps": [
         {
-          "title": "Take a straight-on photo",
-          "body": "Stand in a corner with the lights on and the window in frame if you can. A tidy room gives the clearest result, and an ordinary phone photo is sharp enough."
+          "title": "Add your room photo",
+          "body": "Any clear photo of the space works: a living room, bedroom, kitchen or home office, shot from where you normally stand. The tool reads the walls, windows and furniture in the picture, so it can keep the room's shape while it changes the look."
         },
         {
-          "title": "Pick a design style",
-          "body": "The free tool offers eight styles, among them modern, minimalist, Scandinavian and Japandi. Choose the one closest to how you want to live; the [paid plans](/pricing/) add more styles. [Which style does what](/about/#styles) describes what each one changes."
+          "title": "Choose a style",
+          "body": "Pick the look you want the room redesign to move toward, from warm minimal to bold color palette choices. The style steers the new wall treatment, furniture and home decor in the result."
         },
         {
-          "title": "Wait for the render",
-          "body": "The image is made in your browser by an image model, a method this [open-source project that runs image models in a browser](https://github.com/mlc-ai/web-stable-diffusion) shows working with no server at all. Expect about 1 to 5 minutes."
+          "title": "Wait for the result",
+          "body": "The image is rendered on your own device, not on a server. The first render downloads the model files, which can take several minutes; after that they are cached and the next room is faster. A progress bar keeps you posted the whole time."
         },
         {
           "title": "Compare and download",
-          "body": "The result opens beside your photo so you can check that walls, windows and doors line up. Save the pair as one picture, or send the same photo through another style."
-        }
-      ],
-      "image": {
-        "src": "/images/upload-example-room.png",
-        "alt": "A straight-on phone photo of a furnished living room, the kind of photo to upload",
-        "caption": "The kind of photo to upload: straight-on, lights on, the window in frame."
-      }
-    },
-    {
-      "id": "styles",
-      "title": "Which style does what",
-      "body": "A style is an instruction, so one room can end up in four moods without a wall moving.",
-      "items": [
-        {
-          "title": "Modern",
-          "body": "Clean lines, a neutral palette and few accessories. Heavy curtains go, surfaces clear, and furniture on slim legs replaces bulky pieces."
-        },
-        {
-          "title": "Minimalist",
-          "body": "Fewer things and more empty floor. Storage closes behind plain doors and one or two objects carry the whole room."
-        },
-        {
-          "title": "Scandinavian",
-          "body": "Pale wood, white walls and wool textiles, set out to catch every hour of daylight. Suits a small or north-facing room."
-        },
-        {
-          "title": "Japandi",
-          "body": "Low furniture, natural materials and muted earth tones, with the calm of Japanese rooms and the warmth of Nordic ones."
+          "body": "The finished result appears beside your original photo as a before-and-after pair. Download the redesigned image without a watermark, straight from the page, and no account is ever asked for."
         }
       ]
     },
     {
-      "id": "examples",
-      "title": "What changes in each room",
-      "body": "Each room redesign keeps the shape of the space and reworks what is in it. Here is what to look for in the rooms people upload most.",
+      "id": "what-you-can-try",
+      "title": "What to try first",
+      "body": "Most visitors start with the room they are about to spend money on. The tool is built for exactly that moment: you want to see a look on your own walls before you buy paint, a sofa or a whole new layout. These uses are where it pays off quickest.",
       "items": [
         {
-          "title": "Bedroom",
-          "body": "The bed, wardrobes and lighting take on the new look. A second run with a different style often suits a bedroom better than the first."
+          "title": "Test a color palette",
+          "body": "Try a wall colour or a full palette on your own room instead of a sample pot on one wall. If the green you liked online looks heavy in your light, you will see it before the paint is bought."
         },
         {
-          "title": "Living room",
-          "body": "A seating group can become a sleek set or a softer one, with the rug, shelves and wall colour following."
+          "title": "Compare furniture looks",
+          "body": "See how the same room reads with low, modern pieces against warmer, traditional home decor. A redesign that looks right in a catalogue can feel wrong in your proportions; the before-and-after shows it in your room."
         },
         {
-          "title": "Kitchen",
-          "body": "Cabinet fronts, worktops and handles change with the style, which makes it a quick way to test a colour before painting."
+          "title": "Rehearse a renovation",
+          "body": "Before you commit to a renovation, render the finished look. Estate agents pay for the same job under the name virtual staging; here you run it yourself on photos of your own place."
         },
         {
-          "title": "Bathroom",
-          "body": "Small rooms respond fast to a change of tiles and lighting. Photograph them from the doorway with the mirror in frame."
+          "title": "Try styles room by room",
+          "body": "Run the same style through every room, or give each room its own. Seeing a consistent look across your home design is the fastest way to decide what to actually buy."
         }
       ]
     },
     {
-      "id": "free-elsewhere",
-      "title": "What free means elsewhere",
-      "body": "Most tools that restyle a room photo ask for an account or cap the free uses. Their own pricing pages said the following on 18 December 2026.",
-      "table": {
-        "caption": "Free offers at other room redesign tools",
-        "columns": [
-          "Tool",
-          "Its free offer"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "RoomSketcher",
-              "Free plan needs an account and starts with 2 credits"
-            ],
-            "status": "working",
-            "recordKey": "roomsketcher-free",
-            "evidenceRefs": [
-              "ev_057"
-            ],
-            "observedAt": "2026-12-18",
-            "sourceUrl": "https://www.roomsketcher.com/pricing/"
-          },
-          {
-            "cells": [
-              "AI Home Design",
-              "30 credits, given on sign-up"
-            ],
-            "status": "working",
-            "recordKey": "ai-home-design-free",
-            "evidenceRefs": [
-              "ev_058"
-            ],
-            "observedAt": "2026-12-18",
-            "sourceUrl": "https://aihomedesign.io"
-          },
-          {
-            "cells": [
-              "REimagineHome",
-              "5 free designs for new users"
-            ],
-            "status": "working",
-            "recordKey": "reimaginehome-free",
-            "evidenceRefs": [
-              "ev_055"
-            ],
-            "observedAt": "2026-12-18",
-            "sourceUrl": "https://www.reimaginehome.ai/pricing"
-          }
-        ],
-        "lastCheckedAt": "2026-12-18"
-      }
-    },
-    {
-      "id": "limitations",
-      "title": "What the free render cannot do",
-      "body": "The free image is softer and slower than a paid one: it comes out at 768 pixels and can blur small details such as the print on a label. It keeps the room's structure, but it may add or drop a piece of furniture, so read it as a preview of a mood, not a plan of what to buy. If it is too soft for you, that is exactly what a [paid plan](/pricing/) changes. [How a result is made](/about/) covers both routes in full, and [what changes in each room](/about/#what-changes-in-each-room) shows what to look for. Other room tools ask for an account or cap their free uses; [what free means elsewhere](/about/#free-elsewhere) has the comparison."
-    },
-    {
-      "id": "before-after",
-      "title": "A real bedroom, before and after",
-      "body": "Words only go so far, so here is the example room photo this guide uses, shown exactly as it is. An Industrial restyle of a room like this pushes it toward exposed materials and a darker palette: concrete, brick and blackened steel come forward, warm wood sits beside black metal frames in the furniture, and a statement pendant light takes the place of a soft central glow. This free AI home design pass shows that change on your own photo rather than on a stock room: press “Restyle my room” in the tool above with Industrial chosen, and the before and after appear side by side, downloadable and without a watermark.",
+      "id": "free-and-private",
+      "title": "Free, and your photo stays yours",
+      "body": "The free tool runs entirely in your browser. Your photo is not uploaded anywhere to make the free result, and nothing about the job is tied to an account, because there is no account. That is the trade: free and private, but slower, because your device does the work. If you would rather have the result from a stronger cloud model instead of waiting, the paid plans on the [pricing page](/pricing/) sell exactly that.",
       "image": {
         "src": "/images/upload-example-room.png",
-        "alt": "A straight-on phone photo of a furnished living room in its original style, before any restyle",
-        "caption": "The example room, before — shown here exactly as the photo is, not as a pre-made pair. Choose it in the tool above and press “Restyle my room” to see its Industrial after."
+        "alt": "A person sitting on a couch looking at their phone in a living room",
+        "credit": "RDNE Stock project via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/man-sitting-on-couch-while-using-cellphone-6414646/"
       }
     },
     {
-      "id": "what-changed",
-      "title": "What the restyle changed",
-      "body": "A restyle is an instruction about mood and materials, not a rebuild: the home design tool lays the Industrial look over the room's bones rather than redrawing them. Here is the split in words, so you know what to look for in your own result.",
-      "table": {
-        "caption": "What an Industrial restyle keeps and what it changes",
-        "columns": ["Stays as it is", "What Industrial changes"],
-        "rows": [
-          { "cells": ["The walls, windows and doors keep their place", "The colour palette darkens: greys, browns and blacks come forward"] },
-          { "cells": ["The layout stays the room's own", "Materials turn exposed: brick, concrete and blackened steel read through the finish"] },
-          { "cells": ["The daylight and the camera's view", "Furniture and textiles swap to metal-and-wood frames, leather and heavier fabrics"] },
-          { "cells": ["Nothing structural moves", "Lighting becomes a statement: a black metal pendant instead of a diffuse glow"] }
-        ]
-      }
+      "id": "who-it-is-for",
+      "title": "Who Home Design is for",
+      "body": "Homeowners and renters in the middle of a decorating decision. You do not need design software, a floor plan or any training: if you can take a photo of your room, you can use the tool. It is not a drawing program and it does not produce construction documents; it answers one question, which is what this room could look like. If you want to know who runs the site and what it does and does not do, that is on the [about page](/about/)."
     },
     {
-      "id": "run-yours",
-      "title": "Run the same restyle on your photo",
-      "body": "This free AI home design tool works on any room photo, entirely on your device, with no sign-in. [Open the tool](#room-restyle) and give it three things: choose a photo of your room, pick Industrial — or any of the eight styles — and press “Restyle my room”. Your before and after appear beside each other to compare, and the download saves the pair as one picture with no watermark."
+      "id": "start-now",
+      "title": "See your room redesigned",
+      "body": "Pick a photo, pick a style, and judge the result on your own walls before you spend a cent."
     }
   ],
   "faq": [
     {
-      "question": "Is my photo uploaded?",
-      "answer": "Not on the free path: the picture is made in your browser and never leaves your device. A paid cloud render does send it to the site's server, which removes it within 24 hours. The [privacy policy](/privacy/) has the full picture."
+      "question": "Is the room redesign really free?",
+      "answer": "Yes. The whole tool runs on your own device, so a free result costs you nothing and the site nothing. There is no sign-up, no daily count and no watermark on the download. The paid plans only add speed: results rendered in the cloud instead of on your device."
     },
     {
-      "question": "What does the paid plan add?",
-      "answer": "A stronger cloud model returns a sharper 1024-pixel image in about 20 seconds, with more styles, including one you describe in your own words. The [plans and credits](/pricing/) page lists each allowance."
+      "question": "Why is the first render slow?",
+      "answer": "The free result is rendered on your device, and the first run has to download the model files, which are large. That download is cached, so later renders are quicker. If you would rather not wait at all, a paid cloud render usually returns in well under a minute."
     },
     {
-      "question": "Can I use it on my phone?",
-      "answer": "Yes. Upload from your camera roll and save the before and after back to it. A render takes longer on a phone than on a laptop."
+      "question": "Is my photo uploaded to a server?",
+      "answer": "Not for a free result. The image is processed in your browser and the file never leaves your device. A cloud render is different: making one sends your photo to the site's server for processing, which is why cloud images are part of the paid plans."
     },
     {
-      "question": "Can I run one photo through several styles?",
-      "answer": "Yes. Every style is its own render and each one starts from your original photo, so the styles never build on one another."
+      "question": "Can I use the result commercially?",
+      "answer": "Yes. The redesigned image is yours to download without a watermark, so you can use it in a listing, a moodboard or a client presentation. You are responsible for having the right to photograph the room in the first place."
     },
     {
-      "question": "Does it work on a whole house?",
-      "answer": "One room per photo. For several rooms, upload each one on its own. The Studio plan can render up to 3 rooms in a row."
+      "question": "What photos work best?",
+      "answer": "A well-lit, straight-on photo of one room, taken from standing height, gives the cleanest result. Cluttered or very dark photos make it harder for the tool to keep the room's geometry, so the before-and-after may drift from your actual space."
     },
     {
-      "question": "Who can I ask if a result looks wrong?",
-      "answer": "Write through the [contact form](/contact/). Include the photo, the style you chose and what you expected to see, and say whether it was a free or a paid render."
+      "question": "Who can I contact about a wrong result?",
+      "answer": "Write through the form on the [contact page](/contact/). Include the photo you used, the style you picked and what you expected, and you will get a reply from the site's owner."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": "https://site.example/#org",
-        "name": "Home Design",
-        "url": "https://site.example/"
-      },
-      {
         "@type": "WebSite",
-        "@id": "https://site.example/#site",
-        "name": "Home Design",
-        "url": "https://site.example/",
-        "publisher": {
-          "@id": "https://site.example/#org"
-        }
+        "@id": "https://home-design.space/#website",
+        "url": "https://home-design.space/",
+        "name": "Home Design"
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://site.example/#tool",
+        "@id": "https://home-design.space/#app",
         "name": "Home Design",
-        "url": "https://site.example/",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web browser",
-        "description": "Upload a room photo, pick a design style and get a before and after of your own room, free on your own device.",
+        "url": "https://home-design.space/",
+        "description": "Redesign a room from a photo in your browser and download a watermark-free before-and-after.",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        },
-        "publisher": {
-          "@id": "https://site.example/#org"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://home-design.space/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the room redesign really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The whole tool runs on your own device, so a free result costs you nothing and the site nothing. There is no sign-up, no daily count and no watermark on the download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the first render slow?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free result is rendered on your device, and the first run has to download the model files, which are large. That download is cached, so later renders are quicker."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my photo uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not for a free result. The image is processed in your browser and the file never leaves your device. A cloud render sends your photo to the site's server for processing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the result commercially?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The redesigned image is yours to download without a watermark, so you can use it in a listing, a moodboard or a client presentation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What photos work best?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A well-lit, straight-on photo of one room, taken from standing height, gives the cleanest result."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who can I contact about a wrong result?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write through the form on the contact page, including the photo, the style and what you expected."
+            }
+          }
+        ]
       }
     ]
   }

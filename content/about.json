@@ -1,179 +1,33 @@
 {
   "title": "About Home Design",
-  "description": "Home Design restyles a room photo in a chosen style. Here is how a result is made, where it runs, what the tool leaves out, and who runs the site.",
+  "description": "Home Design redesigns a room photo in the style you pick. Learn who runs it, how results are made, and what it does not do.",
   "h1": "About Home Design",
-  "heroText": "Home Design is a room redesign tool for homeowners, renters, hosts and agents who want to see their own room in a new style before spending money on it.",
-  "ctas": [
-    {
-      "label": "Redesign my room",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "",
+  "ctas": [],
   "sections": [
+    {
+      "id": "what-this-is",
+      "title": "What this is",
+      "body": "Home Design is an ai room design tool: you upload one room photo, pick a style, and get a redesigned image of the same room beside the original. It is for homeowners and renters deciding how a space could look before they spend money on it."
+    },
     {
       "id": "how-a-result-is-made",
       "title": "How a result is made",
-      "body": "The tool reads one photograph of a room and returns that room redrawn in a style, beside the original. Which route the picture takes depends on whether the render is free or paid.",
-      "items": [
-        {
-          "title": "What it reads",
-          "body": "One photo, taken on a phone or camera. The free route accepts files up to 15 MB; a paid cloud render accepts up to 30 MB. It reads walls, windows, doors and furniture to keep the room's layout."
-        },
-        {
-          "title": "The free route",
-          "body": "The image model loads into your browser and runs on your own device. The photo never leaves it. It needs a recent browser such as Chrome or Edge, and on an older phone it can take long or fail to start."
-        },
-        {
-          "title": "The paid route",
-          "body": "The photo goes to the site's server and on to a stronger cloud model, which returns a sharper image. The server removes the photo within 24 hours. This route is sold on the [paid plans](/pricing/) only."
-        }
-      ]
-    },
-    {
-      "id": "what-changes-in-each-room",
-      "title": "What changes in each room",
-      "body": "Each room redesign keeps the shape of the space and reworks what is in it. Here is what to look for in the rooms people upload most.",
-      "items": [
-        {
-          "title": "Bedroom",
-          "body": "The bed, wardrobes and lighting take on the new look. A second run with a different style often suits a bedroom better than the first."
-        },
-        {
-          "title": "Living room",
-          "body": "A seating group can become a sleek set or a softer one, with the rug, shelves and wall colour following."
-        },
-        {
-          "title": "Kitchen",
-          "body": "Cabinet fronts, worktops and handles change with the style, which makes it a quick way to test a colour before painting."
-        },
-        {
-          "title": "Bathroom",
-          "body": "Small rooms respond fast to a change of tiles and lighting. Photograph them from the doorway with the mirror in frame."
-        }
-      ]
-    },
-    {
-      "id": "styles",
-      "title": "Which style does what",
-      "body": "A style is an instruction, so one room can end up in four moods without a wall moving.",
-      "items": [
-        {
-          "title": "Modern",
-          "body": "Clean lines, a narrow colour set and little on display. Surfaces stay flat, hardware goes quiet, and the room reads larger than it is."
-        },
-        {
-          "title": "Minimalist",
-          "body": "The strongest edit. Furniture count drops, storage closes over, and the palette narrows to two or three calm colours."
-        },
-        {
-          "title": "Scandinavian",
-          "body": "Pale woods, white walls and textiles, and daylight kept unobstructed. The room keeps its furniture but reads lighter."
-        },
-        {
-          "title": "Japandi",
-          "body": "Scandinavian lightness with Japanese restraint: low furniture, warm neutrals and one or two crafted pieces."
-        }
-      ]
+      "body": "The free result runs on your own device, so your room photo is never uploaded. For cloud images, your input is sent to the site's server and a stronger cloud model renders the redesign; the before-and-after pair is yours to download without a watermark. You can pick from a range of interior design styles."
     },
     {
       "id": "what-it-does-not-do",
-      "title": "What it leaves out",
-      "body": "Home Design does one job on purpose.",
-      "items": [
-        {
-          "title": "No drawings",
-          "body": "It does not draw floor plans, move walls or produce anything a builder could work from."
-        },
-        {
-          "title": "No measurements or costs",
-          "body": "It does not measure a room, price a piece of furniture or link to a shop."
-        },
-        {
-          "title": "No editing by hand",
-          "body": "You cannot drag a sofa or repaint one wall. To change the result, choose another style and render again."
-        },
-        {
-          "title": "No guaranteed outcome",
-          "body": "A render is an impression of a style. How a real room turns out depends on the paint, fabric and furniture you actually buy."
-        }
-      ]
-    },
-    {
-      "id": "free-elsewhere",
-      "title": "What free means elsewhere",
-      "body": "Most tools that restyle a room photo ask for an account or cap the free uses. Their own pricing pages said the following on 18 December 2026.",
-      "table": {
-        "caption": "Free offers at other room redesign tools",
-        "columns": [
-          "Tool",
-          "Its free offer"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "RoomSketcher",
-              "Free plan needs an account and starts with 2 credits"
-            ],
-            "status": "working",
-            "recordKey": "roomsketcher-free",
-            "evidenceRefs": [
-              "ev_057"
-            ],
-            "observedAt": "2026-12-18",
-            "sourceUrl": "https://www.roomsketcher.com/pricing/"
-          },
-          {
-            "cells": [
-              "AI Home Design",
-              "30 credits, given on sign-up"
-            ],
-            "status": "working",
-            "recordKey": "ai-home-design-free",
-            "evidenceRefs": [
-              "ev_058"
-            ],
-            "observedAt": "2026-12-18",
-            "sourceUrl": "https://aihomedesign.io/"
-          },
-          {
-            "cells": [
-              "REimagineHome",
-              "5 free designs for new users"
-            ],
-            "status": "working",
-            "recordKey": "reimaginehome-free",
-            "evidenceRefs": [
-              "ev_055"
-            ],
-            "observedAt": "2026-12-18",
-            "sourceUrl": "https://www.reimaginehome.ai/pricing"
-          }
-        ],
-        "lastCheckedAt": "2026-12-18"
-      }
+      "title": "What it does not do",
+      "body": "It does not draw floor plan or furniture layout diagrams, does not build moodboards, and does not sell furniture or link you to shops. It returns images, not measurements."
     },
     {
       "id": "who-runs-it",
-      "title": "Who runs Home Design",
-      "body": "Home Design is an independent site run by its owner, with no company or design studio behind it. It is not affiliated with any other design tool or brand. It was built so the first render needs no account, and questions go through the [contact page](/contact/)."
+      "title": "Who runs it",
+      "body": "Home Design is an independent site run by its owner. Questions, corrections and deletion requests go through [the contact page](/contact/). To try the tool itself, [redesign your own room](/) from the home page; cloud image plans and prices are on [the pricing page](/pricing/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "About Home Design",
-    "description": "How Home Design makes a room redesign, what it leaves out, and who runs it.",
-    "author": {
-      "@type": "Organization",
-      "name": "Home Design",
-      "url": "https://site.example/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Home Design",
-      "url": "https://site.example/"
-    },
-    "mainEntityOfPage": "https://site.example/about/"
+    "@type": "WebPage"
   }
 }
