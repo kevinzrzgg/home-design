@@ -1,18 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { uiStringsFor } from "../lib/ui-strings";
 
-/** A friendly notice when the pricing page is opened with ?checkout=error
- *  (the checkout route redirects here when a checkout cannot start). */
-export default function CheckoutErrorNotice() {
-  const [shown, setShown] = useState(false);
+type T = ReturnType<typeof uiStringsFor>;
+
+/** A friendly notice for the state a checkout return leaves in the URL:
+ *  paid (payment received), unavailable (sales not connected right now) or
+ *  error (a checkout could not start). Hidden when the URL says nothing. */
+export default function CheckoutErrorNotice({ t }: { t: T }) {
+  const [state, setState] = useState<"paid" | "unavailable" | "error" | null>(null);
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("checkout") === "error") setShown(true);
+    const v = new URLSearchParams(window.location.search).get("checkout");
+    if (v === "paid" || v === "unavailable" || v === "error") setState(v);
   }, []);
-  if (!shown) return null;
+  if (!state) return null;
+  const text = state === "paid" ? t.checkoutPaid : t.checkoutUnavailable;
   return (
-    <p role="status" className="ss-lead">
-      Checkout is temporarily unavailable. The free tool keeps working, and you can try again later.
+    <p role="status" aria-live="polite" className={state === "paid" ? "ss-lead hd-notice-ok" : "ss-lead"}>
+      {text}
     </p>
   );
 }

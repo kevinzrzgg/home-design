@@ -37,24 +37,25 @@
       "items": [
         {
           "title": "Free — $0",
-          "body": "The whole tool on your own device, no sign-in. Free use spends no credits and runs slower, because your device does the rendering."
+          "body": "The whole restyle on your own device, no sign-in: a photo in, a restyled before-and-after out, in seconds. Free use spends no credits and uploads nothing."
         },
         {
           "title": "Pro — $7 a month",
-          "body": "40 cloud images a month from a stronger cloud model, instead of waiting on your device. Renews monthly; cancel anytime."
+          "body": "The full redesign: 40 HD cloud images a month, where the room's walls, furniture and decor are rebuilt in the style you picked. Renews monthly; cancel anytime."
         },
         {
           "title": "Pro yearly — $70 a year",
-          "body": "The same 40 cloud images a month at $5.83 a month, save 17% against monthly billing. Billed $70 once a year."
+          "body": "The same 40 cloud images a month at $5.83 a month — save 17% against monthly billing. Billed $70 once a year."
         },
         {
           "title": "Credit pack — $3.99 once",
-          "body": "10 cloud images that never expire. Pay once, nothing to renew, and the images stay yours until you use them."
+          "body": "10 HD cloud images that never expire. Pay once, nothing to renew, and the images stay yours until you use them."
         }
       ],
       "table": {
         "caption": "What separates the plans",
         "columns": [
+          "",
           "Free",
           "Pro monthly",
           "Pro yearly",
@@ -66,7 +67,8 @@
               "Price",
               "$0",
               "$7 a month",
-              "$70 a year ($5.83 a month)"
+              "$70 a year ($5.83 a month)",
+              "$3.99 once"
             ],
             "status": "working",
             "recordKey": "plan-price",
@@ -77,7 +79,8 @@
               "Cloud images",
               "0",
               "40 a month",
-              "40 a month"
+              "40 a month",
+              "10 one-time"
             ],
             "status": "working",
             "recordKey": "plan-quota",
@@ -87,6 +90,7 @@
             "cells": [
               "Where it runs",
               "your device",
+              "the cloud",
               "the cloud",
               "the cloud"
             ],
@@ -99,7 +103,8 @@
               "Credits expire",
               "never needed",
               "monthly reset",
-              "monthly reset"
+              "monthly reset",
+              "never"
             ],
             "status": "working",
             "recordKey": "plan-expiry",
@@ -110,7 +115,8 @@
               "Renewal",
               "none",
               "monthly",
-              "yearly"
+              "yearly",
+              "none"
             ],
             "status": "working",
             "recordKey": "plan-renewal",
@@ -127,7 +133,7 @@
       "items": [
         {
           "title": "You redesign once or twice",
-          "body": "Stay on the free tool on your device, or buy the credit pack if waiting is the problem."
+          "body": "Stay on the free tool — it is instant and uploads nothing — or buy the credit pack when you want the full HD redesign for a job or two."
         },
         {
           "title": "You redesign every week",
@@ -164,7 +170,7 @@
     },
     {
       "question": "Is the free tool limited?",
-      "answer": "It is not metered: no daily count, no sign-up, no watermark. Its only limit is speed, because the free result renders on your device; the plans buy cloud renders instead of waiting."
+      "answer": "It is not metered: no daily count, no sign-up, no watermark, and the free restyle takes seconds because it runs entirely on your device. What money buys is the deeper redesign: HD cloud renders that rebuild the room's walls, furniture and decor — 40 a month on Pro, or 10 with the one-time pack."
     }
   ],
   "schema": {

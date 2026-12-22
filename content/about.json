@@ -8,12 +8,30 @@
     {
       "id": "what-this-is",
       "title": "What this is",
-      "body": "Home Design is an ai room design tool: you upload one room photo, pick a style, and get a redesigned image of the same room beside the original. It is for homeowners and renters deciding how a space could look before they spend money on it."
+      "body": "Home Design is a room restyling tool that runs in your browser: you drop in one photo of your room, pick a style, and see a restyled version of the same room beside the original. The free restyle reworks the photo's colour, light and mood right on your device; the paid plans add HD cloud renders, where a generative model rebuilds the room's walls, furniture and decor. It is for homeowners and renters deciding how a space could look before they spend money on it."
     },
     {
       "id": "how-a-result-is-made",
       "title": "How a result is made",
-      "body": "The free result runs on your own device, so your room photo is never uploaded. For cloud images, your input is sent to the site's server and a stronger cloud model renders the redesign; the before-and-after pair is yours to download without a watermark. You can pick from a range of interior design styles."
+      "body": "A free result is made entirely on your own device, so your room photo is never uploaded: the browser reads the photo, applies the style and draws the before-and-after pair. Cloud images on the paid plans work differently — the photo is sent to the site's server, where a generative model renders the redesign in about twenty seconds.",
+      "steps": [
+        {
+          "title": "Read the photo",
+          "body": "The browser decodes your file — JPG, PNG or WebP, up to 80 MB — honours its orientation and sizes it for the work, all on your device."
+        },
+        {
+          "title": "Apply the style",
+          "body": "The style you picked is a recipe of colour, contrast and warmth settings, applied to the photo block by block while the progress bar moves."
+        },
+        {
+          "title": "Draw the pair",
+          "body": "The original and the restyled room render side by side, with a seam you can drag to compare the change at any point in the room."
+        },
+        {
+          "title": "Hand it back",
+          "body": "The pair downloads as a labelled PNG with no watermark and no account, and nothing was uploaded at any point in the job."
+        }
+      ]
     },
     {
       "id": "what-it-does-not-do",

@@ -1,28 +1,62 @@
-import { Chrome, Faqs, Rich, Sections } from "./PageKit";
+import { Chrome, Rich } from "./PageKit";
+import { Cards, Section } from "../Layout";
 import { ContactForm } from "./ContactForm";
-import { Section } from "../Layout";
+import { uiStringsFor } from "../../lib/ui-strings";
+import type { PageSection } from "../../lib/content";
 import type { NativeRouteProps } from "./registry";
 
-export default function ContactPage({ content, config }: NativeRouteProps) {
-  const formIndex = content.sections.findIndex((s) => s.id === "form" || /form/i.test(s.title));
-  const before = formIndex === -1 ? content.sections : content.sections.slice(0, formIndex);
-  const after = formIndex === -1 ? [] : content.sections.slice(formIndex + 1);
-  const formTitle = formIndex === -1 ? "Write to us" : content.sections[formIndex].title;
-  const formLead = formIndex === -1 ? undefined : content.sections[formIndex].body;
+const GUIDE_IDS = ["a-result-that-looks-wrong", "billing-and-paid-plans"];
+const CARD_IDS = ["privacy-and-deletion", "feature-ideas"];
+
+/** The contact page: the message form leads, with the two "before you write"
+ *  guides beside it; the remaining guides follow as cards and a closing note. */
+export default function ContactPage({ content, config, route }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
+  const form = content.sections.find((s) => s.id === "write-through-the-form");
+  const guides = content.sections.filter((s) => GUIDE_IDS.includes(s.id));
+  const cards = content.sections.filter((s) => CARD_IDS.includes(s.id));
+  const closing = content.sections.find((s) => s.id === "what-we-cannot-help-with");
   return (
-    <Chrome config={config}>
-      <Section level={1} id="top" title={content.h1} lead={content.heroText}>
-        {content.ctas.map((c, i) => (
-          <a key={i} className={c.primary ? "ss-primary" : "ss-secondary"} href={c.href}>{c.label}</a>
-        ))}
-      </Section>
-      {before.length ? <Sections sections={before} /> : null}
-      <Section id="contact-form" title={formTitle} lead={formLead}>
-        {formLead ? <Rich text={formLead} /> : null}
-        <ContactForm />
-      </Section>
-      {after.length ? <Sections sections={after} /> : null}
-      <Faqs faq={content.faq} />
+    <Chrome config={config} path={route.path}>
+      <Section level={1} id="top" title={content.h1} lead={content.heroText || undefined} />
+      {form ? (
+        <Section
+          id={form.id}
+          title={form.title}
+          lead={form.body}
+          aside={
+            guides.length ? (
+              <div className="hd-guides">
+                {guides.map((g) => (
+                  <article key={g.id} className="hd-guide">
+                    <h3>{g.title}</h3>
+                    <p><Rich text={g.body} /></p>
+                  </article>
+                ))}
+              </div>
+            ) : undefined
+          }
+        >
+          <ContactForm />
+        </Section>
+      ) : null}
+      {cards.length ? (
+        <section className="ss-section ss-lines" aria-label={t.contactGuidesLabel}>
+          <div className="ss-container">
+            <div className="ss-body">
+              <Cards>
+                {cards.map((s) => (
+                  <article key={s.id} className="ss-card">
+                    <h2>{s.title}</h2>
+                    <p><Rich text={s.body} /></p>
+                  </article>
+                ))}
+              </Cards>
+            </div>
+          </div>
+        </section>
+      ) : null}
+      {closing ? <Section id={closing.id} title={closing.title} lead={closing.body} /> : null}
     </Chrome>
   );
 }

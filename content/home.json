@@ -19,53 +19,53 @@
     {
       "id": "tool-explanation",
       "title": "How the room redesign works",
-      "body": "The tool does one job: it takes the room photo you already have and returns a redesigned image of that same room in the style you picked. You keep both versions, so the change is easy to judge. Here is what happens from the moment you pick a file.",
+      "body": "The tool does one job: it takes the room photo you already have and returns a restyled version of that same room beside the original, so the change is easy to judge. The free restyle reworks the photo's colour, light and mood on your own device — nothing uploads and no model downloads. Here is what happens from the moment you pick a file.",
       "steps": [
         {
           "title": "Add your room photo",
-          "body": "Any clear photo of the space works: a living room, bedroom, kitchen or home office, shot from where you normally stand. The tool reads the walls, windows and furniture in the picture, so it can keep the room's shape while it changes the look."
+          "body": "Any clear photo of the space works: a living room, bedroom, kitchen or home office, shot from where you normally stand. Drop it on the upload area or choose a file — JPG, PNG and WebP up to 80 MB. Anything wider than 1,180 pixels is resized before the restyle starts, which keeps the run quick."
         },
         {
           "title": "Choose a style",
-          "body": "Pick the look you want the room redesign to move toward, from warm minimal to bold color palette choices. The style steers the new wall treatment, furniture and home decor in the result."
+          "body": "Pick one of four grades: Warm Modern, Minimalist, Scandinavian or Industrial. Each one re-grades the photo's own pixels — Scandinavian lifts brightness and cools the light, Industrial deepens contrast and mutes colour, Warm Modern leans golden and richer. Switch styles and run again as often as you like; nothing is fixed until you download."
         },
         {
-          "title": "Wait for the result",
-          "body": "The image is rendered on your own device, not on a server. The first render downloads the model files, which can take several minutes; after that they are cached and the next room is faster. A progress bar keeps you posted the whole time."
+          "title": "Run the restyle",
+          "body": "Press the button and the grade runs on your own device, in seconds, with a progress bar over the work. There is no model to download and no queue, and your photo never leaves the browser while it works."
         },
         {
           "title": "Compare and download",
-          "body": "The finished result appears beside your original photo as a before-and-after pair. Download the redesigned image without a watermark, straight from the page, and no account is ever asked for."
+          "body": "The result lands below the controls as a before-and-after pair with a seam you can drag — or move with the arrow keys — to judge any edge of the change. The download button saves a labelled PNG of the two images, with no watermark and no account asked for."
         }
       ]
     },
     {
       "id": "what-you-can-try",
       "title": "What to try first",
-      "body": "Most visitors start with the room they are about to spend money on. The tool is built for exactly that moment: you want to see a look on your own walls before you buy paint, a sofa or a whole new layout. These uses are where it pays off quickest.",
+      "body": "Most visitors start with the room they are about to spend money on. The tool answers one question fast — how would this room read in another palette or light? — before paint, a sofa or a whole scheme is bought.",
       "items": [
         {
-          "title": "Test a color palette",
-          "body": "Try a wall colour or a full palette on your own room instead of a sample pot on one wall. If the green you liked online looks heavy in your light, you will see it before the paint is bought."
+          "title": "Test a colour palette",
+          "body": "Try a warmer or cooler palette on your own room instead of a sample pot on one wall. If the green you liked online reads heavy in your light once the grade shifts, you will see it before the paint is bought."
         },
         {
-          "title": "Compare furniture looks",
-          "body": "See how the same room reads with low, modern pieces against warmer, traditional home decor. A redesign that looks right in a catalogue can feel wrong in your proportions; the before-and-after shows it in your room."
+          "title": "Compare moods of light",
+          "body": "See how the same room reads in warm evening light against bright, even Scandinavian daylight. The draggable seam makes the difference easy to judge on your own walls."
         },
         {
-          "title": "Rehearse a renovation",
-          "body": "Before you commit to a renovation, render the finished look. Estate agents pay for the same job under the name virtual staging; here you run it yourself on photos of your own place."
+          "title": "Set one look across a listing",
+          "body": "Run the same style over every photo of a rental or a sale listing so the set reads as one home. That consistency is what estate photographers charge for; here you apply it yourself in seconds."
         },
         {
           "title": "Try styles room by room",
-          "body": "Run the same style through every room, or give each room its own. Seeing a consistent look across your home design is the fastest way to decide what to actually buy."
+          "body": "Give each room its own style, or carry one style through the whole flat. Seeing the same look across your home design is the fastest way to decide what to actually buy."
         }
       ]
     },
     {
       "id": "free-and-private",
       "title": "Free, and your photo stays yours",
-      "body": "The free tool runs entirely in your browser. Your photo is not uploaded anywhere to make the free result, and nothing about the job is tied to an account, because there is no account. That is the trade: free and private, but slower, because your device does the work. If you would rather have the result from a stronger cloud model instead of waiting, the paid plans on the [pricing page](/pricing/) sell exactly that.",
+      "body": "The free restyle runs entirely in your browser: your photo is not uploaded to make it, and nothing about the job is tied to an account, because there is no account. What the free tool does not do is rebuild the room — furniture stays as photographed while the colour and light change. That deeper redesign is what the paid plans add: HD renders made in the cloud in about twenty seconds, sold on the [pricing page](/pricing/). The free before-and-after downloads without a watermark either way.",
       "image": {
         "src": "/images/upload-example-room.png",
         "alt": "A person sitting on a couch looking at their phone in a living room",
@@ -76,34 +76,34 @@
     {
       "id": "who-it-is-for",
       "title": "Who Home Design is for",
-      "body": "Homeowners and renters in the middle of a decorating decision. You do not need design software, a floor plan or any training: if you can take a photo of your room, you can use the tool. It is not a drawing program and it does not produce construction documents; it answers one question, which is what this room could look like. If you want to know who runs the site and what it does and does not do, that is on the [about page](/about/)."
+      "body": "Homeowners and renters in the middle of a decorating decision. You do not need design software, a floor plan or any training: if you can take a photo of your room, you can use the tool. It is not a drawing program and it does not produce construction documents; it answers one question — how would this room read in another palette or light? If you want to know who runs the site and what it does and does not do, that is on the [about page](/about/)."
     },
     {
       "id": "start-now",
       "title": "See your room redesigned",
-      "body": "Pick a photo, pick a style, and judge the result on your own walls before you spend a cent."
+      "body": "Pick a photo, pick a style, and judge the look on your own walls before you spend a cent."
     }
   ],
   "faq": [
     {
       "question": "Is the room redesign really free?",
-      "answer": "Yes. The whole tool runs on your own device, so a free result costs you nothing and the site nothing. There is no sign-up, no daily count and no watermark on the download. The paid plans only add speed: results rendered in the cloud instead of on your device."
+      "answer": "Yes. The restyle grades the photo on your own device, so a free result costs you nothing and the site nothing. There is no sign-up, no daily count and no watermark on the download. What the paid plans add is different: HD renders of your room made in the cloud, where walls and furniture are actually rebuilt."
     },
     {
-      "question": "Why is the first render slow?",
-      "answer": "The free result is rendered on your device, and the first run has to download the model files, which are large. That download is cached, so later renders are quicker. If you would rather not wait at all, a paid cloud render usually returns in well under a minute."
+      "question": "How long does a restyle take?",
+      "answer": "Seconds. The restyle re-grades the photo's pixels right in your browser — no model to download, no queue — so the result appears almost as soon as the button is pressed. A cloud render on the paid plans takes about twenty seconds, because it is made on the site's server."
     },
     {
       "question": "Is my photo uploaded to a server?",
-      "answer": "Not for a free result. The image is processed in your browser and the file never leaves your device. A cloud render is different: making one sends your photo to the site's server for processing, which is why cloud images are part of the paid plans."
+      "answer": "Not for a free result. The restyle runs in your browser and the file never leaves your device. A cloud render is different: making one sends your photo to the site's server for processing, which is why cloud images are part of the paid plans."
     },
     {
       "question": "Can I use the result commercially?",
-      "answer": "Yes. The redesigned image is yours to download without a watermark, so you can use it in a listing, a moodboard or a client presentation. You are responsible for having the right to photograph the room in the first place."
+      "answer": "Yes. The before-and-after downloads as a PNG without a watermark, so you can use it in a listing, a moodboard or a client presentation. You are responsible for having the right to photograph the room in the first place."
     },
     {
       "question": "What photos work best?",
-      "answer": "A well-lit, straight-on photo of one room, taken from standing height, gives the cleanest result. Cluttered or very dark photos make it harder for the tool to keep the room's geometry, so the before-and-after may drift from your actual space."
+      "answer": "A well-lit, straight-on photo of one room, taken from standing height, gives the cleanest restyle. The tool changes colour, light and mood, never the room's geometry — the one case where the result disappoints is a very dark or muddy photo, because a grade can only deepen what is already there."
     },
     {
       "question": "Who can I contact about a wrong result?",
@@ -142,15 +142,15 @@
             "name": "Is the room redesign really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The whole tool runs on your own device, so a free result costs you nothing and the site nothing. There is no sign-up, no daily count and no watermark on the download."
+              "text": "Yes. The restyle grades the photo on your own device, so a free result costs you nothing and the site nothing. There is no sign-up, no daily count and no watermark on the download."
             }
           },
           {
             "@type": "Question",
-            "name": "Why is the first render slow?",
+            "name": "How long does a restyle take?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free result is rendered on your device, and the first run has to download the model files, which are large. That download is cached, so later renders are quicker."
+              "text": "Seconds. The restyle re-grades the photo's pixels right in your browser — no model to download, no queue — so the result appears almost as soon as the button is pressed. A cloud render on the paid plans takes about twenty seconds, because it is made on the site's server."
             }
           },
           {

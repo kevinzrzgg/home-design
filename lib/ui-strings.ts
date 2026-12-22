@@ -25,6 +25,19 @@ const primary = {
   accountComingSoon: "Sign-in coming soon",
   accountMenu: "Account",
   accountPlan: "Plan",
+  // The pricing page
+  billingLegend: "Billing period",
+  periodMonthly: "Monthly",
+  periodYearly: "Yearly",
+  planRec: "Recommended",
+  checkoutUnavailable: "Checkout is temporarily unavailable. The free tool keeps working, and you can try again later.",
+  checkoutPaid: "Payment received — your cloud images are on this account.",
+  // Inner pages
+  aboutAsideLabel: "Try the tool",
+  aboutAsideTitle: "Try it on your room",
+  aboutAsideLink: "Open the room redesign tool",
+  aboutAsideHint: "Free, no sign-up — the photo never leaves your device.",
+  contactGuidesLabel: "More about writing to us",
   // The room restyler
   toolLabel: "Room redesign tool",
   fileLabel: "Your room photo",

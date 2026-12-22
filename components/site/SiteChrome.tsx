@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "../Layout";
 import { AccountArea } from "../AccountArea";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -5,11 +8,15 @@ import type { SiteConfig } from "../../lib/site-config";
 
 /**
  * The shared header: the brand mark and name on the left, the nav links grouped
- * beside it (the current page marked with aria-current), the account area at the
- * right end of the same row. The kit folds the links into a drawer on a phone.
+ * beside it (the current page marked with aria-current — the header knows the
+ * path itself through usePathname, and a page that already knows its path can
+ * pin it with the optional currentPath prop), the account area at the right end
+ * of the same row. The kit folds the links into a drawer on a phone.
  */
-export function SiteHeader({ config, path }: { config: SiteConfig; path?: string }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language);
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "";
   return (
     <Header
       brand={

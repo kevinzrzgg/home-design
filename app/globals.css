@@ -48,14 +48,9 @@
 .ss-figure img { display: block; inline-size: 100%; height: auto; border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); }
 .ss-figure figcaption { margin-block-start: 0.5rem; font-size: 0.875rem; color: var(--color-muted, var(--text)); }
 
-/* Reading measure on the pricing plans: at the kit's three columns each card's
-   copy runs about 29 characters a line, and even the kit's two leave it at
-   37-53. One card per row, capped at the kit's related width, keeps every
-   paragraph between about 50 and 73 characters a line. Same container
-   breakpoint as the kit, scoped to this section. */
-@container (min-width: 56rem) {
-  #plans .ss-cards[data-columns="3"] { grid-template-columns: minmax(0, 44rem); }
-}
+/* The pricing plans render as the kit's .ss-plans columns (frame.css sizes
+   them, highlights the featured card and hides the billing period that is not
+   selected); no override here. */
 
 /* The pricing page's own title reads at the hero title step (--step-3, 35px at
    1440), not the 44px section step, so it holds its own beside the 18px body
@@ -123,3 +118,78 @@
 .hd-media figcaption { margin-block-start: 8px; font-size: 0.8125rem; color: var(--text-muted); }
 .hd-credit { display: block; font-size: 0.75rem; color: var(--text-muted); margin-block-start: 2px; }
 .ss-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+/* ── Skip link: hidden until keyboard focus, docked inside the page edge ──── */
+.ss-skip {
+  position: fixed;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 60;
+  padding: 12px 20px;
+  border-radius: var(--radius, 12px);
+  background: var(--accent, #1f5b4e);
+  color: var(--on-accent, #f6f1e7);
+  font-weight: 600;
+  transform: translateY(calc(-100% - 20px));
+  transition: transform 0.15s ease;
+}
+.ss-skip:focus-visible {
+  transform: none;
+  outline: 2px solid var(--accent-soft, #e3b23c);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-skip { transition: none; }
+}
+
+/* ── The tool's result panel is a painted box: it carries its own padding on
+   desktop (the recipe gives 20px only under 900px) ────────────────────────── */
+@media (min-width: 901px) {
+  .ss-tool-part + .ss-tool-part { padding: 24px; }
+}
+
+/* ── Sections share the page's left edge. The kit centres a plain reading
+   section's container inside the feature track (margin-inline: auto, so a
+   justify-self on a shorter site rule never wins), which left this page with
+   two container edges 88px apart. Mirror the kit's own selector unlayered and
+   start every section on the shared edge at the feature width; the kit's
+   inner caps keep the reading text itself at its measure. ─────────────────── */
+@media (min-width: 60rem) {
+  main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-container:not(:has(
+    .ss-cards, .ss-body[data-aside], .ss-tool, .ss-closing-action, img, video,
+    .ss-grid, .ss-sidebar, .ss-switcher, .ss-cluster, .ss-repel,
+    > .ss-body > .ss-flow > :not(p, .ss-set, .ss-figure, .ss-scroll)
+  )):has(> .ss-head > h2 + .ss-lead) {
+    inline-size: min(100%, var(--ss-feature));
+    margin-inline: 0;
+  }
+}
+
+/* ── Inner pages ─────────────────────────────────────────────────────────── */
+
+/* The seam dot: the brass signature, one small mark before an aside title. */
+.hd-seamdot { display: inline-block; inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--accent-soft, #e3b23c); }
+
+/* About: the sections read in one column with the tool aside beside them;
+   the aside sticks so the way back to the tool stays in view while reading. */
+@media (min-width: 60rem) {
+  .hd-split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .hd-split-aside { position: sticky; inset-block-start: 5.5rem; }
+}
+.hd-aside-card { padding: 20px; background: var(--surface); border-radius: var(--radius); }
+.hd-aside-card h2 { margin: 0 0 0.5rem; font-size: 1.125rem; }
+.hd-aside-card p { margin: 0 0 0.5rem; }
+.hd-aside-card p:last-child { margin-block-end: 0; }
+.hd-aside-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.hd-aside-hint { font-size: 0.8125rem; color: var(--text-muted); }
+
+/* Contact: the two "before you write" guides sit beside the form as quiet
+   fills (a surface is its fill, one tone step from the page). */
+.hd-guides { display: grid; gap: 1rem; }
+.hd-guide { padding: 16px 18px; background: var(--surface); border-radius: var(--radius); }
+.hd-guide h3 { margin: 0 0 0.375rem; font-size: 1rem; }
+.hd-guide p { margin: 0; font-size: 0.9375rem; }
+.ss-card h2 { margin: 0 0 0.375rem; font-size: 1.125rem; }
+
+/* Checkout notices. */
+.hd-notice-ok { color: var(--ok); }

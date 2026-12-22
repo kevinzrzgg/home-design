@@ -29,7 +29,7 @@ export function Chrome({ config, path, children }: { config: SiteConfig; path?: 
   return (
     <>
       <a className="ss-skip" href="#main">{uiStringsFor(config.language).skipToContent}</a>
-      <SiteHeader config={config} path={path} />
+      <SiteHeader config={config} currentPath={path} />
       <main id="main">{children}</main>
       <SiteFooter config={config} />
     </>
