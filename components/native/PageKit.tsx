@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { Brand, Cards, Faq, Footer, Header, Points, Section, type FaqEntry, type Point } from "../Layout";
+import { AccountArea } from "../AccountArea";
 import type { PageContent, PageSection } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 
@@ -38,7 +39,7 @@ export function Chrome({ config, children }: { config: SiteConfig; children: Rea
   return (
     <>
       <a className="ss-skip" href="#main">Skip to content</a>
-      <Header brand={brand} links={linkList(config).filter((l) => l.key !== "t")} />
+      <Header brand={brand} links={linkList(config).filter((l) => l.key !== "t")} actions={<AccountArea />} />
       <main id="main">{children}</main>
       <Footer smallprint={<span>© {new Date().getFullYear()} {config.brandName}. Questions? <a href="/contact/">Contact us</a>.</span>}>
         {groups.map((g) => (

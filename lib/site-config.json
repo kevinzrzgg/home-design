@@ -1001,9 +1001,9 @@
       "From a room photo and a chosen style, render a redesigned image of that same room in the style, and show it beside the original as a before-and-after comparison the visitor can download without a watermark."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1405,14 +1405,13 @@
   "footerNote": "Home Design is an independent site run by its owner. Free renders are made on your own device; a result is a preview of a mood, not a plan of what to buy.",
   "contactEmail": "hello@home-design.space",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
-    "ga4": "G-XW6F3R10W1"
+    "ga4": "G-XW6F3R10W1",
+    "clarity": "zwsbl5h52u",
+    "gtm": "GTM-N3ZSRWCV",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "home-design.space"
+    }
   }
 }
