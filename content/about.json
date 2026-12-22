@@ -31,6 +31,29 @@
       ]
     },
     {
+      "id": "what-changes-in-each-room",
+      "title": "What changes in each room",
+      "body": "Each room redesign keeps the shape of the space and reworks what is in it. Here is what to look for in the rooms people upload most.",
+      "items": [
+        {
+          "title": "Bedroom",
+          "body": "The bed, wardrobes and lighting take on the new look. A second run with a different style often suits a bedroom better than the first."
+        },
+        {
+          "title": "Living room",
+          "body": "A seating group can become a sleek set or a softer one, with the rug, shelves and wall colour following."
+        },
+        {
+          "title": "Kitchen",
+          "body": "Cabinet fronts, worktops and handles change with the style, which makes it a quick way to test a colour before painting."
+        },
+        {
+          "title": "Bathroom",
+          "body": "Small rooms respond fast to a change of tiles and lighting. Photograph them from the doorway with the mirror in frame."
+        }
+      ]
+    },
+    {
       "id": "what-it-does-not-do",
       "title": "What it leaves out",
       "body": "Home Design does one job on purpose.",
@@ -52,6 +75,60 @@
           "body": "A render is an impression of a style. How a real room turns out depends on the paint, fabric and furniture you actually buy."
         }
       ]
+    },
+    {
+      "id": "free-elsewhere",
+      "title": "What free means elsewhere",
+      "body": "Most tools that restyle a room photo ask for an account or cap the free uses. Their own pricing pages said the following on 18 December 2026.",
+      "table": {
+        "caption": "Free offers at other room redesign tools",
+        "columns": [
+          "Tool",
+          "Its free offer"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "RoomSketcher",
+              "Free plan needs an account and starts with 2 credits"
+            ],
+            "status": "working",
+            "recordKey": "roomsketcher-free",
+            "evidenceRefs": [
+              "ev_057"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://www.roomsketcher.com/pricing/"
+          },
+          {
+            "cells": [
+              "AI Home Design",
+              "30 credits, given on sign-up"
+            ],
+            "status": "working",
+            "recordKey": "ai-home-design-free",
+            "evidenceRefs": [
+              "ev_058"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://aihomedesign.io/"
+          },
+          {
+            "cells": [
+              "REimagineHome",
+              "5 free designs for new users"
+            ],
+            "status": "working",
+            "recordKey": "reimaginehome-free",
+            "evidenceRefs": [
+              "ev_055"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://www.reimaginehome.ai/pricing"
+          }
+        ],
+        "lastCheckedAt": "2026-12-18"
+      }
     },
     {
       "id": "who-runs-it",

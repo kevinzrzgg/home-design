@@ -42,7 +42,13 @@ export async function handleApi(request, env, ctx) {
     const mode = live(env) ? "live" : hasKeys(env) ? "test" : "setup";
     return json({ ready: false, keysBound: hasKeys(env), mode, project: env.SHIPSITE_PROJECT_ID ?? "", products: [], publicSalesAllowed: false });
   }
-  if (route === "GET /api/pay/plan") return json({ plan: "free", tiers: TIERS, cloud_renders_left: 0 });
+  // A cookie-free visitor sees only the free plan and the free tool's public limits;
+  // the paid tiers and any private grants need a verified session.
+  if (route === "GET /api/pay/plan") {
+    const user = await getSessionUser(env, request);
+    if (!user) return json({ plan: "free", limits: { styles: 8, image_pixels: 768, cloud_renders_per_month: 0 } });
+    return json({ plan: "free", tiers: TIERS, cloud_renders_left: 0, account: { email: user.email } });
+  }
   // Checkout cannot start while sales are paused (or keys, db or the product are missing):
   // a browser GET lands on the pricing page with a friendly notice instead of a raw JSON error;
   // POST keeps the machine-readable answer for fetch callers.

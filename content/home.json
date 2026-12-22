@@ -37,7 +37,12 @@
           "title": "Compare and download",
           "body": "The result opens beside your photo so you can check that walls, windows and doors line up. Save the pair as one picture, or send the same photo through another style."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/upload-example-room.png",
+        "alt": "A straight-on phone photo of a furnished living room, the kind of photo to upload",
+        "caption": "The kind of photo to upload: straight-on, lights on, the window in frame."
+      }
     },
     {
       "id": "styles",
@@ -63,91 +68,9 @@
       ]
     },
     {
-      "id": "examples",
-      "title": "What changes in each room",
-      "body": "Each room redesign keeps the shape of the space and reworks what is in it. Here is what to look for in the rooms people upload most.",
-      "items": [
-        {
-          "title": "Bedroom",
-          "body": "The bed, wardrobes and lighting take on the new look. A second run with a different style often suits a bedroom better than the first."
-        },
-        {
-          "title": "Living room",
-          "body": "A seating group can become a sleek set or a softer one, with the rug, shelves and wall colour following."
-        },
-        {
-          "title": "Kitchen",
-          "body": "Cabinet fronts, worktops and handles change with the style, which makes it a quick way to test a colour before painting."
-        },
-        {
-          "title": "Bathroom",
-          "body": "Small rooms respond fast to a change of tiles and lighting. Photograph them from the doorway with the mirror in frame."
-        }
-      ]
-    },
-    {
-      "id": "free-elsewhere",
-      "title": "What free means elsewhere",
-      "body": "Most tools that restyle a room photo ask for an account or cap the free uses. Their own pricing pages said the following on 18 December 2026.",
-      "table": {
-        "caption": "Free offers at other room redesign tools",
-        "columns": [
-          "Tool",
-          "Its free offer"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "RoomSketcher",
-              "Free plan needs an account and starts with 2 credits"
-            ],
-            "status": "working",
-            "recordKey": "roomsketcher-free",
-            "evidenceRefs": [
-              "ev_057"
-            ],
-            "observedAt": "2026-12-18",
-            "sourceUrl": "https://www.roomsketcher.com/pricing/"
-          },
-          {
-            "cells": [
-              "AI Home Design",
-              "30 credits, given on sign-up"
-            ],
-            "status": "working",
-            "recordKey": "ai-home-design-free",
-            "evidenceRefs": [
-              "ev_058"
-            ],
-            "observedAt": "2026-12-18",
-            "sourceUrl": "https://aihomedesign.io/"
-          },
-          {
-            "cells": [
-              "REimagineHome",
-              "5 free designs for new users"
-            ],
-            "status": "working",
-            "recordKey": "reimaginehome-free",
-            "evidenceRefs": [
-              "ev_055"
-            ],
-            "observedAt": "2026-12-18",
-            "sourceUrl": "https://www.reimaginehome.ai/pricing"
-          }
-        ],
-        "lastCheckedAt": "2026-12-18"
-      }
-    },
-    {
       "id": "limitations",
       "title": "What the free render cannot do",
-      "body": "The free image is softer and slower than a paid one: it comes out at 768 pixels and can blur small details such as the print on a label. It keeps the room's structure, but it may add or drop a piece of furniture, so read it as a preview of a mood, not a plan of what to buy. If it is too soft for you, that is exactly what a [paid plan](/pricing/) changes. [How a result is made](/about/) covers both routes in full."
-    },
-    {
-      "id": "start-now",
-      "title": "Try it on your own room",
-      "body": "Your photo is all it takes to start."
+      "body": "The free image is softer and slower than a paid one: it comes out at 768 pixels and can blur small details such as the print on a label. It keeps the room's structure, but it may add or drop a piece of furniture, so read it as a preview of a mood, not a plan of what to buy. If it is too soft for you, that is exactly what a [paid plan](/pricing/) changes. [How a result is made](/about/) covers both routes in full, and [what changes in each room](/about/#what-changes-in-each-room) shows what to look for. Other room tools ask for an account or cap their free uses; [what free means elsewhere](/about/#free-elsewhere) has the comparison."
     }
   ],
   "faq": [

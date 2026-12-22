@@ -1,5 +1,5 @@
 import { Chrome, Faqs, Rich, Sections } from "./PageKit";
-import { HeroTool } from "../Layout";
+import { Closing, HeroTool } from "../Layout";
 import { RoomRestyle } from "./RoomRestyle";
 import type { NativeRouteProps } from "./registry";
 
@@ -20,6 +20,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       </HeroTool>
       <Sections sections={content.sections} />
       <Faqs faq={content.faq} />
+      <Closing
+        id="start"
+        title="Try it on your own room"
+        line="Your photo is all it takes to start."
+        action={<a className="ss-primary" href="#tool">Redesign my room</a>}
+      />
     </Chrome>
   );
 }
