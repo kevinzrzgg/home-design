@@ -48,6 +48,36 @@
       "id": "limitations",
       "title": "What the free render cannot do",
       "body": "The free image is softer and slower than a paid one: it comes out at 768 pixels and can blur small details such as the print on a label. It keeps the room's structure, but it may add or drop a piece of furniture, so read it as a preview of a mood, not a plan of what to buy. If it is too soft for you, that is exactly what a [paid plan](/pricing/) changes. [How a result is made](/about/) covers both routes in full, and [what changes in each room](/about/#what-changes-in-each-room) shows what to look for. Other room tools ask for an account or cap their free uses; [what free means elsewhere](/about/#free-elsewhere) has the comparison."
+    },
+    {
+      "id": "before-after",
+      "title": "A real bedroom, before and after",
+      "body": "Words only go so far, so here is the example room photo this guide uses, shown exactly as it is. An Industrial restyle of a room like this pushes it toward exposed materials and a darker palette: concrete, brick and blackened steel come forward, warm wood sits beside black metal frames in the furniture, and a statement pendant light takes the place of a soft central glow. This free AI home design pass shows that change on your own photo rather than on a stock room: press “Restyle my room” in the tool above with Industrial chosen, and the before and after appear side by side, downloadable and without a watermark.",
+      "image": {
+        "src": "/images/upload-example-room.png",
+        "alt": "A straight-on phone photo of a furnished living room in its original style, before any restyle",
+        "caption": "The example room, before — shown here exactly as the photo is, not as a pre-made pair. Choose it in the tool above and press “Restyle my room” to see its Industrial after."
+      }
+    },
+    {
+      "id": "what-changed",
+      "title": "What the restyle changed",
+      "body": "A restyle is an instruction about mood and materials, not a rebuild: the home design tool lays the Industrial look over the room's bones rather than redrawing them. Here is the split in words, so you know what to look for in your own result.",
+      "table": {
+        "caption": "What an Industrial restyle keeps and what it changes",
+        "columns": ["Stays as it is", "What Industrial changes"],
+        "rows": [
+          { "cells": ["The walls, windows and doors keep their place", "The colour palette darkens: greys, browns and blacks come forward"] },
+          { "cells": ["The layout stays the room's own", "Materials turn exposed: brick, concrete and blackened steel read through the finish"] },
+          { "cells": ["The daylight and the camera's view", "Furniture and textiles swap to metal-and-wood frames, leather and heavier fabrics"] },
+          { "cells": ["Nothing structural moves", "Lighting becomes a statement: a black metal pendant instead of a diffuse glow"] }
+        ]
+      }
+    },
+    {
+      "id": "run-yours",
+      "title": "Run the same restyle on your photo",
+      "body": "This free AI home design tool works on any room photo, entirely on your device, with no sign-in. [Open the tool](#room-restyle) and give it three things: choose a photo of your room, pick Industrial — or any of the eight styles — and press “Restyle my room”. Your before and after appear beside each other to compare, and the download saves the pair as one picture with no watermark."
     }
   ],
   "faq": [
