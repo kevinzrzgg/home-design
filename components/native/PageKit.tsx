@@ -1,5 +1,7 @@
 import { Fragment, type ReactNode } from "react";
-import { Brand, Cards, Faq, Footer, Header, Points, Section, type FaqEntry, type Point } from "../Layout";
+import { Cards, Faq, Points, Section, type FaqEntry, type Point } from "../Layout";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent, PageSection } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 
@@ -20,34 +22,16 @@ export function Rich({ text }: { text: string }) {
   return <>{out}</>;
 }
 
-export function linkList(config: SiteConfig, withPricing = true) {
-  const links = [<a key="t" href="/">{config.brandName}</a>, <a key="p" href="/pricing/">Pricing</a>, <a key="a" href="/about/">About</a>, <a key="c" href="/contact/">Contact</a>];
-  return withPricing ? links : links.filter((l) => l.key !== "p");
-}
-
 export const LEGAL: [string, string][] = [["Privacy Policy", "/privacy/"], ["Terms of Service", "/terms/"], ["Cookie Policy", "/cookies/"], ["Refund and Cancellation Policy", "/refund/"]];
 
-/** Header, skip link and footer every page shares: the contact email is in the footer of each. */
-export function Chrome({ config, children }: { config: SiteConfig; children: ReactNode }) {
-  const brand = <Brand name={config.brandName} />;
-  const groups = [
-    { title: "Product", links: [<a key="h" href="/">Home Design</a>, <a key="p" href="/pricing/">Pricing</a>] },
-    { title: "Site", links: [<a key="a" href="/about/">About</a>, <a key="c" href="/contact/">Contact</a>] },
-    { title: "Legal", links: LEGAL.map(([t, h]) => <a key={h} href={h}>{t}</a>) },
-  ];
+/** The chrome every page shares: skip link, the site header, main, the site footer. */
+export function Chrome({ config, path, children }: { config: SiteConfig; path?: string; children: ReactNode }) {
   return (
     <>
-      <a className="ss-skip" href="#main">Skip to content</a>
-      <Header brand={brand} links={linkList(config).filter((l) => l.key !== "t")} />
+      <a className="ss-skip" href="#main">{uiStringsFor(config.language).skipToContent}</a>
+      <SiteHeader config={config} path={path} />
       <main id="main">{children}</main>
-      <Footer smallprint={<span>© {new Date().getFullYear()} {config.brandName}. Questions? <a href="/contact/">Contact us</a>.</span>}>
-        {groups.map((g) => (
-          <div key={g.title} className="ss-footer-col">
-            <h3>{g.title}</h3>
-            <ul>{g.links.map((l, i) => <li key={i}>{l}</li>)}</ul>
-          </div>
-        ))}
-      </Footer>
+      <SiteFooter config={config} />
     </>
   );
 }
@@ -90,9 +74,9 @@ export function Faqs({ faq }: { faq?: { question: string; answer: string }[] }) 
 }
 
 /** A plain inner page: hero (h1, heroText, ctas), its sections, its FAQ. */
-export function SimplePage({ content, config }: { content: PageContent; config: SiteConfig }) {
+export function SimplePage({ content, config, path }: { content: PageContent; config: SiteConfig; path?: string }) {
   return (
-    <Chrome config={config}>
+    <Chrome config={config} path={path}>
       <Section level={1} id="top" title={content.h1} lead={content.heroText}>
         {content.ctas.map((c, i) => <a key={i} className={c.primary ? "ss-primary" : "ss-secondary"} href={c.href}>{c.label}</a>)}
       </Section>

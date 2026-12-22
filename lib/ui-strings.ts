@@ -12,13 +12,53 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Chrome
+  skipToContent: "Skip to content",
+  menu: "Menu",
+  accountSignIn: "Sign in",
+  accountSignOut: "Sign out",
+  accountManage: "Manage subscription",
+  accountUpgrade: "Upgrade",
+  accountComingSoon: "Sign-in coming soon",
+  accountMenu: "Account",
+  accountPlan: "Plan",
+  // The room restyler
+  toolLabel: "Room redesign tool",
+  fileLabel: "Your room photo",
+  dropHint: "Drop a photo of your room, or choose one — JPG, PNG or WebP",
+  choose: "Choose file",
+  styleLabel: "Style",
+  styleWarmModern: "Warm Modern",
+  styleMinimalist: "Minimalist",
+  styleScandinavian: "Scandinavian",
+  styleIndustrial: "Industrial",
+  primaryAdd: "Add a room photo",
+  primaryReady: "Redesign room",
+  primaryWorking: "Restyling…",
+  privacy: "Free, no sign-up. Your photo never leaves your device.",
+  resultEmpty: "Your before-and-after appears here — your own room, restyled on this device.",
+  working: "Restyling your room in {style} on this device…",
+  progress: "Restyle progress",
+  before: "Before",
+  after: "After",
+  compareAria: "Drag or arrow to compare the before and after",
+  styledAria: "After — the same room restyled in {style}",
+  download: "Download comparison",
+  offerTitle: "Want this look in HD?",
+  offerBullet1: "10 HD cloud renders for $3.99 — pay once, no subscription",
+  offerBullet2: "Credits never expire; use them whenever you like",
+  offerBullet3: "The cloud lane finishes the same restyle in about 20 seconds",
+  offerWorkaround: "The free comparison stays yours — download it any time, no watermark.",
+  paidBefore: "Want it in about 20 seconds, in HD? ",
+  paidLink: "Pro renders in the cloud.",
+  errFormat: "That file isn’t a photo we can read — use a JPG, PNG or WebP image.",
+  errTooLarge: "That photo is over {limit}. Pick a smaller one and try again.",
+  errDecode: "We couldn’t read that photo. Try another JPG, PNG or WebP image.",
+  tryAnother: "Choose another photo",
+  retry: "Start over",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

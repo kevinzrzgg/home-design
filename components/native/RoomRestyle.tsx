@@ -1,124 +1,385 @@
 "use client";
 
-import { useRef, useState, type ChangeEvent, type DragEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type DragEvent as ReactDragEvent, type ChangeEvent as ReactChangeEvent, type ReactNode } from "react";
 import { Dropzone, Field, PrimaryAction, ToolFrame } from "../Layout";
+import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
-export const STYLES = ["Modern", "Minimalist", "Scandinavian", "Japandi", "Industrial", "Bohemian", "Coastal", "Classic"] as const;
-type Style = (typeof STYLES)[number];
+import { OfferCard, type PaywallOffer } from "../Paywall";
 
-// On-device grade per style: [temperature tint, saturation, contrast, lift]
-const GRADES: Record<Style, [number, number, number, number]> = {
-  Modern: [0.05, 1.1, 1.12, 0.02], Minimalist: [0.02, 0.75, 1.05, 0.08], Scandinavian: [-0.08, 0.85, 1.0, 0.14],
-  Japandi: [0.1, 0.8, 1.05, 0.06], Industrial: [0.12, 0.6, 1.25, -0.02], Bohemian: [0.18, 1.35, 1.08, 0.0],
-  Coastal: [-0.15, 1.15, 1.0, 0.1], Classic: [0.08, 0.95, 1.1, 0.03],
+// Entry offer for the tool's result moment — numbers from the pricing
+// contract (pricing.md): the one-off credit pack is the cheapest paid way in.
+const HD_OFFER: PaywallOffer = {
+  id: "hd-pack",
+  tierId: "pack",
+  button: "Get the credit pack — $3.99",
+  terms: null,
+  href: "/api/pay/checkout?plan=pack",
 };
-const MAX_BYTES = 15 * 1024 * 1024;
 
-export function RoomRestyle() {
+const STYLES = ["warm-modern", "minimalist", "scandinavian", "industrial"] as const;
+type StyleId = (typeof STYLES)[number];
+
+/** One style's look, as the render pipeline applies it: channel gains, contrast, brightness, saturation and a warm (sepia) mix. */
+type Grade = { gain: [number, number, number]; contrast: number; brightness: number; sat: number; warm: number };
+
+const GRADES: Record<StyleId, Grade> = {
+  "warm-modern": { gain: [1.07, 1.0, 0.9], contrast: 1.08, brightness: 0.98, sat: 1.16, warm: 0.2 },
+  minimalist: { gain: [1.0, 1.01, 1.04], contrast: 1.03, brightness: 1.06, sat: 0.8, warm: 0.05 },
+  scandinavian: { gain: [1.03, 1.0, 1.06], contrast: 0.99, brightness: 1.09, sat: 0.94, warm: 0.03 },
+  industrial: { gain: [0.95, 0.99, 1.08], contrast: 1.22, brightness: 0.92, sat: 0.68, warm: 0.12 },
+};
+
+const MAX_WIDTH = 1180;
+const MAX_BYTES = 80 * 1024 * 1024;
+const ACCEPT = "image/png,image/jpeg,image/webp";
+
+type ToolState = "idle" | "ready" | "working" | "success" | "error";
+type ErrorCode = "unsupported_format" | "decode_failed" | "too_large";
+
+function styleName(t: UiStrings, id: StyleId): string {
+  return id === "warm-modern" ? t.styleWarmModern : id === "minimalist" ? t.styleMinimalist : id === "scandinavian" ? t.styleScandinavian : t.styleIndustrial;
+}
+
+/** The style's grade, applied in place to a block of pixels (the whole image is done in chunks so the bar moves). */
+function gradeInPlace(data: ImageData, g: Grade) {
+  const d = data.data;
+  for (let i = 0; i < d.length; i += 4) {
+    let r = d[i] / 255, gr = d[i + 1] / 255, b = d[i + 2] / 255;
+    const luma = 0.2126 * r + 0.7152 * gr + 0.0722 * b;
+    r = luma + (r - luma) * g.sat;
+    gr = luma + (gr - luma) * g.sat;
+    b = luma + (b - luma) * g.sat;
+    r = ((r - 0.5) * g.contrast + 0.5) * g.brightness;
+    gr = ((gr - 0.5) * g.contrast + 0.5) * g.brightness;
+    b = ((b - 0.5) * g.contrast + 0.5) * g.brightness;
+    r *= g.gain[0];
+    gr *= g.gain[1];
+    b *= g.gain[2];
+    if (g.warm > 0) {
+      const sr = 0.393 * r + 0.769 * gr + 0.189 * b;
+      const sg = 0.349 * r + 0.686 * gr + 0.168 * b;
+      const sb = 0.272 * r + 0.534 * gr + 0.131 * b;
+      r += (sr - r) * g.warm;
+      gr += (sg - gr) * g.warm;
+      b += (sb - b) * g.warm;
+    }
+    d[i] = r <= 0 ? 0 : r >= 1 ? 255 : Math.round(r * 255);
+    d[i + 1] = gr <= 0 ? 0 : gr >= 1 ? 255 : Math.round(gr * 255);
+    d[i + 2] = b <= 0 ? 0 : b >= 1 ? 255 : Math.round(b * 255);
+    d[i + 3] = 255;
+  }
+}
+
+function drawTo(target: HTMLCanvasElement, src: HTMLCanvasElement) {
+  target.width = src.width;
+  target.height = src.height;
+  target.getContext("2d")?.drawImage(src, 0, 0);
+}
+
+function clampSeam(pct: number): number {
+  return Math.min(82, Math.max(18, pct));
+}
+
+const SEAM_KEYS: Record<string, number> = { ArrowLeft: -4, ArrowRight: 4, ArrowDown: -4, ArrowUp: 4 };
+
+/** The room restyler: a photo in, a restyled render of the same room beside it, a draggable seam between the two. */
+export default function RoomRestyle({ t }: { t: UiStrings }) {
+  const [state, setState] = useState<ToolState>("idle");
+  const [errCode, setErrCode] = useState<ErrorCode>("unsupported_format");
+  const [style, setStyle] = useState<StyleId>("scandinavian");
   const [file, setFile] = useState<File | null>(null);
-  const [style, setStyle] = useState<Style>("Scandinavian");
-  const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
-  const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
-  const [urls, setUrls] = useState<{ before: string; after: string } | null>(null);
-  const input = useRef<HTMLInputElement>(null);
+  const [progress, setProgress] = useState(0);
+  const [over, setOver] = useState(false);
+  const [seam, setSeam] = useState(50);
+  const [meta, setMeta] = useState("");
 
-  const accept = (f: File | undefined) => {
-    setUrls(null); setState("idle"); setError(""); setMessage("");
-    if (!f) return;
-    if (!f.type.startsWith("image/")) { setFile(null); setError("not an image"); setState("error"); setMessage("That file is not an image. Choose a JPG, PNG or WebP photo of your room."); return; }
-    if (f.size > MAX_BYTES) { setFile(null); setError("too_large"); setState("error"); setMessage("That photo is over 15 MB. Choose a smaller one."); return; }
-    setFile(f);
-  };
+  const srcRef = useRef<HTMLCanvasElement | null>(null);
+  const outRef = useRef<HTMLCanvasElement | null>(null);
+  const beforeRef = useRef<HTMLCanvasElement | null>(null);
+  const afterRef = useRef<HTMLCanvasElement | null>(null);
+  const compareRef = useRef<HTMLDivElement | null>(null);
+  const dragging = useRef(false);
+  const fileUrl = useRef<string | null>(null);
 
-  const run = async () => {
-    if (!file) return;
-    setState("working"); setMessage("");
-    const img = new Image();
-    const beforeUrl = URL.createObjectURL(file);
+  useEffect(() => () => { if (fileUrl.current) URL.revokeObjectURL(fileUrl.current); }, []);
+
+  const fail = useCallback((code: ErrorCode) => {
+    setErrCode(code);
+    setState("error");
+  }, []);
+
+  const drawSource = useCallback((source: ImageBitmap | HTMLImageElement) => {
+    const w = Math.min(MAX_WIDTH, source.width);
+    const h = Math.max(1, Math.round((source.height / source.width) * w));
+    const canvas = srcRef.current ?? document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    canvas.getContext("2d")?.drawImage(source as CanvasImageSource, 0, 0, w, h);
+    srcRef.current = canvas;
+  }, []);
+
+  const pick = useCallback(async (picked: File | undefined) => {
+    if (!picked) return;
+    if (picked.size > MAX_BYTES) return fail("too_large");
+    const kind = /^image\/(png|jpeg|webp)$/.test(picked.type);
+    if (!kind) return fail("unsupported_format");
+    if (fileUrl.current) URL.revokeObjectURL(fileUrl.current);
+    fileUrl.current = URL.createObjectURL(picked);
+    setFile(picked);
+    const kb = Math.max(1, Math.round(picked.size / 1024));
+    setMeta(kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${kb} KB`);
+    let source: ImageBitmap | HTMLImageElement | null = null;
     try {
-      img.src = beforeUrl;
-      await img.decode();
-    } catch { URL.revokeObjectURL(beforeUrl); setFile(null); setError("unsupported_format"); setState("error"); setMessage("That file is not an image this browser can open."); return; }
-    const scale = Math.min(1, 768 / Math.max(img.naturalWidth, img.naturalHeight));
-    const w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
-    const draw = (grade?: [number, number, number, number]) => {
-      const c = document.createElement("canvas"); c.width = w; c.height = h;
-      const x = c.getContext("2d")!;
-      x.drawImage(img, 0, 0, w, h);
-      if (grade) {
-        const [tint, sat, con, lift] = grade;
-        const d = x.getImageData(0, 0, w, h), p = d.data;
-        for (let i = 0; i < p.length; i += 4) {
-          let r = p[i], g = p[i + 1], b = p[i + 2];
-          const l = 0.299 * r + 0.587 * g + 0.114 * b;
-          r = l + (r - l) * sat + tint * 40; g = l + (g - l) * sat; b = l + (b - l) * sat - tint * 40;
-          r = (r - 128) * con + 128 + lift * 255; g = (g - 128) * con + 128 + lift * 255; b = (b - 128) * con + 128 + lift * 255;
-          p[i] = Math.max(0, Math.min(255, r)); p[i + 1] = Math.max(0, Math.min(255, g)); p[i + 2] = Math.max(0, Math.min(255, b));
-        }
-        x.putImageData(d, 0, 0);
+      source = await createImageBitmap(picked, { imageOrientation: "from-image" });
+    } catch {
+      try {
+        source = await createImageBitmap(picked);
+      } catch {
+        source = null;
       }
-      return new Promise<Blob | null>((res) => c.toBlob(res, "image/png"));
-    };
-    const [before, after] = await Promise.all([draw(), draw(GRADES[style])]);
-    if (!before || !after) { setState("error"); setError("provider_error"); setMessage("The picture could not be made. Try another photo."); return; }
-    setUrls({ before: URL.createObjectURL(before), after: URL.createObjectURL(after) });
-    setState("success");
+    }
+    if (!source) {
+      try {
+        const img = new Image();
+        img.src = fileUrl.current;
+        await img.decode();
+        source = img;
+      } catch {
+        return fail("decode_failed");
+      }
+    }
+    drawSource(source);
+    setProgress(0);
+    setState("ready");
+  }, [drawSource, fail]);
+
+  const run = useCallback(async () => {
+    const src = srcRef.current;
+    if (!src || state === "working" || state === "idle") return;
+    setState("working");
+    setProgress(0);
+    try {
+      const out = outRef.current ?? document.createElement("canvas");
+      out.width = src.width;
+      out.height = src.height;
+      outRef.current = out;
+      const sctx = src.getContext("2d", { willReadFrequently: true });
+      const octx = out.getContext("2d");
+      if (!sctx || !octx) throw new Error("canvas");
+      const grade = GRADES[style];
+      const rows = 32;
+      for (let y = 0; y < src.height; y += rows) {
+        const h = Math.min(rows, src.height - y);
+        const block = sctx.getImageData(0, y, src.width, h);
+        gradeInPlace(block, grade);
+        octx.putImageData(block, 0, y);
+        setProgress(Math.round(((y + h) / src.height) * 100));
+        await new Promise((r) => setTimeout(r, 0));
+      }
+      setState("success");
+    } catch {
+      fail("decode_failed");
+    }
+  }, [fail, state, style]);
+
+  useEffect(() => {
+    if (state !== "success") return;
+    if (beforeRef.current && srcRef.current) drawTo(beforeRef.current, srcRef.current);
+    if (afterRef.current && outRef.current) drawTo(afterRef.current, outRef.current);
+  }, [state]);
+
+  const download = useCallback(async () => {
+    const before = srcRef.current;
+    const after = outRef.current;
+    if (!before || !after) return;
+    const gap = 28;
+    const labelH = 64;
+    const c = document.createElement("canvas");
+    c.width = before.width * 2 + gap;
+    c.height = before.height + labelH;
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
+    ctx.fillStyle = "#f6f1e7";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(before, 0, 0);
+    ctx.drawImage(after, before.width + gap, 0);
+    ctx.fillStyle = "#22403a";
+    ctx.font = "600 30px 'Albert Sans', system-ui, sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.fillText(t.before, 16, before.height + labelH / 2);
+    ctx.fillText(styleName(t, style), before.width + gap + 16, before.height + labelH / 2);
+    const blob = await new Promise<Blob | null>((done) => c.toBlob(done, "image/png"));
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "room-before-after.png";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }, [style, t]);
+
+  const onHandleDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    dragging.current = true;
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* old browsers */ }
+  };
+  const onHandleMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!dragging.current || !compareRef.current) return;
+    const box = compareRef.current.getBoundingClientRect();
+    if (!box.width) return;
+    setSeam(clampSeam(((e.clientX - box.left) / box.width) * 100));
+  };
+  const onHandleUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    dragging.current = false;
+    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch { /* already released */ }
+  };
+  const onHandleKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const step = SEAM_KEYS[e.key];
+    if (step === undefined) return;
+    e.preventDefault();
+    setSeam((s) => clampSeam(s + step));
   };
 
-  const download = () => {
-    if (!urls) return;
-    const pair = document.createElement("canvas");
-    const a = new Image(), b = new Image();
-    Promise.all([new Promise<void>((r) => { a.onload = () => r(); a.src = urls.before; }), new Promise<void>((r) => { b.onload = () => r(); b.src = urls.after; })]).then(() => {
-      pair.width = a.width + b.width; pair.height = Math.max(a.height, b.height);
-      const x = pair.getContext("2d")!; x.drawImage(a, 0, 0); x.drawImage(b, a.width, 0);
-      pair.toBlob((blob) => { if (!blob) return; const u = URL.createObjectURL(blob); const l = document.createElement("a"); l.href = u; l.download = `${file?.name.replace(/\.\w+$/, "") ?? "room"}-${style.toLowerCase()}-before-after.png`; l.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }, "image/png");
-    });
+  const onDrop = (e: ReactDragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setOver(false);
+    void pick(e.dataTransfer.files?.[0]);
+  };
+  const onChoose = (e: ReactChangeEvent<HTMLInputElement>) => {
+    void pick(e.target.files?.[0]);
   };
 
-  const onDrop = (e: DragEvent) => { e.preventDefault(); accept(e.dataTransfer.files?.[0]); };
-  const onChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const el = e.target;
-    accept(el.files?.[0]);
-    // Clear on the next tick so re-choosing the same file still fires change,
-    // without emptying the selection during the change event itself.
-    setTimeout(() => { el.value = ""; }, 0);
-  };
+  const result: ReactNode =
+    state === "error" ? (
+      <div className="ss-result" data-result-state="error">
+        <p className="ss-error" role="alert">
+          {errCode === "unsupported_format" ? t.errFormat : errCode === "too_large" ? formatMessage(t.errTooLarge, { limit: "80 MB" }) : t.errDecode}
+        </p>
+        <p className="ss-result-empty">{t.tryAnother}</p>
+      </div>
+    ) : state === "working" ? (
+      <div className="ss-result ss-stage" data-result-state="working">
+        <p className="hd-stageline">{formatMessage(t.working, { style: styleName(t, style) })}</p>
+        <div
+          className="hd-bar"
+          role="progressbar"
+          aria-label={t.progress}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+        >
+          <span style={{ width: `${progress}%` }} />
+        </div>
+      </div>
+    ) : state === "success" ? (
+      <div className="ss-result ss-show" data-result-state="success">
+        <div className="ss-compare" ref={compareRef} style={{ gridTemplateColumns: `${seam}% calc(100% - ${seam}%)` }}>
+          <figure className="ss-cmp">
+            <canvas ref={beforeRef} role="img" aria-label={t.before} />
+            <figcaption><span className="hd-chip">{t.before}</span></figcaption>
+          </figure>
+          <figure className="ss-cmp">
+            <canvas ref={afterRef} role="img" aria-label={formatMessage(t.styledAria, { style: styleName(t, style) })} />
+            <figcaption><span className="hd-chip">{t.after}</span></figcaption>
+          </figure>
+          <div className="hd-seam" style={{ left: `${seam}%` }} aria-hidden="true" />
+          <div
+            className="hd-handle"
+            role="slider"
+            tabIndex={0}
+            aria-label={t.compareAria}
+            aria-valuemin={18}
+            aria-valuemax={82}
+            aria-valuenow={Math.round(seam)}
+            aria-valuetext={`${Math.round(seam)}%`}
+            style={{ left: `${seam}%` }}
+            onPointerDown={onHandleDown}
+            onPointerMove={onHandleMove}
+            onPointerUp={onHandleUp}
+            onKeyDown={onHandleKey}
+          />
+        </div>
+        <div className="hd-resultbar">
+          <button type="button" className="hd-secondary" data-shipsite-export="png" onClick={() => void download()}>
+            {t.download}
+          </button>
+        </div>
+        <OfferCard
+          moment="result"
+          offer={HD_OFFER}
+          title={t.offerTitle}
+          bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
+          workaround={t.offerWorkaround}
+        />
+      </div>
+    ) : (
+      <div className="ss-result" data-result-state="empty">
+        <p className="ss-result-empty">{t.resultEmpty}</p>
+      </div>
+    );
+
+  const resultOut = (
+    <div data-tool-output="" data-state={state === "success" ? "done" : state} aria-live="polite">
+      {result}
+    </div>
+  );
 
   return (
-    <div data-capability="room-restyle" data-operation="room-restyle" data-state={state}>
-      <ToolFrame id="room-restyle" label="Room restyle" state={state} error={state === "error" ? error : undefined}
-      input={
-        <div className="ss-stack" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
-          <Dropzone over={false} file={<input ref={input} id="hdFile" data-tool-input="hdfile" type="file" accept="image/*" onChange={onChange} />} choose="Choose a photo">
-            <p>Drop a photo of your room here, or choose one from your device. JPG, PNG or WebP, up to 15 MB. It never leaves your device.</p>
-          </Dropzone>
-          {file ? <p role="status" aria-live="polite">Chosen: {file.name}</p> : null}
-          <Field label="Design style" htmlFor="hdStyle">
-            <select id="hdStyle" data-tool-input="hdstyle" value={style} onChange={(e) => setStyle(e.target.value as Style)}>
-              {STYLES.map((s) => <option key={s} value={s}>{s}</option>)}
-            </select>
-          </Field>
-          <PrimaryAction type="button" onClick={run} data-tool-action="primary" aria-disabled={!file || state === "working"}>Restyle my room</PrimaryAction>
-          {message ? <p role="status" aria-live="polite">{message}</p> : null}
-        </div>
-      }
-      result={
-        <div data-tool-output data-state={state === "success" ? "done" : state === "working" ? "working" : "empty"} aria-live="polite">
-          {state === "working" ? <p>Restyling your room in {style} on this device…</p> : null}
-          {urls ? (
-            <div className="ss-stack">
-              <p>{style} · made on your device, no watermark</p>
-              <div className="ss-cluster">
-                <figure><img src={urls.before} alt="Your room before" width={768} /> <figcaption>Before</figcaption></figure>
-                <figure><img src={urls.after} alt={`Your room restyled in ${style}`} width={768} /> <figcaption>{style}</figcaption></figure>
-              </div>
-              <PrimaryAction type="button" onClick={download} data-shipsite-export="png">Download before-and-after (no watermark)</PrimaryAction>
+    <div
+      className="hd-restyle"
+      data-tool=""
+      data-operation="room-restyle"
+      data-capability="room-restyle"
+      data-state={state}
+      {...(state === "error" ? { "data-error": errCode } : {})}
+    >
+      <ToolFrame
+        id="tool"
+        label={t.toolLabel}
+        state={state === "ready" ? "idle" : state}
+        error={state === "error" ? errCode : undefined}
+        input={
+          <div onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={onDrop}>
+            <Dropzone
+              over={over}
+              choose={t.choose}
+              file={<input id="hdFile" data-tool-input="hdfile" type="file" accept={ACCEPT} onChange={onChoose} aria-label={t.fileLabel} title="hdFile" />}
+            >
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 16V4m0 0L8 8m4-4 4 4" />
+                <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+              <p className="hd-droptext">{t.dropHint}</p>
+            </Dropzone>
+            {file ? (
+              <p className="ss-filename">
+                {file.name} ({meta})
+              </p>
+            ) : null}
+            <div className="ss-fields">
+              <Field label={t.styleLabel} htmlFor="hdStyle">
+                <span className="hd-field-caret">
+                  <select id="hdStyle" name="hdstyle" data-tool-input="hdstyle" title="hdStyle" className="hd-select" value={style} onChange={(e) => setStyle(e.target.value as StyleId)}>
+                    {STYLES.map((id) => (
+                      <option key={id} value={id}>
+                        {styleName(t, id)}
+                      </option>
+                    ))}
+                  </select>
+                </span>
+              </Field>
             </div>
-          ) : !state === false && state !== "working" ? <p data-state="empty">Your before and after appear here.</p> : null}
-        </div>
-      }
+            <PrimaryAction
+              className="hd-primary"
+              data-tool-action="primary"
+              aria-disabled={state === "idle" || state === "working"}
+              onClick={() => void run()}
+            >
+              {state === "working" ? t.primaryWorking : state === "idle" ? t.primaryAdd : t.primaryReady}
+            </PrimaryAction>
+            <p className="hd-privacy">{t.privacy}</p>
+          </div>
+        }
+        result={resultOut}
       />
     </div>
   );

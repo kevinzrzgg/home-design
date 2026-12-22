@@ -27,6 +27,8 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_2b570730-be8"
 NEXT_PUBLIC_SITE_URL = "https://prj-2b570730-be8-home-design.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+PAYMENT_PROVIDER = "waffo"
+WAFFO_STORE_ID = "STO_2DGMFEOEug6qL07O6R4AdA"
 
 [env.preview]
 name = "home-design-preview"
@@ -53,6 +55,8 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_2b570730-be8"
 NEXT_PUBLIC_SITE_URL = "https://prj-2b570730-be8-home-design.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+PAYMENT_PROVIDER = "waffo"
+WAFFO_STORE_ID = "STO_2DGMFEOEug6qL07O6R4AdA"
 
 [env.production]
 name = "home-design"
@@ -77,8 +81,10 @@ binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_2b570730-be8"
-NEXT_PUBLIC_SITE_URL = "https://prj-2b570730-be8-home-design.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://home-design.space"
 SHIPSITE_ENVIRONMENT = "production"
+PAYMENT_PROVIDER = "waffo"
+WAFFO_STORE_ID = "STO_2DGMFEOEug6qL07O6R4AdA"
 # Production carries the site's own analytics tags (components/AnalyticsTags.tsx,
 # gated on NEXT_PUBLIC_BUILD_ENV=production), so the enforced script-src from
 # dist/__shipsite/csp.json is on here and withMeasurementHosts adds the

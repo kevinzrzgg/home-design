@@ -18,7 +18,7 @@
     {
       "id": "how-to-reach-us",
       "title": "How to reach us",
-      "body": "Refund and cancellation requests go through [the contact page](/contact/). Include the plan name from [the pricing page](/pricing/), the charge date and the email you paid with so we can find the payment on Stripe and act the same day we read your message. Billing terms generally are in [the terms of service](/terms/)."
+      "body": "Refund and cancellation requests go through [the contact page](/contact/). Include the plan name from [the pricing page](/pricing/), the charge date and the email you paid with so we can find the payment on Waffo and act the same day we read your message. Billing terms generally are in [the terms of service](/terms/)."
     }
   ],
   "schema": {

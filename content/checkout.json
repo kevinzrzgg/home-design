@@ -1,6 +1,6 @@
 {
   "title": "Checkout - Home Design",
-  "description": "Buy a Home Design plan through Stripe checkout: pick a plan on the pricing page, pay, and your cloud images unlock right away.",
+  "description": "Buy a Home Design plan through Waffo checkout: pick a plan on the pricing page, pay, and your cloud images unlock right away.",
   "h1": "Checkout",
   "heroText": "",
   "ctas": [],
@@ -8,7 +8,7 @@
     {
       "id": "how-checkout-works",
       "title": "How checkout works",
-      "body": "Checkout is handled by Stripe, so you pay on a Stripe-hosted page and card details never touch this site. Your account is created with the purchase: sign-in comes with buying, and there is no separate sign-up step."
+      "body": "Checkout is handled by Waffo, so you pay on a Waffo-hosted page and card details never touch this site. Your account is created with the purchase: sign-in comes with buying, and there is no separate sign-up step."
     },
     {
       "id": "what-you-get",

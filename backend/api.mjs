@@ -1,21 +1,15 @@
-// The site's /api routes. Free-first launch: no sign-in control and no checkout
-// start until the owner connects Google and the payment platform.
+// The site's /api routes: Google sign-in, payments on Waffo, the metered cloud
+// render, site events and the contact form. Tier numbers follow the pricing
+// contract (.shipsite/plan/pricing.md): free 0/mo, pro $7 · 40/mo, pro-annual
+// $70/yr · 40/mo, pack $3.99 · 10 images that never expire.
 import { rateLimited, storeContact } from "./contact.mjs";
 import { handleEvents } from "./events.mjs";
 import { startGoogleAuth, handleGoogleCallback, getSessionUser, endSession, signOutHeaders, googleConfigured } from "./auth.mjs";
+import { payStatus, planForUser, handleCheckout, handleReturn, handleWebhook, handlePortal } from "./waffo.mjs";
+import { handleCloudRender } from "./render.mjs";
 
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
-
-const TIERS = [
-  { id: "free", name: "Free", cloud_renders_per_month: 0 },
-  { id: "pro", name: "Pro", cloud_renders_per_month: 50 },
-  { id: "studio", name: "Studio", cloud_renders_per_month: 200 },
-  { id: "credits-20", name: "20 Credits", cloud_renders_per_month: 20, expires: false },
-];
-
-const hasKeys = (env) => Boolean(env.SHIPSITE_SECRET_PAYMENT_MERCHANT_ID && env.SHIPSITE_SECRET_PAYMENT_PRIVATE_KEY);
-const live = (env) => env.SHIPSITE_ENVIRONMENT === "production" && hasKeys(env);
 
 export async function handleApi(request, env, ctx) {
   const url = new URL(request.url);
@@ -30,43 +24,26 @@ export async function handleApi(request, env, ctx) {
   if (route === "GET /api/auth/google/callback") return handleGoogleCallback(request, env);
   if (route === "GET /api/auth/me") {
     const user = await getSessionUser(env, request);
-    return json({ user, plan: "free", cloud_renders_left: 0 });
+    const plan = user ? await planForUser(env, request) : null;
+    return json({ user, tier: plan?.tier ?? "free", cloud_images_per_month: plan?.cloud_images_per_month ?? 0, pack_images_remaining: plan?.pack_images_remaining ?? null });
   }
   if (route === "POST /api/auth/logout" || route === "GET /api/auth/logout") {
     await endSession(env, request);
     return json({ ok: true }, 200, signOutHeaders());
   }
 
-  // Payments: sales are paused (publicSalesAllowed false), so nothing starts a checkout.
-  if (route === "GET /api/pay/status") {
-    const mode = live(env) ? "live" : hasKeys(env) ? "test" : "setup";
-    return json({ ready: false, keysBound: hasKeys(env), mode, project: env.SHIPSITE_PROJECT_ID ?? "", products: [], publicSalesAllowed: false });
-  }
-  // A cookie-free visitor sees only the free plan and the free tool's public limits;
-  // the paid tiers and any private grants need a verified session.
-  if (route === "GET /api/pay/plan") {
-    const user = await getSessionUser(env, request);
-    if (!user) return json({ plan: "free", limits: { styles: 8, image_pixels: 768, cloud_renders_per_month: 0 } });
-    return json({ plan: "free", tiers: TIERS, cloud_renders_left: 0, account: { email: user.email } });
-  }
-  // Checkout cannot start while sales are paused (or keys, db or the product are missing):
-  // a browser GET lands on the pricing page with a friendly notice instead of a raw JSON error;
-  // POST keeps the machine-readable answer for fetch callers.
-  const checkoutFailed = (requestUrl) => {
-    const target = new URL("/pricing", requestUrl.origin);
-    target.searchParams.set("checkout", "error");
-    const plan = requestUrl.searchParams.get("plan");
-    if (plan && TIERS.some((t) => t.id === plan)) target.searchParams.set("plan", plan);
-    return Response.redirect(target.toString(), 302);
-  };
-  if (route === "GET /api/pay/checkout") return checkoutFailed(url);
-  if (route === "POST /api/pay/checkout") return json({ error: "sales_paused" }, 503);
-  if (route === "GET /api/pay/return" || route === "POST /api/pay/return") return json({ status: "pending", granted: false });
-  if (route === "POST /api/pay/webhook") return json({ error: "unverified" }, 400);
+  // Payments on Waffo, the owner's merchant of record. Only these five paths;
+  // only the Worker creates a checkout, records a purchase and grants a plan.
+  if (route === "GET /api/pay/status") return json(await payStatus(env));
+  if (route === "GET /api/pay/plan") return json(await planForUser(env, request));
+  if (route === "GET /api/pay/checkout") return handleCheckout(request, env, url, false);
+  if (route === "POST /api/pay/checkout") return handleCheckout(request, env, url, true);
+  if (route === "GET /api/pay/return") return handleReturn(request, env, url);
+  if (route === "POST /api/pay/webhook") return handleWebhook(request, env);
+  if (route === "GET /api/pay/portal") return handlePortal(request, env, url);
 
-  // Metered cloud render: needs an account; none exists on the free-first launch.
-  if (route === "POST /api/render") return json({ error: "sign_in_required" }, 401);
-  if (method === "GET" && /^\/api\/render\/[^/]+$/.test(path)) return json({ error: "sign_in_required" }, 401);
+  // Metered cloud render: needs a signed-in account, an allowance, the owner's key.
+  if (route === "POST /api/render/cloud") return handleCloudRender(request, env);
 
   // Site events: the kit's POST only, through the one helper in events.mjs.
   if (route === "POST /api/_site/events") return handleEvents(request, env);
@@ -77,8 +54,14 @@ export async function handleApi(request, env, ctx) {
     const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
     if (await rateLimited(env, ip)) return json({ error: "rate_limited" }, 429);
     let body;
-    try { body = await request.json(); } catch { return json({ error: "bad_request" }, 400); }
-    const email = String(body?.email ?? "").trim(), message = String(body?.message ?? "").trim(), name = String(body?.name ?? "").trim();
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "bad_request" }, 400);
+    }
+    const email = String(body?.email ?? "").trim(),
+      message = String(body?.message ?? "").trim(),
+      name = String(body?.name ?? "").trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 5 || message.length > 5000) return json({ error: "invalid" }, 400);
     if (!env.DB) return json({ error: "store_unavailable" }, 503);
     await storeContact(env.DB, { email, message, name, path: String(body?.path ?? ""), ip });

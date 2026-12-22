@@ -1,0 +1,508 @@
+// The site's payments on Waffo, the owner's merchant of record.
+// Tier numbers come from the pricing contract (.shipsite/plan/pricing.md):
+// free $0 with 0 cloud images; pro $7/mo with 40/mo; pro-annual $70/yr with 40/mo;
+// pack $3.99 once for 10 cloud images that never expire. Sales are live: every
+// paid tier has a working checkout link.
+import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
+import { getSessionUser } from "./auth.mjs";
+
+export const TIERS = {
+  free: { id: "free", name: "Free", priceUsd: 0, period: null, cloudImagesPerMonth: 0, checkout: false },
+  pro: { id: "pro", name: "Pro", priceUsd: 7, period: "monthly", cloudImagesPerMonth: 40, checkout: true },
+  "pro-annual": { id: "pro-annual", name: "Pro yearly", priceUsd: 70, period: "yearly", cloudImagesPerMonth: 40, checkout: true },
+  pack: { id: "pack", name: "Credit pack", priceUsd: 3.99, period: "once", cloudImagesPerMonth: 0, images: 10, checkout: true },
+};
+export const PAID_TIERS = ["pro", "pro-annual", "pack"];
+const DAY = 86400;
+const nowSec = () => Math.floor(Date.now() / 1000);
+const json = (body, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+const pem = (raw) => String(raw ?? "").replace(/\\n/g, "\n").trim();
+
+// The Worker picks its keys and store by the environment it runs in, never by
+// which keys it finds: preview charges with the test merchant, production with live.
+function paymentKeys(env) {
+  const production = env.SHIPSITE_ENVIRONMENT === "production";
+  const merchantId = production ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
+  const privateKey = production ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
+  if (!merchantId || !privateKey) return null;
+  return { merchantId, privateKey, mode: production ? "live" : "test" };
+}
+
+function payConfig(env) {
+  if (String(env.PAYMENT_PROVIDER ?? "") !== "waffo") return null;
+  const storeId = String(env.WAFFO_STORE_ID ?? "").trim();
+  if (!/^STO_\w+$/.test(storeId)) return null;
+  const keys = paymentKeys(env);
+  if (!keys) return null;
+  return {
+    client: new WaffoPancake({
+      merchantId: keys.merchantId,
+      privateKey: pem(keys.privateKey),
+      environment: keys.mode === "live" ? "prod" : "test",
+    }),
+    storeId,
+    mode: keys.mode,
+    project: env.SHIPSITE_PROJECT_ID ?? "",
+  };
+}
+
+const productCache = new Map(); // storeId+mode -> { at, products }
+const gqlData = async (client, query, variables) => {
+  const res = await client.graphql.query({ query, variables });
+  if (res?.errors?.length) throw new Error("graphql: " + JSON.stringify(res.errors).slice(0, 300));
+  return res?.data ?? {};
+};
+const priceAmount = (p, currency = "USD") => {
+  const prices = p?.prices;
+  const entry = Array.isArray(prices) ? prices.find((e) => e?.currency === currency) : prices?.[currency];
+  return Number(entry?.priceInfo?.amount ?? entry?.amount ?? NaN);
+};
+const sameMoney = (a, b) => Number.isFinite(a) && Math.abs(a - b) < 0.011;
+
+// Resolve this site's products in its own store: match by the shipsite_tier_id
+// metadata the Worker tags on creation, else by period and amount from the contract.
+export async function resolveProducts(cfg) {
+  const key = `${cfg.mode}:${cfg.storeId}`;
+  const hit = productCache.get(key);
+  if (hit && Date.now() - hit.at < 5 * 60_000) return hit.products;
+  const vars = { s: cfg.storeId };
+  const withMeta = `query ($s: String!) {
+    onetimeProducts(storeId: $s, limit: 50) { id name status metadata prices { currency priceInfo { amount } } }
+    subscriptionProducts(storeId: $s, limit: 50) { id name status billingPeriod metadata prices { currency priceInfo { amount } } }
+  }`;
+  let data;
+  try {
+    data = await gqlData(cfg.client, withMeta, vars);
+  } catch {
+    data = await gqlData(
+      cfg.client,
+      `query ($s: String!) {
+        onetimeProducts(storeId: $s, limit: 50) { id name status prices { currency priceInfo { amount } } }
+        subscriptionProducts(storeId: $s, limit: 50) { id name status billingPeriod prices { currency priceInfo { amount } } }
+      }`,
+      vars,
+    );
+  }
+  const one = Array.isArray(data.onetimeProducts) ? data.onetimeProducts : [];
+  const subs = Array.isArray(data.subscriptionProducts) ? data.subscriptionProducts : [];
+  const tierTag = (p) => p?.metadata?.shipsite_tier_id ?? p?.metadata?.shipsite_tier_id;
+  const byTag = (list, tier) => list.filter((p) => tierTag(p) === tier && tierTag(p?.metadata ?? {}) !== undefined);
+  const pick = (list, wantTag, matches) => {
+    const tagged = list.filter((p) => tierTag(p) === wantTag);
+    const good = (tagged.length ? tagged : list).filter(matches);
+    return good[0]?.id ?? null;
+  };
+  const products = {
+    pro: pick(subs, "pro", (p) => String(p.billingPeriod ?? "").toLowerCase() === "monthly" && sameMoney(priceAmount(p), 7)),
+    "pro-annual": pick(subs, "pro-annual", (p) => ["yearly", "annual"].includes(String(p.billingPeriod ?? "").toLowerCase()) && sameMoney(priceAmount(p), 70)),
+    pack: pick(one, "pack", (p) => sameMoney(priceAmount(p), 3.99)),
+  };
+  productCache.set(key, { at: Date.now(), products });
+  return products;
+}
+
+export async function payStatus(env) {
+  const keys = paymentKeys(env);
+  const cfg = payConfig(env);
+  const out = {
+    provider: "waffo",
+    keysBound: Boolean(keys),
+    mode: keys ? keys.mode : "setup",
+    ready: false,
+    store: cfg?.storeId ?? null,
+    project: env.SHIPSITE_PROJECT_ID ?? "",
+    products: [],
+  };
+  if (cfg) {
+    try {
+      const products = await resolveProducts(cfg);
+      out.products = PAID_TIERS.filter((t) => products[t]);
+      out.ready = out.products.length === PAID_TIERS.length;
+    } catch (e) {
+      console.error("pay/status products", String(e?.message ?? e).slice(0, 200));
+    }
+  }
+  return out;
+}
+
+// Entitlement read for both /api/pay/plan and the render allowance.
+export async function entitlementFor(env, email) {
+  const now = nowSec();
+  const period = new Date().toISOString().slice(0, 7);
+  const rows = await env.DB.prepare("SELECT tier, status, current_period_end, images_remaining FROM plans WHERE buyer_email = ?1").bind(email).all();
+  const active = (r) => ["active", "canceling"].includes(String(r.status)) && (!r.current_period_end || r.current_period_end > now);
+  const list = rows?.results ?? [];
+  const plan = list.find((r) => (r.tier === "pro" || r.tier === "pro-annual") && active(r));
+  const pack = list.find((r) => r.tier === "pack");
+  const usedRow = await env.DB.prepare("SELECT cloud_images FROM usage_counters WHERE account_id = ?1 AND period = ?2").bind(email, period).first();
+  const used = usedRow?.cloud_images ?? 0;
+  const monthlyAllowance = plan ? TIERS[plan.tier].cloudImagesPerMonth : 0;
+  const packRemaining = pack && active(pack) ? Math.max(0, pack.images_remaining ?? 0) : 0;
+  return {
+    tier: plan ? plan.tier : "free",
+    monthlyAllowance,
+    used,
+    packRemaining,
+    available: Math.max(0, monthlyAllowance - used) + packRemaining,
+    period,
+  };
+}
+
+export async function planForUser(env, request) {
+  const tiers = Object.values(TIERS).map((t) => ({
+    id: t.id,
+    name: t.name,
+    price_usd: t.priceUsd,
+    period: t.period,
+    cloud_images_per_month: t.cloudImagesPerMonth,
+    ...(t.id === "pack" ? { pack_images: t.images } : {}),
+    checkout: t.checkout,
+  }));
+  const user = await getSessionUser(env, request);
+  if (!user?.email) return { tier: "free", cloud_images_per_month: 0, pack_images_remaining: null, tiers };
+  if (!env.DB) return { tier: "free", cloud_images_per_month: 0, pack_images_remaining: null, tiers, account: { email: user.email } };
+  const ent = await entitlementFor(env, user.email.toLowerCase());
+  return {
+    tier: ent.tier,
+    cloud_images_per_month: ent.monthlyAllowance,
+    pack_images_remaining: ent.packRemaining,
+    usage: { period: ent.period, used: ent.used },
+    account: { email: user.email },
+    tiers,
+  };
+}
+import { getSessionUser as getSessionUserCompat } from "./auth.mjs";
+
+// The one idempotent grant, keyed by store + mode + order: the pending flip happens
+// exactly once, and the pack credit add is guarded by the granted_at it set.
+function grantStatements(env, { orderId, providerOrderId, buyerEmail, tier, mode, storeId, now }) {
+  const t = TIERS[tier];
+  if (!t) return null;
+  const flip = env.DB
+    .prepare("UPDATE orders SET status='paid', provider_order_id=?1, buyer_email=?2, granted_at=?3, updated_at=?3 WHERE id=?4 AND status='pending' AND mode=?5 AND store_id=?6")
+    .bind(providerOrderId, buyerEmail, now, orderId, mode, storeId);
+  const plan =
+    t.period === "once"
+      ? env.DB
+          .prepare(`INSERT INTO plans (buyer_email, tier, status, images_remaining, provider_order_id, created_at, updated_at)
+            SELECT ?1, 'pack', 'active', ?2, ?3, ?4, ?4
+            WHERE NOT EXISTS (SELECT 1 FROM orders WHERE id=?5 AND granted_at IS NOT NULL AND granted_at <> ?4)
+            ON CONFLICT(buyer_email, tier) DO UPDATE SET
+              images_remaining = plans.images_remaining + excluded.images_remaining,
+              provider_order_id = excluded.provider_order_id,
+              updated_at = excluded.updated_at
+            WHERE EXISTS (SELECT 1 FROM orders WHERE id=?5 AND granted_at = ?4)`)
+          .bind(buyerEmail, t.images, providerOrderId, now, orderId)
+      : env.DB
+          .prepare(`INSERT INTO plans (buyer_email, tier, status, current_period_end, provider_order_id, created_at, updated_at)
+            VALUES (?1, ?2, 'active', ?3, ?4, ?5, ?5)
+            ON CONFLICT(buyer_email, tier) DO UPDATE SET
+              status = 'active',
+              current_period_end = MAX(COALESCE(plans.current_period_end, 0), excluded.current_period_end),
+              provider_order_id = excluded.provider_order_id,
+              updated_at = excluded.updated_at`)
+          .bind(buyerEmail, tier, now + (t.period === "monthly" ? 30 * DAY : 365 * DAY), providerOrderId, now);
+  return [flip, plan];
+}
+
+export async function grantPaid(env, args) {
+  if (!env.DB) return false;
+  const stmts = grantStatements(env, args);
+  if (!stmts) return false;
+  const results = await env.DB.batch(stmts);
+  return Boolean(results?.[0]?.meta?.changes);
+}
+
+async function markRefunded(env, cfg, { providerOrderId, orderId, buyerEmail, tier }) {
+  if (!env.DB) return;
+  const now = nowSec();
+  const t = TIERS[tier];
+  const flip = env.DB
+    .prepare("UPDATE orders SET status='refunded', updated_at=?1 WHERE (id=?2 OR provider_order_id=?3) AND mode=?4 AND store_id=?5 AND status='paid'")
+    .bind(now, orderId ?? "", providerOrderId ?? "", cfg.mode, cfg.storeId);
+  const stmts = [flip];
+  if (t?.period === "once") {
+    stmts.push(
+      env.DB.prepare("UPDATE plans SET images_remaining = MAX(0, images_remaining - ?2), updated_at = ?3 WHERE buyer_email = ?1 AND tier = 'pack'").bind(buyerEmail ?? "", t.images, now),
+    );
+  } else {
+    stmts.push(env.DB.prepare("UPDATE plans SET status='canceled', updated_at = ?3 WHERE buyer_email = ?1 AND tier = ?2").bind(buyerEmail ?? "", tier, now));
+  }
+  await env.DB.batch(stmts);
+}
+
+async function findOrder(env, cfg, ourId, providerOrderId) {
+  if (!env.DB) return null;
+  if (ourId) {
+    const row = await env.DB.prepare("SELECT * FROM orders WHERE id = ?1 AND mode = ?2 AND store_id = ?3").bind(ourId, cfg.mode, cfg.storeId).first();
+    if (row) return row;
+  }
+  if (providerOrderId) {
+    return await env.DB.prepare("SELECT * FROM orders WHERE provider_order_id = ?1 AND mode = ?2 AND store_id = ?3").bind(providerOrderId, cfg.mode, cfg.storeId).first();
+  }
+  return null;
+}
+
+// Verify a pending order against the provider itself (the return path must not
+// rely on a webhook): find the provider order this checkout session created,
+// match the store, the amount and the currency, and only then grant.
+async function verifyOrderWithProvider(cfg, order) {
+  const matchesExternal = (o) => o && String(o.merchantExternalId ?? o.orderMerchantExternalId ?? "") === order.id;
+  const looksPaid = (s) => /paid|complet|succe|settle|activ/i.test(String(s ?? ""));
+  const looksRefund = (s) => /refund/i.test(String(s ?? ""));
+  const query = (withExternal) => `query ($s: String!) {
+    onetimeOrders(storeId: $s, limit: 25) { id buyerEmail status merchantExternalId priceSnapshot { currency subtotal total } }
+    subscriptionOrders(storeId: $s, limit: 25) { id buyerEmail status billingPeriod merchantExternalId priceSnapshot { regularPhase { subtotal total } } }
+  }`.replace(withExternal ? /\s*merchantExternalId/g : /\s*merchantExternalId/, withExternal ? " merchantExternalId" : "");
+  const minimal = `query ($s: String!) {
+    onetimeOrders(storeId: $s, limit: 25) { id buyerEmail status priceSnapshot { currency subtotal total } }
+    subscriptionOrders(storeId: $s, limit: 25) { id buyerEmail status billingPeriod priceSnapshot { regularPhase { subtotal total } } }
+  }`;
+  let data;
+  try {
+    data = await gqlData(cfg.client, query(true), { s: cfg.storeId });
+  } catch {
+    data = await gqlData(cfg.client, minimal, { s: cfg.storeId }).catch(() => null);
+  }
+  if (!data) return null;
+  const candidates = [...(data.onetimeOrders ?? []), ...(data.subscriptionOrders ?? [])];
+  let match = candidates.find(matchesExternal) ?? null;
+  if (!match && order.buyer_email) {
+    match =
+      candidates.find(
+        (o) =>
+          String(o.buyerEmail ?? "").toLowerCase() === order.buyer_email &&
+          sameMoney(Number(o.priceSnapshot?.subtotal ?? o.priceSnapshot?.regularPhase?.subtotal ?? NaN), order.amount_usd) &&
+          String(o.priceSnapshot?.currency ?? "USD") === order.currency,
+      ) ?? null;
+  }
+  if (!match) return null;
+  const subtotal = Number(match.priceSnapshot?.subtotal ?? match.priceSnapshot?.regularPhase?.subtotal ?? NaN);
+  const amountOk = sameMoney(subtotal, order.amount_usd);
+  if (looksRefund(match.status)) return { refunded: true, providerOrderId: match.id };
+  if (looksPaid(match.status)) {
+    if (!amountOk) {
+      console.error("pay/return amount mismatch", order.id, subtotal, order.amount_usd);
+      return null;
+    }
+    return { paid: true, providerOrderId: match.id, buyerEmail: String(match.buyerEmail ?? "").toLowerCase() };
+  }
+  return null;
+}
+
+// GET /api/pay/checkout — start a Waffo checkout for one tier. A browser GET either
+// lands on the provider's hosted checkout or goes back to the pricing page with a
+// friendly notice; POST keeps the machine-readable answer for fetch callers.
+export async function handleCheckout(request, env, url, isPost) {
+  const tierId = String(url.searchParams.get("plan") ?? "");
+  const tier = TIERS[tierId];
+  if (!tier || !tier.checkout) {
+    const target = new URL("/pricing/", url.origin);
+    target.searchParams.set("checkout", "error");
+    if (TIERS[tierId]) target.searchParams.set("plan", tierId);
+    return isPost ? json({ error: "invalid_request" }, 400) : new Response(null, { status: 302, headers: { location: target.toString() } });
+  }
+  const unavailable = () => {
+    if (isPost) return json({ error: "sales_paused" }, 503);
+    const target = new URL("/pricing/", url.origin);
+    target.searchParams.set("checkout", "unavailable");
+    target.searchParams.set("plan", tierId);
+    return new Response(null, { status: 302, headers: { location: target.toString() } });
+  };
+  const cfg = payConfig(env);
+  if (!cfg) return unavailable();
+  const user = await getSessionUserCompat(env, request).catch(() => null);
+  try {
+    const products = await resolveProducts(cfg);
+    const productId = products[tierId];
+    if (!productId) return unavailable();
+    const orderId = crypto.randomUUID();
+    const origin = new URL(request.url).origin;
+    const successUrl = `${origin}/checkout/?order=${encodeURIComponent(orderId)}`;
+    const base = {
+      productId,
+      currency: "USD",
+      successUrl,
+      metadata: { shipsite_project_id: cfg.project, shipsite_tier_id: tierId },
+      orderMerchantExternalId: orderId,
+      ...(user?.email ? { buyerEmail: user.email, lockBuyerEmail: false } : {}),
+    };
+    const session = user?.email
+      ? await cfg.client.checkout.authenticated.create({ ...base, buyerIdentity: user.email })
+      : await cfg.client.checkout.anonymous.create(base);
+    const checkoutUrl = session?.checkoutUrl ?? session?.url ?? null;
+    if (!checkoutUrl) return unavailable();
+    const now = nowSec();
+    if (env.DB) {
+      await env.DB
+        .prepare(
+          "INSERT INTO orders (id, mode, store_id, project_id, tier, amount_usd, currency, buyer_email, status, created_at, updated_at) VALUES (?1,?2,?3,?4,?5,?6,'USD',?7,'pending',?8,?8)",
+        )
+        .bind(orderId, cfg.mode, cfg.storeId, cfg.project, tierId, tier.priceUsd, user?.email ? String(user.email).toLowerCase() : null, now)
+        .run();
+    }
+    if (isPost) return json({ checkoutUrl, orderId });
+    const cookie = `hd_order=${orderId}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`;
+    return new Response(null, { status: 302, headers: { location: checkoutUrl, "set-cookie": cookie } });
+  } catch (e) {
+    console.error("pay/checkout", String(e?.message ?? e).slice(0, 300));
+    return unavailable();
+  }
+}
+
+// GET /api/pay/return?order=<id> — settle on the way back: verify with the
+// provider server-side, grant atomically, answer with the order status.
+// GET /api/pay/return — Waffo's success_url lands the buyer's browser here.
+// The visit is settled server-side: the order is re-verified with the provider
+// and granted if paid, then the browser is 302'd on to /checkout/?order=…&settled=…,
+// so a visitor never meets raw JSON at this address. The checkout page's own
+// status fetch calls the same route with ?format=json and gets the JSON answer.
+export async function handleReturn(request, env, url) {
+  let id = url.searchParams.get("order");
+  if (!id) {
+    const m = (request.headers.get("cookie") ?? "").match(/(?:^|;\s*)hd_order=([\w-]+)/);
+    id = m?.[1] ?? null;
+  }
+  const wantsJson = url.searchParams.get("format") === "json";
+  const settle = (status, tier, error, code) => {
+    if (wantsJson) {
+      if (error) return json({ error }, code);
+      return json({ status, tier });
+    }
+    const target = new URL("/checkout/", url.origin);
+    if (error === "store_unavailable") target.searchParams.set("checkout", "unavailable");
+    else if (error) target.searchParams.set("checkout", "error");
+    else if (status && status !== "pending") target.searchParams.set("settled", status);
+    if (id) target.searchParams.set("order", id);
+    return new Response(null, { status: 302, headers: { location: target.toString() } });
+  };
+  if (!id || !env.DB) return settle(null, null, id ? "store_unavailable" : "invalid_request", id ? 503 : 400);
+  const order = await env.DB.prepare("SELECT * FROM orders WHERE id = ?1").bind(id).first();
+  if (!order) return settle("unknown", null, "not_found", 404);
+  if (order.status !== "pending") return settle(order.status, order.tier);
+  const cfg = payConfig(env);
+  if (!cfg || order.mode !== cfg.mode) return settle(order.status, order.tier);
+  const verdict = await verifyOrderWithProvider(cfg, order).catch((e) => {
+    console.error("pay/return verify", String(e?.message ?? e).slice(0, 200));
+    return null;
+  });
+  if (verdict?.refunded) {
+    await markRefunded(env, cfg, { providerOrderId: verdict.providerOrderId, orderId: order.id, buyerEmail: order.buyer_email, tier: order.tier });
+    return settle("refunded", order.tier);
+  }
+  if (verdict?.paid) {
+    await grantPaid(env, {
+      orderId: order.id,
+      providerOrderId: verdict.providerOrderId,
+      buyerEmail: verdict.buyerEmail || order.buyer_email || "",
+      tier: order.tier,
+      mode: cfg.mode,
+      storeId: cfg.storeId,
+      now: nowSec(),
+    });
+    return settle("paid", order.tier);
+  }
+  return settle(order.status, order.tier);
+}
+
+// POST /api/pay/webhook — Waffo events, verified with Waffo's own key.
+// A bad signature is a 400. Unrelated notifications are acknowledged without side effects.
+export async function handleWebhook(request, env) {
+  const raw = await request.text();
+  const sig = request.headers.get("x-waffo-signature") ?? "";
+  let event;
+  try {
+    event = verifyWebhook(raw, sig);
+  } catch {
+    return json({ error: "unverified" }, 400);
+  }
+  const type = String(event?.eventType ?? "");
+  const data = event?.data ?? {};
+  const cfg = payConfig(env);
+  if (!cfg || (data.storeId && data.storeId !== cfg.storeId)) return json({ received: true });
+  const eventId = String(event?.eventId ?? event?.id ?? "");
+  if (eventId && env.DB) {
+    const seen = await env.DB.prepare("INSERT INTO webhook_events (id, seen_at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING RETURNING id").bind(`${cfg.mode}:${eventId}`, nowSec()).first();
+    if (!seen) return json({ received: true, duplicate: true });
+  }
+  const providerOrderId = String(data.orderId ?? "");
+  const ourId = String(data.orderMerchantExternalId ?? "");
+  const buyerEmail = String(data.buyerEmail ?? "").toLowerCase();
+  const taggedTier = String(data.orderMetadata?.shipsite_tier_id ?? data.metadata?.shipsite_tier_id ?? "");
+  const handleSubscription = async (extend) => {
+    const order = await findOrder(env, cfg, ourId, providerOrderId);
+    const tier = ["pro", "pro-annual"].includes(taggedTier) ? taggedTier : (order?.tier && order.tier !== "pack" ? order.tier : null);
+    if (!tier) return;
+    if (extend) {
+      if (order) {
+        await grantPaid(env, { orderId: order.id, providerOrderId: providerOrderId || order.provider_order_id || order.id, buyerEmail: buyerEmail || order.buyer_email || "", tier, mode: cfg.mode, storeId: cfg.storeId, now: nowSec() });
+      } else if (buyerEmail && env.DB) {
+        const t = TIERS[tier];
+        const end = nowSec() + (t.period === "monthly" ? 30 * DAY : 365 * DAY);
+        await env.DB.prepare("UPDATE plans SET status='active', current_period_end = MAX(COALESCE(current_period_end, 0), ?3), updated_at = ?3 WHERE buyer_email = ?1 AND tier = ?2").bind(buyerEmail, tier, end).run();
+      }
+    } else if (env.DB) {
+      await env.DB.prepare("UPDATE plans SET status='canceled', updated_at = ?3 WHERE (buyer_email = ?1 OR ?1 = '') AND tier = ?2 AND (current_period_end IS NULL OR current_period_end > ?3)").bind(buyerEmail, tier, nowSec()).run();
+    }
+  };
+  try {
+    if (type === "order.completed") {
+      const order = await findOrder(env, cfg, ourId, providerOrderId);
+      const tier = ["pro", "pro-annual", "pack"].includes(taggedTier) ? taggedTier : (order?.tier ?? "pack");
+      if (order) {
+        await grantPaid(env, {
+          orderId: order.id,
+          providerOrderId: providerOrderId || order.id,
+          buyerEmail: buyerEmail || order.buyer_email || "",
+          tier,
+          mode: cfg.mode,
+          storeId: cfg.storeId,
+          now: nowSec(),
+        });
+      } else if (buyerEmail && env.DB && taggedTier) {
+        // An order this site did not start (bought in the Waffo dashboard): still grant it.
+        await grantPaid(env, { orderId: ourId || providerOrderId, providerOrderId, buyerEmail, tier: taggedTier, mode: cfg.mode, storeId: cfg.storeId, now: nowSec() });
+      }
+    } else if (type === "refund.succeeded" || type === "refund.failed") {
+      const order = await findOrder(env, cfg, ourId, providerOrderId);
+      if (type === "refund.succeeded") {
+        await markRefunded(env, cfg, {
+          providerOrderId,
+          orderId: order?.id ?? ourId,
+          buyerEmail: buyerEmail || order?.buyer_email || "",
+          tier: ["pro", "pro-annual", "pack"].includes(taggedTier) ? taggedTier : (order?.tier ?? "pack"),
+        });
+      }
+    } else if (type === "subscription.activated" || type === "subscription.renewed" || type === "subscription.payment_succeeded" || type === "subscription.plan_changed") {
+      await handleSubscription(true);
+    } else if (type === "subscription.canceled" || type === "subscription.payment_failed") {
+      await handleSubscription(false);
+    }
+  } catch (e) {
+    console.error("pay/webhook", type, String(e?.message ?? e).slice(0, 300));
+  }
+  return json({ received: true });
+}
+
+// GET /api/pay/portal — the signed-in buyer's Waffo customer portal.
+export async function handlePortal(request, env, url) {
+  const back = (reason) => {
+    const target = new URL("/pricing/", url.origin);
+    target.searchParams.set("portal", reason);
+    return new Response(null, { status: 302, headers: { location: target.toString() } });
+  };
+  const cfg = payConfig(env);
+  if (!cfg) return back("unavailable");
+  const user = await getSessionUserCompat(env, request).catch(() => null);
+  if (!user?.email) return back("signin");
+  try {
+    const link = await cfg.client.auth.createCustomerPortalLink({ storeId: cfg.storeId, buyerIdentity: user.email });
+    const target = link?.url ?? link?.portalUrl ?? null;
+    if (!target) return back("unavailable");
+    return new Response(null, { status: 302, headers: { location: target } });
+  } catch (e) {
+    console.error("pay/portal", String(e?.message ?? e).slice(0, 300));
+    return back("unavailable");
+  }
+}
