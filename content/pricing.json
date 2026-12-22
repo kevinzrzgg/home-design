@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans and credits",
-      "body": "Monthly billing is shown first. Each yearly plan is the same allowance as its monthly twin, paid in one go.",
+      "body": "Monthly billing is shown first. Each yearly plan is the same allowance as its monthly twin at 17% under the monthly price, paid in one go.",
       "items": [
         {
           "title": "Free",
@@ -27,7 +27,7 @@
         },
         {
           "title": "Pro, billed yearly",
-          "body": "One charge covers the year, and nothing more is due until the same date next year. $7.50 a month, save 17%, billed $90 a year."
+          "body": "One charge covers the year, and nothing more is due until the same date next year. $7.50 a month, billed $90 a year."
         },
         {
           "title": "Studio",
@@ -35,7 +35,7 @@
         },
         {
           "title": "Studio, billed yearly",
-          "body": "An example: a host with three listings of four rooms each, restyling every room once a month, stays well inside the allowance. $20 a month, save 17%, billed $240 a year."
+          "body": "An example: a host with three listings of four rooms each, restyling every room once a month, stays well inside the allowance. $20 a month, billed $240 a year."
         },
         {
           "title": "20 Credits",
