@@ -37,15 +37,16 @@ export async function handleApi(request, env, ctx) {
     return json({ ok: true }, 200, signOutHeaders());
   }
 
-  // Payments: sales are paused (publicSalesAllowed false), so nothing starts a checkout.
-  if (route === "GET /api/pay/status") {
-    const mode = live(env) ? "live" : hasKeys(env) ? "test" : "setup";
-    return json({ ready: false, keysBound: hasKeys(env), mode, project: env.SHIPSITE_PROJECT_ID ?? "", products: [], publicSalesAllowed: false });
-  }
-  if (route === "GET /api/pay/plan") return json({ plan: "free", tiers: TIERS, cloud_renders_left: 0 });
-  if (route === "GET /api/pay/checkout" || route === "POST /api/pay/checkout") return json({ error: "sales_paused" }, 503);
-  if (route === "GET /api/pay/return" || route === "POST /api/pay/return") return json({ status: "pending", granted: false });
-  if (route === "POST /api/pay/webhook") return json({ error: "unverified" }, 400);
+  // Payments: Waffo checkout, status, plans, return and webhook, in pay.mjs.
+  // A browser that opens any of these by clicking always lands on a page or a
+  // redirect, never on a raw JSON error; the page's own fetch calls keep JSON.
+  if (path === "/api/pay/status") return payStatus(request, env);
+  if (path === "/api/pay/plan") return payPlan(request, env);
+  if (path === "/api/pay/checkout" && (method === "GET" || method === "POST")) return payCheckout(request, env);
+  if (path === "/api/pay/return" && (method === "GET" || method === "POST")) return payReturn(request, env);
+  if (path === "/api/pay/portal") return payPortal(request, env);
+  if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
+  if (path === "/api/pay/webhook") return json({ error: "method_not_allowed" }, 405, { allow: "POST" });
 
   // Metered cloud render: needs an account; none exists on the free-first launch.
   if (route === "POST /api/render") return json({ error: "sign_in_required" }, 401);

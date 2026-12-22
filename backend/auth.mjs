@@ -79,10 +79,20 @@ export function googleConfigured(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
+// A browser navigation (a visitor clicking a link) must land on a page, never
+// on a raw JSON error: the not-set-up answer is a redirect to the kept page
+// whose query names what is missing. The page's own fetch calls keep the JSON.
+const wantsPage = (request) =>
+  (request.headers.get("sec-fetch-mode") ?? "") === "navigate" ||
+  String(request.headers.get("accept") ?? "").includes("text/html");
+
+const notConfigured = (request) =>
+  wantsPage(request) ? redirect("/?sign_in=google_auth_not_configured") : json({ error: "google_auth_not_configured" }, 503);
+
 // GET /api/auth/google/start: sends the visitor to accounts.google.com with this
 // site's own client and its own /api/auth/google/callback, nothing else.
 export async function startGoogleAuth(request, env) {
-  if (!googleConfigured(env)) return json({ error: "google_auth_not_configured" }, 503);
+  if (!googleConfigured(env)) return notConfigured(request);
   const url = new URL(request.url);
   const nonce = randomToken(16);
   const payload = bytesToB64url(new TextEncoder().encode(JSON.stringify({ n: nonce, r: safeReturn(url.searchParams.get("returnTo")), t: Date.now() })));
@@ -103,7 +113,7 @@ export async function startGoogleAuth(request, env) {
 // then creates the account row and the D1 session and returns to where the
 // visitor started.
 export async function handleGoogleCallback(request, env) {
-  if (!googleConfigured(env)) return json({ error: "google_auth_not_configured" }, 503);
+  if (!googleConfigured(env)) return notConfigured(request);
   const url = new URL(request.url);
   const oauthError = url.searchParams.get("error");
   const state = url.searchParams.get("state");
