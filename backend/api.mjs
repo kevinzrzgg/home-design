@@ -1,8 +1,8 @@
-// The site's /api routes. Free-first launch: no sign-in control and no checkout
-// start until the owner connects Google and the payment platform.
+// The site's /api routes: sign-in, Waffo payments, metered render, events, contact.
 import { rateLimited, storeContact } from "./contact.mjs";
 import { handleEvents } from "./events.mjs";
 import { startGoogleAuth, handleGoogleCallback, getSessionUser, endSession, signOutHeaders, googleConfigured } from "./auth.mjs";
+import { payStatus, startCheckout, handlePayReturn, handlePayWebhook } from "./payments.mjs";
 
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
@@ -37,26 +37,13 @@ export async function handleApi(request, env, ctx) {
     return json({ ok: true }, 200, signOutHeaders());
   }
 
-  // Payments: sales are paused (publicSalesAllowed false), so nothing starts a checkout.
-  if (route === "GET /api/pay/status") {
-    const mode = live(env) ? "live" : hasKeys(env) ? "test" : "setup";
-    return json({ ready: false, keysBound: hasKeys(env), mode, project: env.SHIPSITE_PROJECT_ID ?? "", products: [], publicSalesAllowed: false });
-  }
+  // Payments: the Waffo implementation in payments.mjs (preview test keys, production live keys).
+  const asResponse = (value) => (value instanceof Response ? value : json(value));
+  if (route === "GET /api/pay/status") return asResponse(await payStatus(env));
   if (route === "GET /api/pay/plan") return json({ plan: "free", tiers: TIERS, cloud_renders_left: 0 });
-  // Checkout cannot start while sales are paused (or keys, db or the product are missing):
-  // a browser GET lands on the pricing page with a friendly notice instead of a raw JSON error;
-  // POST keeps the machine-readable answer for fetch callers.
-  const checkoutFailed = (requestUrl) => {
-    const target = new URL("/pricing", requestUrl.origin);
-    target.searchParams.set("checkout", "error");
-    const plan = requestUrl.searchParams.get("plan");
-    if (plan && TIERS.some((t) => t.id === plan)) target.searchParams.set("plan", plan);
-    return Response.redirect(target.toString(), 302);
-  };
-  if (route === "GET /api/pay/checkout") return checkoutFailed(url);
-  if (route === "POST /api/pay/checkout") return json({ error: "sales_paused" }, 503);
-  if (route === "GET /api/pay/return" || route === "POST /api/pay/return") return json({ status: "pending", granted: false });
-  if (route === "POST /api/pay/webhook") return json({ error: "unverified" }, 400);
+  if (route === "GET /api/pay/checkout" || route === "POST /api/pay/checkout") return asResponse(await startCheckout(request, env));
+  if (route === "GET /api/pay/return" || route === "POST /api/pay/return") return asResponse(await handlePayReturn(request, env));
+  if (route === "POST /api/pay/webhook") return asResponse(await handlePayWebhook(request, env));
 
   // Metered cloud render: needs an account; none exists on the free-first launch.
   if (route === "POST /api/render") return json({ error: "sign_in_required" }, 401);
