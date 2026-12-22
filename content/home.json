@@ -27,7 +27,7 @@
         },
         {
           "title": "Pick a design style",
-          "body": "The free tool offers eight styles, among them modern, minimalist, Scandinavian and Japandi. Choose the one closest to how you want to live; the [paid plans](/pricing/) add more styles."
+          "body": "The free tool offers eight styles, among them modern, minimalist, Scandinavian and Japandi. Choose the one closest to how you want to live; the [paid plans](/pricing/) add more styles. [Which style does what](/about/#styles) describes what each one changes."
         },
         {
           "title": "Wait for the render",
@@ -43,29 +43,6 @@
         "alt": "A straight-on phone photo of a furnished living room, the kind of photo to upload",
         "caption": "The kind of photo to upload: straight-on, lights on, the window in frame."
       }
-    },
-    {
-      "id": "styles",
-      "title": "Which style does what",
-      "body": "A style is an instruction, so one room can end up in four moods without a wall moving.",
-      "items": [
-        {
-          "title": "Modern",
-          "body": "Clean lines, a neutral palette and few accessories. Heavy curtains go, surfaces clear, and furniture on slim legs replaces bulky pieces."
-        },
-        {
-          "title": "Minimalist",
-          "body": "Fewer things and more empty floor. Storage closes behind plain doors and one or two objects carry the whole room."
-        },
-        {
-          "title": "Scandinavian",
-          "body": "Pale wood, white walls and wool textiles, set out to catch every hour of daylight. Suits a small or north-facing room."
-        },
-        {
-          "title": "Japandi",
-          "body": "Low furniture, natural materials and muted earth tones, with the calm of Japanese rooms and the warmth of Nordic ones."
-        }
-      ]
     },
     {
       "id": "limitations",

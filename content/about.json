@@ -54,6 +54,29 @@
       ]
     },
     {
+      "id": "styles",
+      "title": "Which style does what",
+      "body": "A style is an instruction, so one room can end up in four moods without a wall moving.",
+      "items": [
+        {
+          "title": "Modern",
+          "body": "Clean lines, a narrow colour set and little on display. Surfaces stay flat, hardware goes quiet, and the room reads larger than it is."
+        },
+        {
+          "title": "Minimalist",
+          "body": "The strongest edit. Furniture count drops, storage closes over, and the palette narrows to two or three calm colours."
+        },
+        {
+          "title": "Scandinavian",
+          "body": "Pale woods, white walls and textiles, and daylight kept unobstructed. The room keeps its furniture but reads lighter."
+        },
+        {
+          "title": "Japandi",
+          "body": "Scandinavian lightness with Japanese restraint: low furniture, warm neutrals and one or two crafted pieces."
+        }
+      ]
+    },
+    {
       "id": "what-it-does-not-do",
       "title": "What it leaves out",
       "body": "Home Design does one job on purpose.",

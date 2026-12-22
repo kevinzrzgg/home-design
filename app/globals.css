@@ -49,8 +49,15 @@
 .ss-figure figcaption { margin-block-start: 0.5rem; font-size: 0.875rem; color: var(--color-muted, var(--text)); }
 
 /* Reading measure on the pricing plans: at the kit's three columns each card's
-   copy runs about 29 characters a line; two columns bring it to about 50.
-   Same container breakpoint and grid as the kit, scoped to this section. */
+   copy runs about 29 characters a line, and even the kit's two leave it at
+   37-53. One card per row, capped at the kit's related width, keeps every
+   paragraph between about 50 and 73 characters a line. Same container
+   breakpoint as the kit, scoped to this section. */
 @container (min-width: 56rem) {
-  #plans .ss-cards[data-columns="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #plans .ss-cards[data-columns="3"] { grid-template-columns: minmax(0, 44rem); }
 }
+
+/* The pricing page's own title reads at the hero title step (--step-3, 35px at
+   1440), not the 44px section step, so it holds its own beside the 18px body
+   copy instead of towering over it. */
+.ss-pricing-top h1 { font-size: var(--step-3); }
