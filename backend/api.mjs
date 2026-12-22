@@ -43,7 +43,18 @@ export async function handleApi(request, env, ctx) {
     return json({ ready: false, keysBound: hasKeys(env), mode, project: env.SHIPSITE_PROJECT_ID ?? "", products: [], publicSalesAllowed: false });
   }
   if (route === "GET /api/pay/plan") return json({ plan: "free", tiers: TIERS, cloud_renders_left: 0 });
-  if (route === "GET /api/pay/checkout" || route === "POST /api/pay/checkout") return json({ error: "sales_paused" }, 503);
+  // Checkout cannot start while sales are paused (or keys, db or the product are missing):
+  // a browser GET lands on the pricing page with a friendly notice instead of a raw JSON error;
+  // POST keeps the machine-readable answer for fetch callers.
+  const checkoutFailed = (requestUrl) => {
+    const target = new URL("/pricing", requestUrl.origin);
+    target.searchParams.set("checkout", "error");
+    const plan = requestUrl.searchParams.get("plan");
+    if (plan && TIERS.some((t) => t.id === plan)) target.searchParams.set("plan", plan);
+    return Response.redirect(target.toString(), 302);
+  };
+  if (route === "GET /api/pay/checkout") return checkoutFailed(url);
+  if (route === "POST /api/pay/checkout") return json({ error: "sales_paused" }, 503);
   if (route === "GET /api/pay/return" || route === "POST /api/pay/return") return json({ status: "pending", granted: false });
   if (route === "POST /api/pay/webhook") return json({ error: "unverified" }, 400);
 
