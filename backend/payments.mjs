@@ -104,8 +104,14 @@ export async function startCheckout(request, env) {
   const guest = guestCookie(request, env);
   const orderId = crypto.randomUUID();
   const createdAt = new Date().toISOString();
-  // The first charge the buyer sees on the page: the intro for Pro, the price otherwise.
-  const firstChargeUsd = tier.introUsd ?? tier.priceUsd;
+  // The first charge the buyer sees on the page: the intro for a first-time
+  // Pro buyer, the price otherwise. First-time means no earlier paid order
+  // under the same signed-in user or guest session.
+  const priorPaid = await env.DB.prepare(
+    "SELECT id FROM pay_orders WHERE status = 'paid' AND (user_id = ? OR guest_token = ?) LIMIT 1"
+  ).bind(user?.id ?? "", guest.token).first();
+  const firstTime = !priorPaid;
+  const firstChargeUsd = tier.tier === "pro" && firstTime ? tier.introUsd ?? tier.priceUsd : tier.priceUsd;
   await insertOrder(env.DB, {
     id: orderId, createdAt, userId: user?.id ?? null, guestToken: guest.token,
     tierId: tier.tier, period: tier.period, amountUsd: firstChargeUsd, currency: "USD",
@@ -127,14 +133,25 @@ export async function startCheckout(request, env) {
         mode,
       },
       // The Pro first-month intro is a locked first-time coupon made on the
-      // payment platform; every other tier charges its page price outright,
-      // with no code entry field on the checkout page.
-      ...(tier.tier === "pro" && env.WAFFO_INTRO_COUPON_ID
+      // payment platform, attached only when this buyer has never paid;
+      // every other tier charges its page price outright, with no code entry
+      // field on the checkout page.
+      ...(tier.tier === "pro" && firstTime && env.WAFFO_INTRO_COUPON_ID
         ? { couponId: env.WAFFO_INTRO_COUPON_ID }
         : { allowPromotionCodes: false }),
     });
     await env.DB.prepare("UPDATE pay_orders SET session_id = ?, updated_at = ? WHERE id = ?")
       .bind(session.sessionId ?? session.id ?? null, new Date().toISOString(), orderId).run();
+    // A browser click (navigation) is sent on to the hosted checkout; the
+    // page's own fetch calls keep the JSON answer with the checkout URL.
+    const accept = request.headers.get("accept") ?? "";
+    const fetchMode = request.headers.get("sec-fetch-mode") ?? "";
+    const isNavigation = fetchMode === "navigate" || (fetchMode !== "cors" && accept.includes("text/html"));
+    if (!isNavigation) {
+      const headers = { "cache-control": "no-store" };
+      if (guest.setCookie) headers["set-cookie"] = guest.setCookie;
+      return json({ checkoutUrl: session.checkoutUrl, orderId }, 200, headers);
+    }
     const headers = { location: session.checkoutUrl };
     if (guest.setCookie) headers["set-cookie"] = guest.setCookie;
     return new Response(null, { status: 302, headers: { ...headers, "cache-control": "no-store" } });

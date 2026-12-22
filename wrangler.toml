@@ -55,6 +55,12 @@ SHIPSITE_PROJECT_ID = "prj_2b570730-be8"
 WAFFO_STORE_ID = "STO_2DGMFEOEug6qL07O6R4AdA"
 NEXT_PUBLIC_SITE_URL = "https://prj-2b570730-be8-home-design.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+# Tier id -> this project's verified test products in the store (matched on
+# shipsite_project_id / shipsite_tier_id metadata; amount and period per tier).
+WAFFO_PRODUCTS = '{"pro":"PROD_5qWHLVgAQEaXutjmwhtrer","pro-annual":"PROD_1zR2ROqTH5rtMClI4dGmNg","studio":"PROD_5QV5dCJ82U3TWDDhx9pcHN","studio-annual":"PROD_4k99fjdJebBlyzanDV9xPx","credits-20":"PROD_01Xd9MRSj8sm8fV2cN3IfF"}'
+# Pro's first-month intro: a locked Waffo coupon (fixed 6.20 USD off, duration
+# once, restricted to the Pro product), applied by couponId server-side.
+WAFFO_INTRO_COUPON_ID = "CPN_6yCExlTxH3p506HjHAuUT7"
 
 [env.production]
 name = "home-design"
