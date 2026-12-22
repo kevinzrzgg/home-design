@@ -73,6 +73,8 @@ export type PageContent = {
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];
+  /** Sections the page renders after its FAQ (growth content added later). */
+  growthSections?: PageSection[];
   faq?: { question: string; answer: string }[];
   schema?: Record<string, unknown>;
   hero?: PageImage;
@@ -178,6 +180,16 @@ export function sanitizePageContent(page: PageContent): PageContent {
     h1: sanitizeHeading(page.h1),
     heroText: sanitizeProse(page.heroText),
     sections: (page.sections ?? []).map((section) => ({
+      ...section,
+      title: sanitizeHeading(section.title) || "Overview",
+      body: sanitizeProse(section.body),
+      items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
+      steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
+      table: section.table
+        ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
+        : section.table,
+    })),
+    growthSections: (page.growthSections ?? []).map((section) => ({
       ...section,
       title: sanitizeHeading(section.title) || "Overview",
       body: sanitizeProse(section.body),

@@ -181,6 +181,82 @@
       "answer": "Write through the [contact form](/contact/). Include the photo, the style you chose and what you expected to see, and say whether it was a free or a paid render."
     }
   ],
+  "growthSections": [
+    {
+      "id": "what-it-does",
+      "title": "What this tool does — and does not do",
+      "body": "This free AI home design tool does one job, and it does it in the browser: you upload a room photo, pick one of 8 styles, and the browser generates a before and after of the same room, downloadable without a watermark. It is a room design previewer — it restyles the room you show it — not a CAD package: it will not draw floor plans, move walls or write a shopping list.",
+      "table": {
+        "caption": "Where the line sits",
+        "columns": ["It does", "It does not"],
+        "rows": [
+          { "cells": ["Restyle one room, from your own photo, into any of 8 styles", "Draw floor plans or move walls"] },
+          { "cells": ["Show the before and after of the same room, side by side", "Invent a whole house, or rooms you have no photo of"] },
+          { "cells": ["Download the after image free, with no watermark and no account", "Charge you per render, or keep your photo on a server"] },
+          { "cells": ["Run entirely on your device — the photo never uploads", "Advise on building work or furniture you should buy"] }
+        ]
+      }
+    },
+    {
+      "id": "bedroom-before-after",
+      "title": "A real bedroom, before and after",
+      "body": "Here is the whole loop on one ordinary bedroom photo: the snapshot goes in, the Scandinavian style is picked from the 8, and the browser hands back the before and after of the same room — saved straight from the download button, no watermark, nothing retouched afterward.",
+      "image": {
+        "src": "/images/sample-scandinavian-pair.webp",
+        "alt": "A bedroom before and after a Scandinavian restyle, generated in the browser",
+        "caption": "The same room, before and after a Scandinavian restyle: upload the photo, pick one of the 8 styles, download the after image like this."
+      }
+    },
+    {
+      "id": "free-vs-software",
+      "title": "Free allowance vs. common design software",
+      "body": "Free design software usually means a free tier that is a taste — limited credits, watermarks or a sign-up wall — with the useful exports behind a subscription. This free home design tool has no allowance to run out of: every restyle is free and unlimited, needs no account, and downloads without a watermark. What the common home design packages charge for comparison (prices read from each vendor's own pricing page on 18 December 2026):",
+      "table": {
+        "caption": "What paid design software starts at",
+        "columns": ["Tool", "Paid plans start at", "Source"],
+        "rows": [
+          { "cells": ["This tool, in the browser", "Free — everything above stays free", "This page"] },
+          { "cells": ["Planner 5D", "Premium $4.99 a month ($59.99 billed yearly)", "planner5d.com pricing page, checked 18 Dec 2026"] },
+          { "cells": ["RoomSketcher", "Pro $24 a month ($144 billed yearly)", "roomsketcher.com pricing page, checked 18 Dec 2026"] },
+          { "cells": ["Homestyler", "Pro+ from about $6.80 a month on a yearly plan", "homestyler.com pricing page, checked 18 Dec 2026"] },
+          { "cells": ["Floorplanner", "Plus $5 a month (4 credits)", "floorplanner.com pricing page, checked 18 Dec 2026"] }
+        ]
+      }
+    },
+    {
+      "id": "device-and-photos",
+      "title": "What it asks of your device and photos",
+      "body": "The restyle runs on your device: the photo you choose is read by your browser and never uploaded, so nothing about your home leaves your computer or phone. Any modern browser will do — a recent Chrome, Safari, Firefox or Edge — and a phone works fine; larger photos simply take a few seconds longer. Close the tab and the photo is gone from memory. What the tool asks in return is little: one photo up to 15 MB, a tap on one of the 8 styles, and a moment of your device's time.",
+      "image": {
+        "src": "/images/upload-example-room.png",
+        "alt": "An ordinary living room photo of the kind this home design tool takes as input",
+        "caption": "The kind of photo to upload: an ordinary room, no staging needed — and it stays on your device."
+      }
+    },
+    {
+      "id": "more-questions",
+      "title": "More questions people ask",
+      "body": "Short answers to what people usually ask about this free AI home design tool before their first room design.",
+      "items": [
+        {
+          "title": "Is it really free?",
+          "body": "Yes. The browser does the work on your device, so there is no render bill to pass on: unlimited restyles, no account, and the download has no watermark."
+        },
+        {
+          "title": "Do I need to install anything?",
+          "body": "No. This AI home design tool runs entirely in the browser — open the page, choose a room photo, pick a style."
+        },
+        {
+          "title": "Which styles can I pick from?",
+          "body": "Eight: Modern, Minimalist, Scandinavian, Japandi, Industrial, Bohemian, Coastal and Classic. Each restyle starts from your original photo, so you can try several."
+        },
+        {
+          "title": "Will it change my furniture layout?",
+          "body": "It may move or add small pieces while restyling, so read the after image as a mood preview to decide with, not a purchase plan."
+        }
+      ]
+    }
+  ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [

@@ -43,6 +43,14 @@ export async function handleApi(request, env, ctx) {
     return json({ ready: false, keysBound: hasKeys(env), mode, project: env.SHIPSITE_PROJECT_ID ?? "", products: [], publicSalesAllowed: false });
   }
   if (route === "GET /api/pay/plan") return json({ plan: "free", tiers: TIERS, cloud_renders_left: 0 });
+  // The pricing page's manage/cancel entry points here for signed-in visitors.
+  // With no session it says so; with one, the portal itself waits for the
+  // payment platform to be connected (free-first launch).
+  if (route === "GET /api/pay/portal") {
+    const user = await getSessionUser(env, request);
+    if (!user) return json({ error: "sign_in_required" }, 401);
+    return json({ error: "billing_portal_unavailable" }, 503);
+  }
   // Checkout cannot start while sales are paused (or keys, db or the product are missing):
   // a browser GET lands on the pricing page with a friendly notice instead of a raw JSON error;
   // POST keeps the machine-readable answer for fetch callers.

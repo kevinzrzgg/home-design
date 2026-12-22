@@ -14,6 +14,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <RoomRestyle />
       <Sections sections={content.sections} />
       <Faqs faq={content.faq} />
+      {content.growthSections?.length ? <Sections sections={content.growthSections} /> : null}
     </Chrome>
   );
 }
