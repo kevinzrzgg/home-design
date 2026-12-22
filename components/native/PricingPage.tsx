@@ -7,7 +7,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
     <Chrome config={config}>
       <Section level={1} id="top" title={content.h1} lead={content.heroText}>
         {content.ctas.map((c, i) => (
-          <a key={i} className={c.primary ? "ss-primary" : "ss-secondary"} href={c.href}>{c.label}</a>
+          <a key={i} className={c.primary ? "ss-primary" : "ss-secondary"} href={c.href} data-shipsite-cta="">{c.label}</a>
         ))}
       </Section>
       <Sections sections={content.sections} />

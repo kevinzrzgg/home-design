@@ -114,7 +114,7 @@ export function RoomRestyle() {
                 <figure><img src={urls.before} alt="Your room before" width={768} /> <figcaption>Before</figcaption></figure>
                 <figure><img src={urls.after} alt={`Your room restyled in ${style}`} width={768} /> <figcaption>{style}</figcaption></figure>
               </div>
-              <PrimaryAction type="button" onClick={download}>Download before-and-after (no watermark)</PrimaryAction>
+              <PrimaryAction type="button" onClick={download} data-shipsite-export="png">Download before-and-after (no watermark)</PrimaryAction>
             </div>
           ) : !state === false && state !== "working" ? <p data-state="empty">Your before and after appear here.</p> : null}
         </div>

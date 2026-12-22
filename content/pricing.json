@@ -22,6 +22,7 @@
         },
         {
           "title": "Pro",
+          "price": { "amount": "$2.90", "regular": "$9", "note": "then $9/mo" },
           "body": "Recommended. Sharper, more realistic renders of a room you are redoing. $2.90 for your first month as a new customer, then $9 a month. Cancel anytime. 50 cloud renders a month."
         },
         {

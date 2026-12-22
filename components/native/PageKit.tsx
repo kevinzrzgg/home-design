@@ -69,7 +69,7 @@ export function Sections({ sections }: { sections: PageSection[] }) {
       {sections.map((s) => (
         <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
           {s.steps ? <Points ordered items={s.steps.map((st): Point => ({ title: st.title, text: <Rich text={st.body} /> }))} /> : null}
-          {s.items ? <Cards>{s.items.map((it, i) => <article key={i} className="ss-card"><h3>{it.title}</h3><p><Rich text={it.body} /></p></article>)}</Cards> : null}
+          {s.items ? <Cards>{s.items.map((it, i) => <article key={i} className="ss-card"><h3>{it.title}</h3>{it.price ? (<><p className="ss-plan-price"><span className="ss-plan-amount">{it.price.amount}</span>{it.price.regular ? <s>{it.price.regular}</s> : null}</p>{it.price.note ? <p className="ss-plan-period">{it.price.note}</p> : null}</>) : null}<p><Rich text={it.body} /></p></article>)}</Cards> : null}
           {s.table ? <DataTable table={s.table} /> : null}
           {s.image ? (
             <figure className="ss-figure">
