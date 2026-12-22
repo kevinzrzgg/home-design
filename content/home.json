@@ -2,22 +2,17 @@
   "title": "Home Design: Redesign Your Room From a Photo, Free",
   "description": "Home Design restyles a room photo in the style you choose. Free on your own device with no sign-in and no watermark. Download the before and after.",
   "h1": "Home Design: your room, restyled from a photo",
-  "heroText": "Upload a room photo, pick a design style and get a redesign of that same room, shown beside the original as a before and after you can download without a watermark. It is free, it runs on your own device, and there is no sign-in and no daily count.",
+  "heroText": "Upload a room photo, pick a design style and see your room restyled beside the original — free, on your own device, with no sign-in and no daily count.",
   "ctas": [
     {
       "label": "Redesign my room",
-      "href": "/",
-      "primary": true
+      "href": "#room-restyle",
+      "primary": false
     },
     {
       "label": "See plans and credits",
       "href": "/pricing/",
       "primary": false
-    },
-    {
-      "label": "Redesign my room now",
-      "href": "/",
-      "primary": true
     }
   ],
   "sections": [
