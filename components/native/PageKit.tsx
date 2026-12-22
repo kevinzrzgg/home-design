@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { Brand, Cards, Faq, Footer, Header, Points, Section, type FaqEntry, type Point } from "../Layout";
+import AccountArea from "../AccountArea";
 import type { PageContent, PageSection } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 
@@ -38,7 +39,7 @@ export function Chrome({ config, children }: { config: SiteConfig; children: Rea
   return (
     <>
       <a className="ss-skip" href="#main">Skip to content</a>
-      <Header brand={brand} links={linkList(config).filter((l) => l.key !== "t")} />
+      <Header brand={brand} links={linkList(config).filter((l) => l.key !== "t")} actions={<AccountArea />} />
       <main id="main">{children}</main>
       <Footer smallprint={<span>© {new Date().getFullYear()} {config.brandName}. Questions? <a href="/contact/">Contact us</a>.</span>}>
         {groups.map((g) => (
@@ -69,7 +70,13 @@ export function Sections({ sections }: { sections: PageSection[] }) {
       {sections.map((s) => (
         <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
           {s.steps ? <Points ordered items={s.steps.map((st): Point => ({ title: st.title, text: <Rich text={st.body} /> }))} /> : null}
-          {s.items ? <Cards>{s.items.map((it, i) => <article key={i} className="ss-card"><h3>{it.title}</h3>{it.price ? (<><p className="ss-plan-price"><span className="ss-plan-amount">{it.price.amount}</span>{it.price.regular ? <s>{it.price.regular}</s> : null}</p>{it.price.note ? <p className="ss-plan-period">{it.price.note}</p> : null}</>) : null}<p><Rich text={it.body} /></p></article>)}</Cards> : null}
+          {s.items ? <Cards>{s.items.map((it, i) => {
+            const tier = (it as { tier?: string }).tier;
+            const cta = (it as { cta?: string }).cta;
+            return (
+              <article key={i} className="ss-card"><h3>{it.title}</h3>{it.price ? (<><p className="ss-plan-price"><span className="ss-plan-amount">{it.price.amount}</span>{it.price.regular ? <s>{it.price.regular}</s> : null}</p>{it.price.note ? <p className="ss-plan-period">{it.price.note}</p> : null}</>) : null}<p><Rich text={it.body} /></p>{tier ? <a className="ss-primary" href={`/api/pay/checkout?plan=${encodeURIComponent(tier)}`} data-shipsite-checkout="" data-product={tier}>{cta ?? "Choose this plan"}</a> : null}</article>
+            );
+          })}</Cards> : null}
           {s.table ? <DataTable table={s.table} /> : null}
           {s.image ? (
             <figure className="ss-figure">

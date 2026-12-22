@@ -22,23 +22,33 @@
         },
         {
           "title": "Pro",
+          "tier": "pro",
+          "cta": "Get Pro",
           "price": { "amount": "$2.90", "regular": "$9", "note": "then $9/mo" },
           "body": "Recommended. Sharper, more realistic renders of a room you are redoing. $2.90 for your first month as a new customer, then $9 a month. Cancel anytime. 50 cloud renders a month."
         },
         {
           "title": "Pro, billed yearly",
+          "tier": "pro-annual",
+          "cta": "Get Pro yearly",
           "body": "One charge covers the year, and nothing more is due until the same date next year. $7.50 a month, save 17%, billed $90 a year."
         },
         {
           "title": "Studio",
+          "tier": "studio",
+          "cta": "Get Studio",
           "body": "Get every room and listing done without watching a queue. Everything in Pro. $24 a month, cancel anytime. 200 cloud renders a month."
         },
         {
           "title": "Studio, billed yearly",
+          "tier": "studio-annual",
+          "cta": "Get Studio yearly",
           "body": "An example: a host with three listings of four rooms each, restyling every room once a month, stays well inside the allowance. $20 a month, save 17%, billed $240 a year."
         },
         {
           "title": "20 Credits",
+          "tier": "credits-20",
+          "cta": "Buy 20 Credits",
           "body": "A few crisp renders, bought once and used whenever. $5.90 once, no renewal. 20 cloud renders that never expire."
         }
       ]
