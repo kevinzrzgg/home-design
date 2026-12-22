@@ -2,6 +2,7 @@
 // start until the owner connects Google and the payment platform.
 import { rateLimited, storeContact } from "./contact.mjs";
 import { handleEvents } from "./events.mjs";
+import { handlePay } from "./pay.mjs";
 import { startGoogleAuth, handleGoogleCallback, getSessionUser, endSession, signOutHeaders, googleConfigured } from "./auth.mjs";
 
 const json = (body, status = 200, headers = {}) =>
@@ -30,22 +31,34 @@ export async function handleApi(request, env, ctx) {
   if (route === "GET /api/auth/google/callback") return handleGoogleCallback(request, env);
   if (route === "GET /api/auth/me") {
     const user = await getSessionUser(env, request);
-    return json({ user, plan: "free", cloud_renders_left: 0 });
+    if (!user) return json({ user: null, plan: "free", cloud_renders_left: 0 });
+    // The buyer's current paid state, as granted by the webhook or the return route.
+    let plan = "free";
+    let periodEnd = "";
+    try {
+      const row = await env.DB.prepare("SELECT tier, status, current_period_end FROM pay_entitlements WHERE user_id = ?1")
+        .bind(user.id).first();
+      if (row && row.status === "active" && row.tier) {
+        plan = String(row.tier);
+        periodEnd = String(row.current_period_end ?? "");
+      }
+    } catch {}
+    const perTier = { pro: 50, "pro-annual": 50, studio: 200, "studio-annual": 200, "credits-20": 20 };
+    return json({
+      user,
+      plan,
+      subscription: periodEnd ? { tier: plan, current_period_end: periodEnd } : null,
+      cloud_renders_left: perTier[plan] ?? 0,
+    });
   }
   if (route === "POST /api/auth/logout" || route === "GET /api/auth/logout") {
     await endSession(env, request);
     return json({ ok: true }, 200, signOutHeaders());
   }
 
-  // Payments: sales are paused (publicSalesAllowed false), so nothing starts a checkout.
-  if (route === "GET /api/pay/status") {
-    const mode = live(env) ? "live" : hasKeys(env) ? "test" : "setup";
-    return json({ ready: false, keysBound: hasKeys(env), mode, project: env.SHIPSITE_PROJECT_ID ?? "", products: [], publicSalesAllowed: false });
-  }
-  if (route === "GET /api/pay/plan") return json({ plan: "free", tiers: TIERS, cloud_renders_left: 0 });
-  if (route === "GET /api/pay/checkout" || route === "POST /api/pay/checkout") return json({ error: "sales_paused" }, 503);
-  if (route === "GET /api/pay/return" || route === "POST /api/pay/return") return json({ status: "pending", granted: false });
-  if (route === "POST /api/pay/webhook") return json({ error: "unverified" }, 400);
+  // Payments: status, plan, checkout, return, portal, webhook — the site's own
+  // Waffo path in pay.mjs. Test store on preview, live keys only on production.
+  if (path.startsWith("/api/pay/")) return handlePay(request, env, ctx);
 
   // Metered cloud render: needs an account; none exists on the free-first launch.
   if (route === "POST /api/render") return json({ error: "sign_in_required" }, 401);

@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-22 · Selling switch is half done: header sign-in (AccountArea in PageKit Chrome) and pricing-page checkout links (components/native/PricingPage.tsx) are built and passed the build check, but backend/api.mjs is still the stub  (from run_6dbb37e9-36d)
 - 2026-12-18 · Room restyle as an in-browser SD-Turbo img2img has no working path yet: the only open ONNX export (jdp8/sd-turbo-onnx) is 2.6 GB fp32 with no licence file, and the check runner's Chromium has no WebGPU at all, so the too — why: Measured on 2026-12-18: navigator.gpu false in Playwright Chromium with WebGPU flags; Hugging Face file listing shows unet 1738 MB, text_encoder 682 MB, vae 236 MB. (from run_8fc4b505-a5c)
 
 ## Lessons

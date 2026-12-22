@@ -53,6 +53,16 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_2b570730-be8"
 NEXT_PUBLIC_SITE_URL = "https://prj-2b570730-be8-home-design.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+# This site's own Waffo test store and its verified test products (tier, price,
+# interval each checked against the pricing contract). Production's live ids go
+# in at go-live; a missing id leaves that tier not ready (no checkout).
+WAFFO_STORE_ID = "STO_2DGMFEOEug6qL07O6R4AdA"
+WAFFO_PRODUCT_PRO = "PROD_5qWHLVgAQEaXutjmwhtrer"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_1zR2ROqTH5rtMClI4dGmNg"
+WAFFO_PRODUCT_STUDIO = "PROD_5QV5dCJ82U3TWDDhx9pcHN"
+WAFFO_PRODUCT_STUDIO_ANNUAL = "PROD_4k99fjdJebBlyzanDV9xPx"
+WAFFO_PRODUCT_CREDITS_20 = "PROD_01Xd9MRSj8sm8fV2cN3IfF"
+WAFFO_PRO_INTRO_COUPON = "CPN_2TJPXlkKCHeDhLSvqHUhhj"
 
 [env.production]
 name = "home-design"
