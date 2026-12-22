@@ -1404,6 +1404,7 @@
   ],
   "footerNote": "Home Design is an independent site run by its owner. Free renders are made on your own device; a result is a preview of a mood, not a plan of what to buy.",
   "contactEmail": "hello@home-design.space",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1411,7 +1412,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-XW6F3R10W1"
   }

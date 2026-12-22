@@ -43,3 +43,7 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+.ss-figure { max-inline-size: 60rem; margin-inline: auto; }
+.ss-figure img { display: block; inline-size: 100%; height: auto; border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); }
+.ss-figure figcaption { margin-block-start: 0.5rem; font-size: 0.875rem; color: var(--color-muted, var(--text)); }

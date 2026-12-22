@@ -71,6 +71,12 @@ export function Sections({ sections }: { sections: PageSection[] }) {
           {s.steps ? <Points ordered items={s.steps.map((st): Point => ({ title: st.title, text: <Rich text={st.body} /> }))} /> : null}
           {s.items ? <Cards>{s.items.map((it, i) => <article key={i} className="ss-card"><h3>{it.title}</h3><p><Rich text={it.body} /></p></article>)}</Cards> : null}
           {s.table ? <DataTable table={s.table} /> : null}
+          {s.image ? (
+            <figure className="ss-figure">
+              <img src={s.image.src} alt={s.image.alt} loading="lazy" />
+              {s.image.caption ? <figcaption>{s.image.caption}</figcaption> : null}
+            </figure>
+          ) : null}
         </Section>
       ))}
     </>

@@ -2,6 +2,7 @@
 // start until the owner connects Google and the payment platform.
 import { rateLimited, storeContact } from "./contact.mjs";
 import { handleEvents } from "./events.mjs";
+import { startGoogleAuth, handleGoogleCallback, getSessionUser, endSession, signOutHeaders, googleConfigured } from "./auth.mjs";
 
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
@@ -24,14 +25,17 @@ export async function handleApi(request, env, ctx) {
   const route = `${method} ${path}`;
 
   // Sign-in: wired, turns on by itself once the Google client is on the Worker.
-  if (route === "GET /api/auth/config") return json({ sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
-  if (route === "GET /api/auth/google/start") {
-    if (!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET)) return json({ error: "google_auth_not_configured" }, 503);
-    return json({ error: "google_auth_not_configured" }, 503);
+  if (route === "GET /api/auth/config") return json({ sign_in_ready: googleConfigured(env) });
+  if (route === "GET /api/auth/google/start") return startGoogleAuth(request, env);
+  if (route === "GET /api/auth/google/callback") return handleGoogleCallback(request, env);
+  if (route === "GET /api/auth/me") {
+    const user = await getSessionUser(env, request);
+    return json({ user, plan: "free", cloud_renders_left: 0 });
   }
-  if (route === "GET /api/auth/google/callback") return json({ error: "invalid_state" }, 400);
-  if (route === "GET /api/auth/me") return json({ user: null, plan: "free", cloud_renders_left: 0 });
-  if (route === "POST /api/auth/logout" || route === "GET /api/auth/logout") return json({ ok: true }, 200, { "set-cookie": "shipsite_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax" });
+  if (route === "POST /api/auth/logout" || route === "GET /api/auth/logout") {
+    await endSession(env, request);
+    return json({ ok: true }, 200, signOutHeaders());
+  }
 
   // Payments: sales are paused (publicSalesAllowed false), so nothing starts a checkout.
   if (route === "GET /api/pay/status") {
