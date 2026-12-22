@@ -3,6 +3,7 @@
 import { rateLimited, storeContact } from "./contact.mjs";
 import { handleEvents } from "./events.mjs";
 import { startGoogleAuth, handleGoogleCallback, getSessionUser, endSession, signOutHeaders, googleConfigured } from "./auth.mjs";
+import { handlePay } from "./pay.mjs";
 
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
@@ -37,15 +38,13 @@ export async function handleApi(request, env, ctx) {
     return json({ ok: true }, 200, signOutHeaders());
   }
 
-  // Payments: sales are paused (publicSalesAllowed false), so nothing starts a checkout.
-  if (route === "GET /api/pay/status") {
-    const mode = live(env) ? "live" : hasKeys(env) ? "test" : "setup";
-    return json({ ready: false, keysBound: hasKeys(env), mode, project: env.SHIPSITE_PROJECT_ID ?? "", products: [], publicSalesAllowed: false });
+  // Payments: selling on the owner's Waffo store (backend/pay.mjs). The
+  // preview takes test payments, production real ones; free tools and
+  // sign-in stay independent of this.
+  {
+    const payResponse = await handlePay(request, env, url);
+    if (payResponse) return payResponse;
   }
-  if (route === "GET /api/pay/plan") return json({ plan: "free", tiers: TIERS, cloud_renders_left: 0 });
-  if (route === "GET /api/pay/checkout" || route === "POST /api/pay/checkout") return json({ error: "sales_paused" }, 503);
-  if (route === "GET /api/pay/return" || route === "POST /api/pay/return") return json({ status: "pending", granted: false });
-  if (route === "POST /api/pay/webhook") return json({ error: "unverified" }, 400);
 
   // Metered cloud render: needs an account; none exists on the free-first launch.
   if (route === "POST /api/render") return json({ error: "sign_in_required" }, 401);
