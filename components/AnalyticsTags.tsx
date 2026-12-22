@@ -55,8 +55,9 @@ export function AnalyticsTags() {
     const ga4 = typeof tags.ga4 === "string" ? tags.ga4.trim() : "";
     if (ga4) {
       window.dataLayer = window.dataLayer || [];
-      window.gtag = function gtag(...args: unknown[]) {
-        window.dataLayer?.push(args);
+      // gtag.js reads an arguments object out of the dataLayer, not an array.
+      window.gtag = function () {
+        (window.dataLayer as unknown[]).push(arguments);
       };
       window.gtag("js", new Date());
       window.gtag("config", ga4);
@@ -66,12 +67,13 @@ export function AnalyticsTags() {
     // Microsoft Clarity.
     const clarity = typeof tags.clarity === "string" ? tags.clarity.trim() : "";
     if (clarity) {
+      // clarity.js also consumes an arguments object from the q queue.
       window.clarity =
         window.clarity ||
-        function clarity(...args: unknown[]) {
+        function () {
           const fn = window.clarity as ((...args: unknown[]) => void) & { q?: unknown[] };
           fn.q = fn.q || [];
-          fn.q.push(args);
+          fn.q.push(arguments);
         };
       appendScript(`https://www.clarity.ms/tag/${encodeURIComponent(clarity)}`);
     }

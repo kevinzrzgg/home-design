@@ -79,3 +79,8 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_2b570730-be8"
 NEXT_PUBLIC_SITE_URL = "https://prj-2b570730-be8-home-design.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+# Production carries the site's own analytics tags (components/AnalyticsTags.tsx,
+# gated on NEXT_PUBLIC_BUILD_ENV=production), so the enforced script-src from
+# dist/__shipsite/csp.json is on here and withMeasurementHosts adds the
+# measurement hosts beside it. The preview loads no tags and stays as it was.
+CSP_SCRIPT_SRC = "enforce"
