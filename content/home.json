@@ -35,7 +35,7 @@
         },
         {
           "title": "Compare and download",
-          "body": "The result lands below the controls as a before-and-after pair with a seam you can drag — or move with the arrow keys — to judge any edge of the change. The download button saves a labelled PNG of the two images, with no watermark and no account asked for."
+          "body": "The result lands below the controls as a before-and-after pair with a seam you can drag — or move with the arrow keys. The download button saves a labelled PNG of the two images, with no watermark and no account asked for."
         }
       ]
     },

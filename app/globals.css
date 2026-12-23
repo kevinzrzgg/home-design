@@ -52,10 +52,25 @@
    them, highlights the featured card and hides the billing period that is not
    selected); no override here. */
 
-/* The pricing page's own title reads at the hero title step (--step-3, 35px at
-   1440), not the 44px section step, so it holds its own beside the 18px body
-   copy instead of towering over it. */
-.ss-pricing-top h1 { font-size: var(--step-3); }
+/* Page titles read at the display step (--step-4): the hero title and the
+   pricing page's title alike, one clear scale above the 18px body copy. */
+.ss-hero h1 { font-size: var(--step-4); }
+
+/* One reading measure on every page: a section's prose holds 45-90 characters
+   a line and its headings keep one narrower width, whatever sits beside it. */
+main :where(.ss-section p, .ss-section li) { max-inline-size: 75ch; }
+main :where(.ss-section h2, .ss-section h3, .ss-section h4) { max-inline-size: 40ch; }
+.hd-droptext { max-inline-size: 60ch; margin-inline: auto; }
+
+/* Plan columns hold a readable line: the cards sit two per row (one on a
+   narrow screen) instead of four thin columns. */
+.ss-plans { grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); }
+
+/* The restyle pipeline, drawn with the page's own tokens: the job's three
+   stages in one glance above the step list. */
+.hd-flow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs, 0.5rem); margin: 0; padding: var(--space-s, 1rem); border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--surface-alt); }
+.hd-flow-step { font-weight: 600; }
+.hd-flow-arrow { color: var(--muted); }
 
 /* ---- The room restyler: pieces of the tool beyond the kit and the recipe ---- */
 

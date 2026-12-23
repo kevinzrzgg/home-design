@@ -5,6 +5,7 @@ import { Dropzone, Field, PrimaryAction, ToolFrame } from "../Layout";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 import { OfferCard, type PaywallOffer } from "../Paywall";
+import { track } from "../../lib/shipsite-events";
 
 // Entry offer for the tool's result moment — numbers from the pricing
 // contract (pricing.md): the one-off credit pack is the cheapest paid way in.
@@ -248,6 +249,13 @@ export default function RoomRestyle({ t }: { t: UiStrings }) {
     void pick(e.target.files?.[0]);
   };
 
+  // The conversion plan puts the paywall at the wait: while the restyle runs,
+  // the offer sits beside the progress and reports itself here (the kit's own
+  // funnel report for the same moment is dropped in favour of this one).
+  useEffect(() => {
+    if (state === "working") track("paywall_shown", { where: "tool", reason: "wait" });
+  }, [state]);
+
   const result: ReactNode =
     state === "error" ? (
       <div className="ss-result" data-result-state="error">
@@ -269,6 +277,12 @@ export default function RoomRestyle({ t }: { t: UiStrings }) {
         >
           <span style={{ width: `${progress}%` }} />
         </div>
+        <OfferCard
+          moment="wait"
+          offer={HD_OFFER}
+          title={t.offerWaitTitle}
+          bullets={[t.offerWaitBullet, t.offerCompare]}
+        />
       </div>
     ) : state === "success" ? (
       <div className="ss-result ss-show" data-result-state="success">
@@ -307,7 +321,7 @@ export default function RoomRestyle({ t }: { t: UiStrings }) {
           moment="result"
           offer={HD_OFFER}
           title={t.offerTitle}
-          bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
+          bullets={[t.offerBullet1, t.offerBullet2, t.offerCompare]}
           workaround={t.offerWorkaround}
         />
       </div>

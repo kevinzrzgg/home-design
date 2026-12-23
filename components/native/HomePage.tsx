@@ -33,6 +33,13 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
     if (s.id === "tool-explanation") {
       return (
         <Section id={s.id} title={s.title} lead={s.body}>
+          <figure className="hd-flow">
+            <span className="hd-flow-step">Your photo</span>
+            <span className="hd-flow-arrow" aria-hidden="true">→</span>
+            <span className="hd-flow-step">One of four styles</span>
+            <span className="hd-flow-arrow" aria-hidden="true">→</span>
+            <span className="hd-flow-step">Before-and-after pair</span>
+          </figure>
           {s.steps ? (
             <Points ordered items={s.steps.map((st): Point => ({ title: st.title, text: <Rich text={st.body} /> }))} />
           ) : null}
@@ -61,7 +68,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
     }
     if (s.id === "free-and-private") {
       return (
-        <Section id={s.id} title={s.title} band>
+        <Section id={s.id} title={s.title} band aside={mediaFor(s)}>
           <p><Rich text={s.body} /></p>
         </Section>
       );

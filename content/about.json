@@ -31,7 +31,17 @@
           "title": "Hand it back",
           "body": "The pair downloads as a labelled PNG with no watermark and no account, and nothing was uploaded at any point in the job."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Where each stage runs",
+        "columns": ["Stage", "Free restyle", "Cloud render (paid)"],
+        "rows": [
+          { "cells": ["Read the photo", "on your device", "sent to the site's server"] },
+          { "cells": ["Apply the style", "colour, light and mood recipe", "a generative model rebuilds walls, furniture and decor"] },
+          { "cells": ["How long", "seconds", "about twenty seconds"] },
+          { "cells": ["Your photo", "never leaves the browser", "sent for the render"] }
+        ]
+      }
     },
     {
       "id": "what-it-does-not-do",

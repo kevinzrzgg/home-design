@@ -2,6 +2,7 @@ import { Chrome, DataTable, Faqs, Rich } from "./PageKit";
 import { Cards, Section } from "../Layout";
 import CheckoutErrorNotice from "../CheckoutErrorNotice";
 import ManageSubscriptionLink from "./ManageSubscriptionLink";
+import PayEvents from "./PayEvents";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageSection } from "../../lib/content";
 import type { NativeRouteProps } from "./registry";
@@ -38,7 +39,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
           {name}
           {product === "pro" ? <span className="ss-plan-rec">{t.planRec}</span> : null}
         </h3>
-        <p className="ss-plan-price">
+        <p className="ss-plan-price" data-shipsite-plan-option="" data-product={product}>
           <span className="ss-plan-amount">{amount}</span>
           {period ? <span className="ss-plan-period">{period}</span> : null}
         </p>
@@ -46,7 +47,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
         {cta ? (
           <p className="ss-plan-action">
             <a
-              className={cta.primary ? "ss-primary" : "ss-secondary"}
+              className="ss-primary"
               href={cta.href}
               data-shipsite-checkout=""
               data-product={product}
@@ -63,6 +64,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
 
   return (
     <Chrome config={config} path={route.path}>
+      <PayEvents />
       <Section level={1} id="top" className="ss-pricing-top" title={content.h1} lead={content.heroText}>
         <CheckoutErrorNotice t={t} />
         {plans?.items?.length ? (

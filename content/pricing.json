@@ -40,16 +40,16 @@
           "body": "The whole restyle on your own device, no sign-in: a photo in, a restyled before-and-after out, in seconds. Free use spends no credits and uploads nothing."
         },
         {
+          "title": "Credit pack — $3.99 once",
+          "body": "10 HD cloud images that never expire. Pay once, nothing to renew, and the images stay yours until you use them."
+        },
+        {
           "title": "Pro — $7 a month",
           "body": "The full redesign: 40 HD cloud images a month, where the room's walls, furniture and decor are rebuilt in the style you picked. Renews monthly; cancel anytime."
         },
         {
           "title": "Pro yearly — $70 a year",
           "body": "The same 40 cloud images a month at $5.83 a month — save 17% against monthly billing. Billed $70 once a year."
-        },
-        {
-          "title": "Credit pack — $3.99 once",
-          "body": "10 HD cloud images that never expire. Pay once, nothing to renew, and the images stay yours until you use them."
         }
       ],
       "table": {
@@ -130,20 +130,15 @@
       "id": "comparison",
       "title": "Which plan fits",
       "body": "A short guide to choosing, in one sentence each.",
-      "items": [
-        {
-          "title": "You redesign once or twice",
-          "body": "Stay on the free tool — it is instant and uploads nothing — or buy the credit pack when you want the full HD redesign for a job or two."
-        },
-        {
-          "title": "You redesign every week",
-          "body": "Pro monthly is the plan: 40 cloud images covers a room a day with room to spare."
-        },
-        {
-          "title": "You are in it for a season",
-          "body": "Pro yearly is the same allowance at 17% less, for a renovation project that runs months."
-        }
-      ]
+      "table": {
+        "caption": "Which plan fits",
+        "columns": ["If you are…", "Pick", "Why"],
+        "rows": [
+          { "cells": ["Redesigning once or twice", "Free tool, or the credit pack", "The free restyle is instant and uploads nothing; the pack adds the full HD redesign for a job or two."] },
+          { "cells": ["Redesigning every week", "Pro monthly", "Covers a room a day with room to spare."] },
+          { "cells": ["In it for a season", "Pro yearly", "The same allowance at 17% less, for a renovation project that runs months."] }
+        ]
+      }
     },
     {
       "id": "faq",
@@ -154,7 +149,7 @@
   "faq": [
     {
       "question": "How do I cancel a subscription?",
-      "answer": "Cancel from your account settings, and the plan runs to the end of the period you paid for; it does not renew after that. Details are in the refund and cancellation policy."
+      "answer": "Use the **Manage or cancel a subscription** link on this page (it is also in your account menu once you are signed in): it opens the billing portal, where cancelling stops the next renewal and the plan runs to the end of the period you paid for. Details are in the refund and cancellation policy."
     },
     {
       "question": "Can I get a refund?",
@@ -203,7 +198,7 @@
             "name": "How do I cancel a subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel from your account settings, and the plan runs to the end of the period you paid for; it does not renew after that."
+              "text": "Use the Manage or cancel a subscription link on the pricing page (also in your account menu): it opens the billing portal, where cancelling stops the next renewal and the plan runs to the end of the period you paid for."
             }
           },
           {

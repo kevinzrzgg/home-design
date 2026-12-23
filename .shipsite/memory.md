@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-22 · Payments open issues closed and verified live on home-design-dev: /api/pay/status keysBound=true mode=test ready=true store STO_2DGMFEOEug6qL07O6R4AdA products [pro,pro-annual,pack]; GET /api/pay/checkout?plan=pack 302s  — why: 2026-12-22 QA had blocked 3 rounds on sales_paused and keysBound=false; backend/waffo.mjs now binds test keys and resolves products by shipsite_tier_id tags; verified by curl on the deployed dev Worker. (from run_c0ea7558-f7c)
 - 2026-12-22 · QA keeps finding: semantic:backend:visitor-link:/api/pay/checkout?plan=pro:the link "Get Pro" to /api/pay/checkout?plan=pro on /pricing/ answers HTTP 503 application/json {"error":"sales_paused"}: the visitor sees a raw  — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_e9040734-458-infra-qa)
 - 2026-12-22 · QA keeps finding: commerce:site-payment-redirect: Preview /api/pay/status reports keysBound=false. Trace worker.mjs and imports to /api/pay/checkout and /api/pay/status. Both must use Waffo with PAYMENT_TEST_MERCHANT_ID  — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_e9040734-458-infra-qa)
 - 2026-12-22 · Selling switch is half done: header sign-in (AccountArea in PageKit Chrome) and pricing-page checkout links (components/native/PricingPage.tsx) are built and passed the build check, but backend/api.mjs is still the stub  (from run_6dbb37e9-36d)

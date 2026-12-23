@@ -6,747 +6,368 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Home Design: Redesign Your Room From a Photo, Free",
-    "description": "Redesign a room from a photo in your browser. Pick a style, see a before-and-after of your own space, and download the result free, with no sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "741125206cc42bc8564714bf7df216a616487c6629019dbcc6946d0faeed1dc9",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:60fb762d9d99faaf5d0bbe4adeac25e6218efd83e677d1f62a5254aa050ebcce",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Home Design Pricing: Free Tool, $7 Pro Plan, Credit Pack",
-    "description": "Home Design pricing: the whole tool is free on your device. Pro adds 40 cloud images a month for $7, or buy a 10-image credit pack once for $3.99.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "69540d52da7d1b451e34ec15d4acfe9380aa0f03d4730df642505a477b6bef99",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:f640cd36d456320dcbb192e88879567c1cb7ca4612cf11a8337206a90a3f9dab",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About Home Design",
-    "description": "Home Design redesigns a room photo in the style you pick. Learn who runs it, how results are made, and what it does not do.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "dfa0d4ae6464d9384957222d06ef2088479b411e4504e1f64f27b67a5b62a552",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:a9f049f91aef875f8c694ae0122e506f8ecb88db8cd47ec83f043dba7a1dba77",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Home Design",
-    "description": "Write to Home Design about a wrong result, a billing question, a privacy request or a feature idea. The message form reaches the site's owner.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "500c18fbab6fea1e64238d65e998d93a2bcad39231f1d8b37f63c2b4b31bb31e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:5e52f1a0ac15fc9682c48cb929afb2efa503ab353093a0d374f046e17ab29f2f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy - Home Design",
-    "description": "How Home Design handles your data: the free result stays on your device, cloud images send your input to our server, payments run through Waffo.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6354cd5ddfcf5db8fbf90f9c067cd1a8b1ffc770ecf3cf200170496d470ba676",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ce833e992430036263fca1a491a5b5599f04dc8f73e5d7509b48c4ca4d4710be",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service - Home Design",
-    "description": "Terms for using Home Design: use the tool lawfully, you keep the rights to your photos, results are provided as they are, plans bill through Waffo.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9cd802138e8eaf5c09beeef891838ae38eb58ff13d761486a995e0602921f9a7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e5906e7da51542c667b50a29e77c0e71246903f007fbf430b5c21551c0b62b99",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy - Home Design",
-    "description": "The cookies Home Design uses: what keeps you signed in, what measures basic use, and how to control them in your browser.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9e596f1fa7c3f3fe6c32a989b2b624ac4050503aadf641d2e9e150ce115d2c96",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a7a1b2e0f0e6cb7ff04a8a7536f36ac07c4d43ba260176216943ab4351ae007e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/checkout/",
-    "contentKey": "checkout",
-    "title": "Checkout - Home Design",
-    "description": "Buy a Home Design plan through Waffo checkout: pick a plan on the pricing page, pay, and your cloud images unlock right away.",
-    "index": false,
-    "canonical": "/checkout/",
-    "navLabel": "Checkout",
-    "role": "feature",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/checkout/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6f608bacede70c1ff27c04bd0b2cc8a47bf27962c0ee1c79ef05be0758e8b80b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:5a06b3fdb5db959d963bd7bba618e79e8abd07c03f5c0e7a5352c2efc2796965",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund and Cancellation Policy - Home Design",
-    "description": "Cancel a Home Design plan anytime and keep access to the end of the paid period; refunds within 14 days on unused plans.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c4d955a1f40c6bdc1f225138ee8227da22938f55187e903ef94ab190823c5c1a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2b91725147df1804f61c1c400fc696a3648524b7e96b118f4b4d292988cd960a",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Home Design: Redesign Your Room From a Photo, Free",
+      "description": "Redesign a room from a photo in your browser. Pick a style, see a before-and-after of your own space, and download the result free, with no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "741125206cc42bc8564714bf7df216a616487c6629019dbcc6946d0faeed1dc9",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:60fb762d9d99faaf5d0bbe4adeac25e6218efd83e677d1f62a5254aa050ebcce",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Home Design Pricing: Free Tool, $7 Pro Plan, Credit Pack",
+      "description": "Home Design pricing: the whole tool is free on your device. Pro adds 40 cloud images a month for $7, or buy a 10-image credit pack once for $3.99.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "69540d52da7d1b451e34ec15d4acfe9380aa0f03d4730df642505a477b6bef99",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:f640cd36d456320dcbb192e88879567c1cb7ca4612cf11a8337206a90a3f9dab",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Home Design",
+      "description": "Home Design redesigns a room photo in the style you pick. Learn who runs it, how results are made, and what it does not do.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "dfa0d4ae6464d9384957222d06ef2088479b411e4504e1f64f27b67a5b62a552",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a9f049f91aef875f8c694ae0122e506f8ecb88db8cd47ec83f043dba7a1dba77",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Home Design",
+      "description": "Write to Home Design about a wrong result, a billing question, a privacy request or a feature idea. The message form reaches the site's owner.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "500c18fbab6fea1e64238d65e998d93a2bcad39231f1d8b37f63c2b4b31bb31e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:5e52f1a0ac15fc9682c48cb929afb2efa503ab353093a0d374f046e17ab29f2f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy - Home Design",
+      "description": "How Home Design handles your data: the free result stays on your device, cloud images send your input to our server, payments run through Waffo.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6354cd5ddfcf5db8fbf90f9c067cd1a8b1ffc770ecf3cf200170496d470ba676",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ce833e992430036263fca1a491a5b5599f04dc8f73e5d7509b48c4ca4d4710be",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service - Home Design",
+      "description": "Terms for using Home Design: use the tool lawfully, you keep the rights to your photos, results are provided as they are, plans bill through Waffo.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9cd802138e8eaf5c09beeef891838ae38eb58ff13d761486a995e0602921f9a7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e5906e7da51542c667b50a29e77c0e71246903f007fbf430b5c21551c0b62b99",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy - Home Design",
+      "description": "The cookies Home Design uses: what keeps you signed in, what measures basic use, and how to control them in your browser.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9e596f1fa7c3f3fe6c32a989b2b624ac4050503aadf641d2e9e150ce115d2c96",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a7a1b2e0f0e6cb7ff04a8a7536f36ac07c4d43ba260176216943ab4351ae007e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/checkout/",
+      "contentKey": "checkout",
+      "title": "Checkout - Home Design",
+      "description": "Buy a Home Design plan through Waffo checkout: pick a plan on the pricing page, pay, and your cloud images unlock right away.",
+      "index": false,
+      "canonical": "/checkout/",
+      "navLabel": "Checkout",
+      "role": "feature",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/checkout/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6f608bacede70c1ff27c04bd0b2cc8a47bf27962c0ee1c79ef05be0758e8b80b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:5a06b3fdb5db959d963bd7bba618e79e8abd07c03f5c0e7a5352c2efc2796965",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund and Cancellation Policy - Home Design",
+      "description": "Cancel a Home Design plan anytime and keep access to the end of the paid period; refunds within 14 days on unused plans.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c4d955a1f40c6bdc1f225138ee8227da22938f55187e903ef94ab190823c5c1a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2b91725147df1804f61c1c400fc696a3648524b7e96b118f4b4d292988cd960a",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#ded7c9",
-  "surface": "#f6f1e7",
-  "text": "#22403a",
-  "accent": "#1f5b4e",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One ivory workbench card on a painted-wall ground; below it,",
-  "navigationModel": "Header holds the brand, Pricing and the account entry only;",
-  "heroComposition": "One compact ink headline line, then the tool card; the short",
-  "radiusFamily": "16px on the workbench, cards and photos; 10px on buttons, fi",
-  "buttonGeometry": "48-52px tall, flat fill, 10px corners; primary is spruce wit",
-  "surfaceTreatment": "panels one tone step lighter than the greige ground, flat, n",
-  "backgroundTexture": "none: a flat painted-greige field; the only drawn marks are",
-  "dataDisplay": "prices as big flat figures with struck regulars beside them;",
-  "iconLanguage": "single-weight 2px ink line, only for the upload arrow; every",
-  "sectionSequence": [
-    "tool-title",
-    "workbench-tool",
-    "how-it-works",
-    "what-to-try",
-    "free-and-private",
-    "who-it-is-for",
-    "back-to-the-tool",
-    "footer"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "the result's seam draws itself across the render when it lan",
-    "progress bar fills while the stage line names what is runnin",
-    "presses answer with a fill deepen, never a lift"
-  ],
-  "typeScale": 1.6,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 78,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#ded7c9",
     "surface": "#f6f1e7",
     "text": "#22403a",
     "accent": "#1f5b4e",
-    "secondary": "#e3b23c",
-    "gradient": {
-      "angle": 150,
-      "from": "#c7c8ba",
-      "to": "#a5b2a4"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One ivory workbench card on a painted-wall ground; below it,",
+    "navigationModel": "Header holds the brand, Pricing and the account entry only;",
+    "heroComposition": "One compact ink headline line, then the tool card; the short",
+    "radiusFamily": "16px on the workbench, cards and photos; 10px on buttons, fi",
+    "buttonGeometry": "48-52px tall, flat fill, 10px corners; primary is spruce wit",
+    "surfaceTreatment": "panels one tone step lighter than the greige ground, flat, n",
+    "backgroundTexture": "none: a flat painted-greige field; the only drawn marks are",
+    "dataDisplay": "prices as big flat figures with struck regulars beside them;",
+    "iconLanguage": "single-weight 2px ink line, only for the upload arrow; every",
+    "sectionSequence": [
+      "tool-title",
+      "workbench-tool",
+      "how-it-works",
+      "what-to-try",
+      "free-and-private",
+      "who-it-is-for",
+      "back-to-the-tool",
+      "footer"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the result's seam draws itself across the render when it lan",
+      "progress bar fills while the stage line names what is runnin",
+      "presses answer with a fill deepen, never a lift"
+    ],
+    "typeScale": 1.6,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#ded7c9",
+      "surface": "#f6f1e7",
+      "text": "#22403a",
+      "accent": "#1f5b4e",
+      "secondary": "#e3b23c",
+      "gradient": {
+        "angle": 150,
+        "from": "#c7c8ba",
+        "to": "#a5b2a4"
+      },
+      "font": "'Albert Sans', system-ui, sans-serif",
+      "headingFont": "'Faustina', Georgia, serif"
     },
-    "font": "'Albert Sans', system-ui, sans-serif",
-    "headingFont": "'Faustina', Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "one compact line that names the page's thing, nothing else a",
-    "cards": "titled paragraphs on the surface tone, no icons, no borders",
-    "faq": "question in body weight 600, answer in reading text, no boxe",
-    "actions": "one filled button using the tool's own verb, anchored to thi",
-    "steps": "plain numbers at text size, one sentence each",
-    "media": "rounded ivory frame at column width, one caption line, small"
-  },
-  "aestheticDirection": "painted wall, brass seam",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "one compact line that names the page's thing, nothing else a",
+      "cards": "titled paragraphs on the surface tone, no icons, no borders",
+      "faq": "question in body weight 600, answer in reading text, no boxe",
+      "actions": "one filled button using the tool's own verb, anchored to thi",
+      "steps": "plain numbers at text size, one sentence each",
+      "media": "rounded ivory frame at column width, one caption line, small"
     },
-    "headingTracking": "-0.02em",
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "See the room before you buy the sofa.",
-    "lede": "Upload a room photo, pick a style, and see your own room redesigned on your device — free, no sign-up."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "painted wall, brass seam",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
       },
-      {
-        "type": "hero",
-        "variant": "one compact ink line that reads as the tool's title, nothing",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "ivory workbench card on the greige ground: drop zone, style",
-        "source": "tool-explanation",
-        "collapse": "stack",
-        "capability": "room-restyle",
-        "motion": "the result half slides in with the seam drawn across it when"
-      },
-      {
-        "type": "prose",
-        "variant": "reading column on the ground, no band",
-        "source": "tool-explanation"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "style cards each with a brass seam line and a swatch dot, no",
-                "source": "what-you-can-try"
-              }
-            ]
-          },
-          {
-            "type": "aside",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "rounded ivory frame, one caption line, small quiet credit",
-                "source": "what-you-can-try"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "source": "free-and-private",
-        "children": [
-          {
-            "type": "prose",
-            "variant": "one quiet surface band, no border",
-            "source": "free-and-private"
-          }
-        ]
-      },
-      {
-        "type": "cards",
-        "variant": "titled paragraphs on the surface tone, no icons",
-        "source": "who-it-is-for"
-      },
-      {
-        "type": "actions",
-        "variant": "one filled spruce button using the tool's own verb, anchored",
-        "source": "start-now",
-        "motion": "none"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.02em",
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact line naming pricing, billing toggle beside it",
-          "source": "plans"
-        },
-        {
-          "type": "cards",
-          "variant": "three plan columns side by side at 1440: Free quieter, Pro h",
-          "source": "plans",
-          "collapse": "stack"
-        },
-        {
-          "type": "table",
-          "variant": "ink header, tabular figures, recommended column tinted; labe",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "variant": "question in body weight 600, answer in reading text, no boxe",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "See the room before you buy the sofa.",
+      "lede": "Upload a room photo, pick a style, and see your own room redesigned on your device — free, no sign-up."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-this-is"
-                },
-                {
-                  "type": "steps",
-                  "variant": "plain numbers at text size, one sentence each",
-                  "source": "how-a-result-is-made"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-it-does-not-do"
-                },
-                {
-                  "type": "prose",
-                  "source": "who-runs-it"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 4,
-              "sticky": true,
-              "children": [
-                {
-                  "type": "actions",
-                  "variant": "one quiet underlined link into the tool on this page",
-                  "source": "what-this-is",
-                  "label": "Try it on your room"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "aside",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "titled short paragraphs",
-                  "source": "a-result-that-looks-wrong"
-                },
-                {
-                  "type": "cards",
-                  "variant": "titled short paragraphs",
-                  "source": "billing-and-paid-plans"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "cards",
-              "variant": "titled short paragraphs",
-              "source": "privacy-and-deletion"
-            },
-            {
-              "type": "cards",
-              "variant": "titled short paragraphs",
-              "source": "feature-ideas"
-            },
-            {
-              "type": "prose",
-              "source": "what-we-cannot-help-with"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/checkout/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact line naming checkout",
-          "source": "how-checkout-works"
-        },
-        {
-          "type": "steps",
-          "variant": "plain numbers, one sentence each",
-          "source": "how-checkout-works"
-        },
-        {
-          "type": "cards",
-          "variant": "titled short paragraphs, no icons",
-          "source": "what-you-get"
-        },
-        {
-          "type": "prose",
-          "source": "problems-with-a-payment"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "the-short-version"
-            },
-            {
-              "type": "prose",
-              "source": "what-we-receive-and-keep"
-            },
-            {
-              "type": "prose",
-              "source": "accounts-and-payments"
-            },
-            {
-              "type": "prose",
-              "source": "your-rights"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "using-the-tool"
-            },
-            {
-              "type": "prose",
-              "source": "your-content-and-results"
-            },
-            {
-              "type": "prose",
-              "source": "plans-and-billing"
-            },
-            {
-              "type": "prose",
-              "source": "the-service-as-it-is"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "which-cookies"
-            },
-            {
-              "type": "prose",
-              "source": "controlling-cookies"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "cancelling-a-subscription"
-            },
-            {
-              "type": "prose",
-              "source": "refunds"
-            },
-            {
-              "type": "prose",
-              "source": "how-to-reach-us"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -825,289 +446,690 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact line naming pricing, billing toggle beside it",
+            "source": "plans"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan columns side by side at 1440: Free quieter, Pro h",
+            "source": "plans",
+            "collapse": "stack"
+          },
+          {
+            "type": "table",
+            "variant": "ink header, tabular figures, recommended column tinted; labe",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "variant": "question in body weight 600, answer in reading text, no boxe",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-this-is"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "plain numbers at text size, one sentence each",
+                    "source": "how-a-result-is-made"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-it-does-not-do"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "who-runs-it"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "one quiet underlined link into the tool on this page",
+                    "source": "what-this-is",
+                    "label": "Try it on your room"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "titled short paragraphs",
+                    "source": "a-result-that-looks-wrong"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "titled short paragraphs",
+                    "source": "billing-and-paid-plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "titled short paragraphs",
+                "source": "privacy-and-deletion"
+              },
+              {
+                "type": "cards",
+                "variant": "titled short paragraphs",
+                "source": "feature-ideas"
+              },
+              {
+                "type": "prose",
+                "source": "what-we-cannot-help-with"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/checkout/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact line naming checkout",
+            "source": "how-checkout-works"
+          },
+          {
+            "type": "steps",
+            "variant": "plain numbers, one sentence each",
+            "source": "how-checkout-works"
+          },
+          {
+            "type": "cards",
+            "variant": "titled short paragraphs, no icons",
+            "source": "what-you-get"
+          },
+          {
+            "type": "prose",
+            "source": "problems-with-a-payment"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "the-short-version"
+              },
+              {
+                "type": "prose",
+                "source": "what-we-receive-and-keep"
+              },
+              {
+                "type": "prose",
+                "source": "accounts-and-payments"
+              },
+              {
+                "type": "prose",
+                "source": "your-rights"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "using-the-tool"
+              },
+              {
+                "type": "prose",
+                "source": "your-content-and-results"
+              },
+              {
+                "type": "prose",
+                "source": "plans-and-billing"
+              },
+              {
+                "type": "prose",
+                "source": "the-service-as-it-is"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "which-cookies"
+              },
+              {
+                "type": "prose",
+                "source": "controlling-cookies"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "cancelling-a-subscription"
+              },
+              {
+                "type": "prose",
+                "source": "refunds"
+              },
+              {
+                "type": "prose",
+                "source": "how-to-reach-us"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact ink line that reads as the tool's title, nothing",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "ivory workbench card on the greige ground: drop zone, style",
+            "source": "tool-explanation",
+            "collapse": "stack",
+            "capability": "room-restyle",
+            "motion": "the result half slides in with the seam drawn across it when"
+          },
+          {
+            "type": "prose",
+            "variant": "reading column on the ground, no band",
+            "source": "tool-explanation"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "style cards each with a brass seam line and a swatch dot, no",
+                    "source": "what-you-can-try"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "rounded ivory frame, one caption line, small quiet credit",
+                    "source": "what-you-can-try"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "source": "free-and-private",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "one quiet surface band, no border",
+                "source": "free-and-private"
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "titled paragraphs on the surface tone, no icons",
+            "source": "who-it-is-for"
+          },
+          {
+            "type": "actions",
+            "variant": "one filled spruce button using the tool's own verb, anchored",
+            "source": "start-now",
+            "motion": "none"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "room-restyle",
-    "title": "Room restyler",
-    "jtbd": "From a room photo and a chosen style, render a redesigned image of that same room in the style, and show it beside the original as a before-and-after comparison the visitor can download without a watermark.",
-    "inputs": [
-      {
-        "id": "hdfile",
-        "kind": "file",
-        "label": "Your room photo",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "a 12 MP phone JPEG of one room, 3-6 MB"
+    {
+      "id": "room-restyle",
+      "title": "Room restyler",
+      "jtbd": "From a room photo and a chosen style, render a redesigned image of that same room in the style, and show it beside the original as a before-and-after comparison the visitor can download without a watermark.",
+      "inputs": [
+        {
+          "id": "hdfile",
+          "kind": "file",
+          "label": "Your room photo",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "a 12 MP phone JPEG of one room, 3-6 MB"
+          }
+        },
+        {
+          "id": "hdstyle",
+          "kind": "select",
+          "label": "Style",
+          "required": true,
+          "options": [
+            {
+              "value": "warm-modern",
+              "label": "Warm Modern"
+            },
+            {
+              "value": "minimalist",
+              "label": "Minimalist"
+            },
+            {
+              "value": "scandinavian",
+              "label": "Scandinavian"
+            },
+            {
+              "value": "industrial",
+              "label": "Industrial"
+            }
+          ]
         }
+      ],
+      "output": {
+        "label": "Before-and-after comparison",
+        "description": "The original photo and the restyled render of the same room, side by side with a draggable seam, downloadable as a watermark-free PNG."
       },
-      {
-        "id": "hdstyle",
-        "kind": "select",
-        "label": "Style",
-        "required": true,
-        "options": [
-          {
-            "value": "warm-modern",
-            "label": "Warm Modern"
+      "acceptance": [
+        {
+          "id": "restyle-basic",
+          "given": {
+            "hdstyle": "Scandinavian"
           },
-          {
-            "value": "minimalist",
-            "label": "Minimalist"
-          },
-          {
-            "value": "scandinavian",
-            "label": "Scandinavian"
-          },
-          {
-            "value": "industrial",
-            "label": "Industrial"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Before-and-after comparison",
-      "description": "The original photo and the restyled render of the same room, side by side with a draggable seam, downloadable as a watermark-free PNG."
-    },
-    "acceptance": [
-      {
-        "id": "restyle-basic",
-        "given": {
-          "hdstyle": "Scandinavian"
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "hdFile",
+              "fixture": "image-png"
+            },
+            {
+              "do": "select",
+              "target": "hdStyle",
+              "value": "scandinavian"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "download",
+              "target": "Download comparison",
+              "type": "png"
+            }
+          ]
         },
-        "expect": [],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "hdFile",
-            "fixture": "image-png"
+        {
+          "id": "rejects-non-image",
+          "given": {
+            "hdstyle": "Industrial"
           },
-          {
-            "do": "select",
-            "target": "hdStyle",
-            "value": "scandinavian"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "download",
-            "target": "Download comparison",
-            "type": "png"
-          }
-        ]
-      },
-      {
-        "id": "rejects-non-image",
-        "given": {
-          "hdstyle": "Industrial"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "JPG, PNG or WebP"
-          }
-        ],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "hdFile",
-            "fixture": "text-csv"
-          }
-        ],
-        "expectedState": "error"
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "JPG, PNG or WebP"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "hdFile",
+              "fixture": "text-csv"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The free render runs entirely on the visitor's device (an open image-to-image model loaded in the browser, weights cached after the first run); the photo never uploads. Cloud renders on paid plans sen"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "From a room photo and a chosen style, render a redesigned image of that same room in the style, and show it beside the original as a before-and-after comparison the visitor can download without a watermark."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The free render runs entirely on the visitor's device (an open image-to-image model loaded in the browser, weights cached after the first run); the photo never uploads. Cloud renders on paid plans sen"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["From a room photo and a chosen style, render a redesigned image of that same room in the style, and show it beside the original as a before-and-after comparison the visitor can download without a watermark."],"requiresAuth":true,"requiresBilling":true},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "ba495229d597726dade410ebfabc7b60e7bfee52fb77a1b9a4f4b042ddedd30f",
   "assetPlan": [
-  {
-    "path": "/images/upload-example-room.png",
-    "subject": "A homeowner sits on a beige couch in his own living room comparing ideas on his phone",
-    "purpose": "",
-    "alt": "A man sitting on a couch in a bright living room, using his phone",
-    "source": "https://images.pexels.com/photos/6414646/pexels-photo-6414646.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/man-sitting-on-couch-while-using-cellphone-6414646/",
-    "license": "pexels-license",
-    "attribution": "RDNE Stock project via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "what-you-can-try",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "rounded ivory frame at the aside's width, one caption line, small quiet credit",
-    "caption": "The decision this tool is for: choosing a room's next look from the couch, before spending a cent."
-  },
-  {
-    "path": "/images/entities/plan-price.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-quota.svg",
-    "subject": "Cloud images",
-    "purpose": "",
-    "alt": "Cloud images",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-quota",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-runtime.svg",
-    "subject": "Where it runs",
-    "purpose": "",
-    "alt": "Where it runs",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-runtime",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-expiry.svg",
-    "subject": "Credits expire",
-    "purpose": "",
-    "alt": "Credits expire",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-expiry",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-renewal.svg",
-    "subject": "Renewal",
-    "purpose": "",
-    "alt": "Renewal",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-renewal",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/upload-example-room.png",
+      "subject": "A homeowner sits on a beige couch in his own living room comparing ideas on his phone",
+      "purpose": "",
+      "alt": "A man sitting on a couch in a bright living room, using his phone",
+      "source": "https://images.pexels.com/photos/6414646/pexels-photo-6414646.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/man-sitting-on-couch-while-using-cellphone-6414646/",
+      "license": "pexels-license",
+      "attribution": "RDNE Stock project via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "what-you-can-try",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "rounded ivory frame at the aside's width, one caption line, small quiet credit",
+      "caption": "The decision this tool is for: choosing a room's next look from the couch, before spending a cent."
+    },
+    {
+      "path": "/images/entities/plan-price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-quota.svg",
+      "subject": "Cloud images",
+      "purpose": "",
+      "alt": "Cloud images",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-quota",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-runtime.svg",
+      "subject": "Where it runs",
+      "purpose": "",
+      "alt": "Where it runs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-runtime",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-expiry.svg",
+      "subject": "Credits expire",
+      "purpose": "",
+      "alt": "Credits expire",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-expiry",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-renewal.svg",
+      "subject": "Renewal",
+      "purpose": "",
+      "alt": "Renewal",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-renewal",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#ded7c9;--surface:#f6f1e7;--surface-alt:#e9e2d5;--text:#22403a;--muted:#6b6152;--accent:#1f5b4e;--on-accent:#f6f1e7;--accent-soft:#e3b23c;--line:#22403a;--danger:#8a2a1c;--radius:16px;--radius-s:10px}\nhtml{background:var(--background)}\nbody{background:var(--background);color:var(--text);font-family:'Albert Sans',system-ui,sans-serif;font-size:17px;line-height:1.6}\nh1,h2,h3{font-family:'Faustina',Georgia,serif;font-weight:600;letter-spacing:-0.02em;text-wrap:balance}\n \n.ss-header{background:transparent}\n.ss-footer{background:var(--surface-alt)}\n.ss-footer a{color:var(--muted);text-decoration:none}\n.ss-footer a:hover{color:var(--accent)}\n \n.ss-tool{background:var(--surface);border-radius:var(--radius);overflow:hidden}\n.ss-tool [data-split]{display:grid;grid-template-columns:5fr 6fr}\n.ss-tool [data-split]>*{min-width:0}\n.ss-tool-part+.ss-tool-part{background:var(--surface-alt);border-radius:0 var(--radius) var(--radius) 0;position:relative}\n \n.ss-drop{border:2px dashed var(--accent);border-radius:var(--radius);background:var(--surface);cursor:pointer;transition:background .2s,border-color .2s}\n.ss-drop:hover,.ss-drop.is-over{background:var(--surface-alt);border-style:solid}\n.ss-drop svg{stroke:var(--text);fill:none;stroke-width:2}\n.ss-drop .hd-choose{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:600;padding:10px 20px;border-radius:var(--radius-s)}\n \n.hd-input,.hd-select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface);color:var(--text);padding:0 14px;font:inherit}\n.hd-input:hover,.hd-select:hover{border:2px solid var(--accent);padding:0 13px;background:var(--surface-alt)}\n.hd-input:focus-visible,.hd-select:focus-visible{border:2px solid var(--accent);outline:none}\n.hd-select{appearance:none;padding-right:36px}\n.hd-field-caret{position:relative}\n.hd-field-caret::after{content:'';position:absolute;right:14px;top:50%;width:9px;height:9px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}\n.hd-input[aria-invalid='true'],.hd-select[aria-invalid='true']{border-color:var(--danger)}\n \n.hd-primary{min-height:52px;border:0;border-radius:var(--radius-s);background:var(--accent);color:var(--on-accent);font-weight:600;font-size:17px;font-family:inherit;cursor:pointer;transition:background .2s}\n.hd-primary:hover{background:#174639}\n.hd-primary:active{background:#123a30}\nhtml[data-state='idle'] .hd-primary{background:#466158;cursor:not-allowed}\nhtml[data-state='idle'] .hd-primary:hover{background:#3d564e}\n.hd-secondary{min-height:48px;border:2px solid var(--accent);border-radius:var(--radius-s);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;font-family:inherit}\n.hd-secondary:hover{background:var(--surface-alt)}\n.hd-secondary:active{border-color:#123a30}\n.hd-quietlink{color:var(--text);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-block}\n.hd-quietlink:hover{color:var(--accent)}\na:focus-visible,button:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}\n \n.hd-stageline{font-weight:600}\n.hd-bar{height:8px;border-radius:4px;background:var(--surface);border:1px solid var(--line);overflow:hidden}\n.hd-bar span{display:block;height:100%;background:var(--accent);border-radius:4px}\n.hd-seam{position:absolute;width:4px;background:var(--accent-soft)}\n.hd-handle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--accent-soft);border:3px solid var(--surface)}\n.hd-seamdot{display:inline-block;width:26px;height:4px;border-radius:2px;background:var(--accent-soft)}\n.hd-paid{color:var(--muted);font-size:13px}\n@media (max-width:900px){.ss-tool [data-split]{grid-template-columns:1fr}.ss-tool-part+.ss-tool-part{border-radius:0 0 var(--radius) var(--radius)}.ss-drop{padding:18px 16px}.ss-drop svg{width:24px;height:24px}.ss-tool-part{padding:20px}.ss-hero-head h1{font-size:30px;margin-bottom:12px}.hd-privacy{font-size:13px}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "room-restyle"
+    "executableCapabilityIds": [
+      "room-restyle"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Faustina:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Faustina:wght@400;700&display=swap"],
   "ogImage": "/images/upload-example-room.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Redesign a room",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
-    ]
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Redesign a room",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Home Design is an independent site run by its owner, not affiliated with any design tool it may mention. Questions? Write through the contact form.",
+  "analyticsTags": {
+    "ga4": "G-XW6F3R10W1",
+    "clarity": "zwsbl5h52u",
+    "gtm": "GTM-N3ZSRWCV",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "home-design.space"
+    }
   }
-],
-  "footerNote": "Home Design is an independent site run by its owner, not affiliated with any design tool it may mention. Questions? Write through the contact form."
 }

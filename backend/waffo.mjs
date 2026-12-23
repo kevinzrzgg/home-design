@@ -13,6 +13,24 @@ export const TIERS = {
   pack: { id: "pack", name: "Credit pack", priceUsd: 3.99, period: "once", cloudImagesPerMonth: 0, images: 10, checkout: true },
 };
 export const PAID_TIERS = ["pro", "pro-annual", "pack"];
+
+// Every tier's limits as the Worker enforces them, so GET /api/pay/plan states
+// what each plan delivers and QA can measure the site's promises against it.
+const PLANS = Object.fromEntries(
+  Object.values(TIERS).map((t) => [
+    t.id,
+    {
+      name: t.name,
+      price_usd: t.priceUsd,
+      period: t.period,
+      limits: {
+        cloud_images_per_month: t.cloudImagesPerMonth,
+        metered_units_per_month: t.cloudImagesPerMonth || t.images || 0,
+        ...(t.images ? { pack_images: t.images } : {}),
+      },
+    },
+  ]),
+);
 const DAY = 86400;
 const nowSec = () => Math.floor(Date.now() / 1000);
 const json = (body, status = 200) =>
@@ -160,8 +178,8 @@ export async function planForUser(env, request) {
     checkout: t.checkout,
   }));
   const user = await getSessionUser(env, request);
-  if (!user?.email) return { tier: "free", cloud_images_per_month: 0, pack_images_remaining: null, tiers };
-  if (!env.DB) return { tier: "free", cloud_images_per_month: 0, pack_images_remaining: null, tiers, account: { email: user.email } };
+  if (!user?.email) return { tier: "free", cloud_images_per_month: 0, pack_images_remaining: null, tiers, plans: PLANS };
+  if (!env.DB) return { tier: "free", cloud_images_per_month: 0, pack_images_remaining: null, tiers, plans: PLANS, account: { email: user.email } };
   const ent = await entitlementFor(env, user.email.toLowerCase());
   return {
     tier: ent.tier,
@@ -170,6 +188,7 @@ export async function planForUser(env, request) {
     usage: { period: ent.period, used: ent.used },
     account: { email: user.email },
     tiers,
+    plans: PLANS,
   };
 }
 import { getSessionUser as getSessionUserCompat } from "./auth.mjs";

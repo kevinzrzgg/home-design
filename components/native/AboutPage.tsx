@@ -1,4 +1,4 @@
-import { Chrome, Rich } from "./PageKit";
+import { Chrome, DataTable, Rich } from "./PageKit";
 import { Points, Section, type Point } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageSection } from "../../lib/content";
@@ -10,6 +10,7 @@ export default function AboutPage({ content, config, route }: NativeRouteProps) 
   const t = uiStringsFor(config.language);
   const render = (s: PageSection) => (
     <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
+      {s.table ? <DataTable table={s.table} /> : null}
       {s.steps ? (
         <Points ordered items={s.steps.map((st): Point => ({ title: st.title, text: <Rich text={st.body} /> }))} />
       ) : null}
