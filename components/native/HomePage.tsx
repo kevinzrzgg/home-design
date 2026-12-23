@@ -1,5 +1,5 @@
 import { Cards, HeroTool, Points, Section, type Point } from "../Layout";
-import { Chrome, Rich } from "./PageKit";
+import { Chrome, Faqs, Rich } from "./PageKit";
 import RoomRestyle from "./RoomRestyle";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageSection } from "../../lib/content";
@@ -107,7 +107,9 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
       <HeroTool title={content.h1} intro={content.heroText}>
         <RoomRestyle t={t} />
       </HeroTool>
-      {content.sections.map((s) => render(s))}
+      {content.sections.filter((s) => s.id !== "start-now").map((s) => render(s))}
+      <Faqs faq={content.faq} />
+      {content.sections.filter((s) => s.id === "start-now").map((s) => render(s))}
     </Chrome>
   );
 }

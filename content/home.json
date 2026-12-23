@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Add your room photo",
-          "body": "Any clear photo of the space works: a living room, bedroom, kitchen or home office, shot from where you normally stand. The tool reads the walls, windows and furniture in the picture, so it can keep the room's shape while it changes the look."
+          "body": "Any clear photo of the space works: a living room, bedroom, kitchen or home office, shot from where you normally stand. The restyle is applied to your photo itself, so the room keeps its shape and perspective while the look moves toward the style you picked."
         },
         {
           "title": "Choose a style",
@@ -31,7 +31,7 @@
         },
         {
           "title": "Wait for the result",
-          "body": "The image is rendered on your own device, not on a server. The first render downloads the model files, which can take several minutes; after that they are cached and the next room is faster. A progress bar keeps you posted the whole time."
+          "body": "The restyle is rendered on your own device, not on a server. Most rooms come back in a few seconds, and a progress bar keeps you posted the whole time."
         },
         {
           "title": "Compare and download",
@@ -65,7 +65,7 @@
     {
       "id": "free-and-private",
       "title": "Free, and your photo stays yours",
-      "body": "The free tool runs entirely in your browser. Your photo is not uploaded anywhere to make the free result, and nothing about the job is tied to an account, because there is no account. That is the trade: free and private, but slower, because your device does the work. If you would rather have the result from a stronger cloud model instead of waiting, the paid plans on the [pricing page](/pricing/) sell exactly that.",
+      "body": "The free tool runs entirely in your browser. Your photo is not uploaded anywhere to make the free result, and nothing about the job is tied to an account, because there is no account. That is the trade: free and private, because your device does the work. If you would rather have the result from a stronger cloud model, the paid plans on the [pricing page](/pricing/) sell exactly that.",
       "image": {
         "src": "/images/upload-example-room.png",
         "alt": "A person sitting on a couch looking at their phone in a living room",
@@ -90,8 +90,8 @@
       "answer": "Yes. The whole tool runs on your own device, so a free result costs you nothing and the site nothing. There is no sign-up, no daily count and no watermark on the download. The paid plans only add speed: results rendered in the cloud instead of on your device."
     },
     {
-      "question": "Why is the first render slow?",
-      "answer": "The free result is rendered on your device, and the first run has to download the model files, which are large. That download is cached, so later renders are quicker. If you would rather not wait at all, a paid cloud render usually returns in well under a minute."
+      "question": "Is the first render slow?",
+      "answer": "No. The free result is rendered on your device, and most rooms come back in a few seconds. A paid cloud render is a different job: a stronger cloud model, usually back in well under a minute."
     },
     {
       "question": "Is my photo uploaded to a server?",
@@ -147,10 +147,10 @@
           },
           {
             "@type": "Question",
-            "name": "Why is the first render slow?",
+            "name": "Is the first render slow?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free result is rendered on your device, and the first run has to download the model files, which are large. That download is cached, so later renders are quicker."
+              "text": "No. The free result is rendered on your device, and most rooms come back in a few seconds."
             }
           },
           {

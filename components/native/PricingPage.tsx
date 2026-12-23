@@ -1,5 +1,5 @@
-import { Chrome, DataTable, Faqs, Rich } from "./PageKit";
-import { Cards, Section } from "../Layout";
+import { Chrome, DataTable, Rich } from "./PageKit";
+import { Cards, Faq, Section, type FaqEntry } from "../Layout";
 import CheckoutErrorNotice from "../CheckoutErrorNotice";
 import ManageSubscriptionLink from "./ManageSubscriptionLink";
 import PayEvents from "./PayEvents";
@@ -9,12 +9,48 @@ import type { NativeRouteProps } from "./registry";
 
 type CheckoutCta = { label: string; href: string; primary?: boolean; action?: string; product?: string };
 
-/** The pricing page: the plans as three columns beside the billing toggle, the
- *  comparison table, and the billing FAQ. Each paid card's own button starts
- *  checkout for that plan and period; the free card carries no button. */
+/** How each approved plan card typesets. The title's price words split into
+ *  the big figure, the period and the terms line; a yearly card leads with
+ *  its monthly equivalent and states the billed-a-year price beside it; the
+ *  Pro card leads with the $3.99 first month and the regular price struck.
+ *  Monthly and yearly sets both stay in the HTML: the billing toggle only
+ *  swaps which set shows. */
+type CardLook = {
+  product: string;
+  billing?: string;
+  amount: string;
+  period: string;
+  regular?: string;
+  terms?: string;
+  offer: string;
+  featured?: boolean;
+};
+
+const CARD_LOOK: Record<string, CardLook> = {
+  Free: { product: "free", amount: "$0", period: "", offer: "free" },
+  Pro: {
+    product: "pro",
+    billing: "month",
+    amount: "$3.99",
+    period: "the first month",
+    regular: "$7",
+    terms: "then $7 a month",
+    offer: "pro-intro",
+    featured: true,
+  },
+  "Pro yearly": { product: "pro-annual", billing: "year", amount: "$5.83", period: "a month", terms: "$70 a year, save 17%", offer: "pro-annual" },
+  Studio: { product: "studio", billing: "month", amount: "$29", period: "a month", offer: "studio" },
+  "Studio yearly": { product: "studio-annual", billing: "year", amount: "$24.17", period: "a month", terms: "$290 a year, save 17%", offer: "studio-annual" },
+  "Credit pack": { product: "pack", amount: "$3.99", period: "once", offer: "pack" },
+};
+
+/** The pricing page: the four kinds a buyer picks among (free, Pro, Studio,
+ *  credit pack) as cards beside the billing toggle, the comparison table,
+ *  and the billing FAQ. Each paid card's own button starts checkout for that
+ *  plan and period; the featured Pro card wears the brass band and keeps the
+ *  page's only filled button; the free card carries none. */
 export default function PricingPage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const plans = content.sections.find((s) => s.id === "plans");
   const ctas = content.ctas as CheckoutCta[];
   const ctaFor = new Map<string, { label: string; href: string; primary?: boolean }>();
   for (const c of ctas) {
@@ -22,37 +58,35 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
       ctaFor.set(c.product, { label: c.label, href: `/api/pay/checkout?plan=${c.product}`, primary: c.primary });
     }
   }
-  const billing: Record<string, string | undefined> = { free: undefined, pro: "month", "pro-annual": "year", pack: undefined };
 
   const card = (item: { title: string; body: string }) => {
     const dash = item.title.indexOf(" — ");
     const name = dash === -1 ? item.title : item.title.slice(0, dash);
-    const rest = dash === -1 ? "" : item.title.slice(dash + 3);
-    const amount = rest.match(/^\$[\d.]+/)?.[0] ?? "";
-    const period = amount ? rest.slice(amount.length).trim() : "";
-    const product = name === "Pro" ? "pro" : name === "Pro yearly" ? "pro-annual" : name === "Credit pack" ? "pack" : "free";
-    const cta = ctaFor.get(product);
-    const b = billing[product];
+    const look = CARD_LOOK[name];
+    if (!look) return null;
+    const cta = ctaFor.get(look.product);
     return (
-      <article key={name} className="ss-plan" data-plan={product} data-billing={b} data-featured={product === "pro" ? "" : undefined}>
-        <h3 className="ss-plan-name">
-          {name}
-          {product === "pro" ? <span className="ss-plan-rec">{t.planRec}</span> : null}
-        </h3>
-        <p className="ss-plan-price" data-shipsite-plan-option="" data-product={product}>
-          <span className="ss-plan-amount">{amount}</span>
-          {period ? <span className="ss-plan-period">{period}</span> : null}
+      <article key={name} className="ss-plan" data-plan={look.product} data-billing={look.billing} data-featured={look.featured ? "" : undefined}>
+        <h3 className="ss-plan-name">{name}</h3>
+        <p className="ss-plan-price" data-shipsite-plan-option="" data-product={look.product}>
+          <span className="ss-plan-amount">{look.amount}</span>
+          {look.regular ? <s>{look.regular}</s> : null}
+          {look.period ? <span className="ss-plan-period">{look.period}</span> : null}
         </p>
-        <p><Rich text={item.body} /></p>
+        {look.terms ? <p className="ss-plan-terms">{look.terms}</p> : null}
+        <p>
+          <Rich text={item.body} />
+        </p>
         {cta ? (
           <p className="ss-plan-action">
             <a
-              className="ss-primary"
+              className={cta.primary ? "ss-primary" : "ss-secondary"}
               href={cta.href}
               data-shipsite-checkout=""
-              data-product={product}
+              data-product={look.product}
               data-shipsite-cta=""
               data-shipsite-moment="page"
+              data-shipsite-offer={look.offer}
             >
               {cta.label}
             </a>
@@ -67,28 +101,43 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
       <PayEvents />
       <Section level={1} id="top" className="ss-pricing-top" title={content.h1} lead={content.heroText}>
         <CheckoutErrorNotice t={t} />
-        {plans?.items?.length ? (
-          <div className="ss-plans-wrap" id={plans.id}>
-            <fieldset className="ss-plan-periods">
-              <legend>{t.billingLegend}</legend>
-              <label>
-                <input type="radio" name="hd-billing" value="month" defaultChecked />
-                <span>{t.periodMonthly}</span>
-              </label>
-              <label>
-                <input type="radio" name="hd-billing" value="year" />
-                <span>{t.periodYearly}</span>
-              </label>
-            </fieldset>
-            <div className="ss-plans">{plans.items.map((it) => card({ title: it.title, body: it.body }))}</div>
-          </div>
-        ) : null}
       </Section>
       {content.sections.map((s: PageSection) => {
         if (s.id === "plans") {
           return (
             <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
-              {s.table ? <DataTable table={s.table} /> : null}
+              {s.items?.length ? (
+                <div className="ss-plans-wrap hd-mat">
+                  <fieldset className="ss-plan-periods">
+                    <legend>{t.billingLegend}</legend>
+                    <label>
+                      <input type="radio" name="hd-billing" value="month" defaultChecked />
+                      <span>{t.periodMonthly}</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="hd-billing" value="year" />
+                      <span>{t.periodYearly}</span>
+                      <span className="ss-plan-save">{t.billingSave}</span>
+                    </label>
+                  </fieldset>
+                  <div className="ss-plans">
+                    {s.items.map((it) => card({ title: it.title, body: it.body }))}
+                  </div>
+                </div>
+              ) : null}
+              {s.table ? (
+                <>
+                  <div className="ss-scroll">
+                    <DataTable table={s.table} />
+                  </div>
+                  <p className="hd-table-checked">
+                    {t.plansChecked}{" "}
+                    <time dateTime={(s.table as { lastCheckedAt?: string }).lastCheckedAt}>
+                      {(s.table as { lastCheckedAt?: string }).lastCheckedAt}
+                    </time>
+                  </p>
+                </>
+              ) : null}
               <ManageSubscriptionLink />
             </Section>
           );
@@ -96,7 +145,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
         if (s.id === "faq") {
           return (
             <Section key={s.id} id="billing-faq" title={s.title} lead={s.body}>
-              <Faqs faq={content.faq} />
+              <Faq items={(content.faq ?? []).map((f): FaqEntry => ({ question: f.question, answer: <Rich text={f.answer} /> }))} />
             </Section>
           );
         }
@@ -107,7 +156,9 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
                 {s.items.map((it, i) => (
                   <article key={i} className="ss-card">
                     <h3>{it.title}</h3>
-                    <p><Rich text={it.body} /></p>
+                    <p>
+                      <Rich text={it.body} />
+                    </p>
                   </article>
                 ))}
               </Cards>

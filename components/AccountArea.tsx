@@ -225,7 +225,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
         <Avatar user={user} />
         <span style={look.name}>{displayName(user)}</span>
       </button>
-      {open ? <div id={menuId} style={look.menu}>{items}</div> : null}
+      {open ? <div id={menuId} className="hd-mat" style={look.menu}>{items}</div> : null}
     </div>
   );
 }

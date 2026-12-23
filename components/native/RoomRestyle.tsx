@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type DragEvent as ReactDragEvent, type ChangeEvent as ReactChangeEvent, type ReactNode } from "react";
-import { Dropzone, Field, PrimaryAction, ToolFrame } from "../Layout";
+import { Dropzone, PrimaryAction, ToolFrame } from "../Layout";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 import { OfferCard, type PaywallOffer } from "../Paywall";
@@ -19,6 +19,7 @@ const HD_OFFER: PaywallOffer = {
 
 const STYLES = ["warm-modern", "minimalist", "scandinavian", "industrial"] as const;
 type StyleId = (typeof STYLES)[number];
+const CHIP: Record<StyleId, string> = { "warm-modern": "warm", minimalist: "min", scandinavian: "scan", industrial: "ind" };
 
 /** One style's look, as the render pipeline applies it: channel gains, contrast, brightness, saturation and a warm (sepia) mix. */
 type Grade = { gain: [number, number, number]; contrast: number; brightness: number; sat: number; warm: number };
@@ -289,11 +290,11 @@ export default function RoomRestyle({ t }: { t: UiStrings }) {
         <div className="ss-compare" ref={compareRef} style={{ gridTemplateColumns: `${seam}% calc(100% - ${seam}%)` }}>
           <figure className="ss-cmp">
             <canvas ref={beforeRef} role="img" aria-label={t.before} />
-            <figcaption><span className="hd-chip">{t.before}</span></figcaption>
+            <figcaption><span className="hd-tag">{t.before}</span></figcaption>
           </figure>
           <figure className="ss-cmp">
             <canvas ref={afterRef} role="img" aria-label={formatMessage(t.styledAria, { style: styleName(t, style) })} />
-            <figcaption><span className="hd-chip">{t.after}</span></figcaption>
+            <figcaption><span className="hd-tag">{t.after}</span></figcaption>
           </figure>
           <div className="hd-seam" style={{ left: `${seam}%` }} aria-hidden="true" />
           <div
@@ -312,6 +313,7 @@ export default function RoomRestyle({ t }: { t: UiStrings }) {
             onKeyDown={onHandleKey}
           />
         </div>
+        <p className="hd-resultcap">{formatMessage(t.resultCap, { style: styleName(t, style) })}</p>
         <div className="hd-resultbar">
           <button type="button" className="hd-secondary" data-shipsite-export="png" onClick={() => void download()}>
             {t.download}
@@ -369,18 +371,24 @@ export default function RoomRestyle({ t }: { t: UiStrings }) {
                 {file.name} ({meta})
               </p>
             ) : null}
-            <div className="ss-fields">
-              <Field label={t.styleLabel} htmlFor="hdStyle">
-                <span className="hd-field-caret">
-                  <select id="hdStyle" name="hdstyle" data-tool-input="hdstyle" title="hdStyle" className="hd-select" value={style} onChange={(e) => setStyle(e.target.value as StyleId)}>
-                    {STYLES.map((id) => (
-                      <option key={id} value={id}>
-                        {styleName(t, id)}
-                      </option>
-                    ))}
-                  </select>
-                </span>
-              </Field>
+            <div className="hd-chips" id="hdStyle" role="radiogroup" aria-label={t.styleLabel} data-tool-input="hdstyle">
+              {STYLES.map((id) => (
+                <label key={id} className={`hd-chip chip-${CHIP[id]}${style === id ? " is-on" : ""}`}>
+                  <input
+                    type="radio"
+                    name="hdstyle"
+                    id={`hd-style-${id}`}
+                    value={id}
+                    checked={style === id}
+                    onChange={() => setStyle(id)}
+                    className="hd-chip-input"
+                  />
+                  <span className="hd-chip-name">{styleName(t, id)}</span>
+                  <span className="swatches" aria-hidden="true">
+                    <span /><span /><span />
+                  </span>
+                </label>
+              ))}
             </div>
             <PrimaryAction
               className="hd-primary"

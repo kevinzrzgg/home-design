@@ -30,6 +30,8 @@ const primary = {
   periodMonthly: "Monthly",
   periodYearly: "Yearly",
   planRec: "Recommended",
+  billingSave: "save 17%",
+  plansChecked: "Prices checked",
   checkoutUnavailable: "Checkout is temporarily unavailable. The free tool keeps working, and you can try again later.",
   checkoutPaid: "Payment received — your cloud images are on this account.",
   // Inner pages
@@ -59,6 +61,7 @@ const primary = {
   after: "After",
   compareAria: "Drag or arrow to compare the before and after",
   styledAria: "After — the same room restyled in {style}",
+  resultCap: "{style} restyle — before and after",
   download: "Download comparison",
   offerTitle: "Want this look in HD?",
   offerBullet1: "10 HD cloud renders for $3.99 — pay once, no subscription",

@@ -1,18 +1,22 @@
 // The site's payments on Waffo, the owner's merchant of record.
 // Tier numbers come from the pricing contract (.shipsite/plan/pricing.md):
-// free $0 with 0 cloud images; pro $7/mo with 40/mo; pro-annual $70/yr with 40/mo;
-// pack $3.99 once for 10 cloud images that never expire. Sales are live: every
-// paid tier has a working checkout link.
+// free $0 with 0 cloud images; pro $7/mo with 40/mo (first month $3.99 for
+// first-time buyers); pro-annual $70/yr with 40/mo; studio $29/mo and
+// studio-annual $290/yr with 150/mo at 1536px, priority lane, watermark-free
+// commercial use and render history; pack $3.99 once for 10 cloud images that
+// never expire. Sales are live: every paid tier has a working checkout link.
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 import { getSessionUser } from "./auth.mjs";
 
 export const TIERS = {
   free: { id: "free", name: "Free", priceUsd: 0, period: null, cloudImagesPerMonth: 0, checkout: false },
-  pro: { id: "pro", name: "Pro", priceUsd: 7, period: "monthly", cloudImagesPerMonth: 40, checkout: true },
+  pro: { id: "pro", name: "Pro", priceUsd: 7, period: "monthly", cloudImagesPerMonth: 40, introPriceUsd: 3.99, introDays: 30, checkout: true },
   "pro-annual": { id: "pro-annual", name: "Pro yearly", priceUsd: 70, period: "yearly", cloudImagesPerMonth: 40, checkout: true },
+  studio: { id: "studio", name: "Studio", priceUsd: 29, period: "monthly", cloudImagesPerMonth: 150, renderWidth: 1536, priorityLane: true, watermarkFree: true, renderHistory: true, checkout: true },
+  "studio-annual": { id: "studio-annual", name: "Studio yearly", priceUsd: 290, period: "yearly", cloudImagesPerMonth: 150, renderWidth: 1536, priorityLane: true, watermarkFree: true, renderHistory: true, checkout: true },
   pack: { id: "pack", name: "Credit pack", priceUsd: 3.99, period: "once", cloudImagesPerMonth: 0, images: 10, checkout: true },
 };
-export const PAID_TIERS = ["pro", "pro-annual", "pack"];
+export const PAID_TIERS = ["pro", "pro-annual", "studio", "studio-annual", "pack"];
 
 // Every tier's limits as the Worker enforces them, so GET /api/pay/plan states
 // what each plan delivers and QA can measure the site's promises against it.
@@ -23,10 +27,15 @@ const PLANS = Object.fromEntries(
       name: t.name,
       price_usd: t.priceUsd,
       period: t.period,
+      ...(t.introPriceUsd ? { intro_price_usd: t.introPriceUsd } : {}),
       limits: {
         cloud_images_per_month: t.cloudImagesPerMonth,
         metered_units_per_month: t.cloudImagesPerMonth || t.images || 0,
         ...(t.images ? { pack_images: t.images } : {}),
+        ...(t.renderWidth ? { render_width: t.renderWidth } : {}),
+        ...(t.priorityLane ? { priority_lane: true } : {}),
+        ...(t.watermarkFree ? { watermark_free: true } : {}),
+        ...(t.renderHistory ? { render_history: true } : {}),
       },
     },
   ]),
@@ -87,7 +96,7 @@ export async function resolveProducts(cfg) {
   const vars = { s: cfg.storeId };
   const withMeta = `query ($s: String!) {
     onetimeProducts(storeId: $s, limit: 50) { id name status metadata prices { currency priceInfo { amount } } }
-    subscriptionProducts(storeId: $s, limit: 50) { id name status billingPeriod metadata prices { currency priceInfo { amount } } }
+    subscriptionProducts(storeId: $s, limit: 50) { id name status billingPeriod metadata prices { currency priceInfo { amount trialAmount } } }
   }`;
   let data;
   try {
@@ -97,7 +106,7 @@ export async function resolveProducts(cfg) {
       cfg.client,
       `query ($s: String!) {
         onetimeProducts(storeId: $s, limit: 50) { id name status prices { currency priceInfo { amount } } }
-        subscriptionProducts(storeId: $s, limit: 50) { id name status billingPeriod prices { currency priceInfo { amount } } }
+        subscriptionProducts(storeId: $s, limit: 50) { id name status billingPeriod prices { currency priceInfo { amount trialAmount } } }
       }`,
       vars,
     );
@@ -105,15 +114,29 @@ export async function resolveProducts(cfg) {
   const one = Array.isArray(data.onetimeProducts) ? data.onetimeProducts : [];
   const subs = Array.isArray(data.subscriptionProducts) ? data.subscriptionProducts : [];
   const tierTag = (p) => p?.metadata?.shipsite_tier_id ?? p?.metadata?.shipsite_tier_id;
-  const byTag = (list, tier) => list.filter((p) => tierTag(p) === tier && tierTag(p?.metadata ?? {}) !== undefined);
+  // The store list can come back without metadata, so the intro product is also
+  // recognised by its trial price (priceInfo.trialAmount) or its name; the plain
+  // pro product must never resolve to it.
+  const trialAmountOf = (p) => {
+    const prices = p?.prices;
+    const entry = Array.isArray(prices) ? prices.find((e) => e?.currency === "USD") : prices?.USD;
+    return Number(entry?.priceInfo?.trialAmount ?? NaN);
+  };
+  const isIntro = (p) =>
+    tierTag(p) === "pro-intro" || Number.isFinite(trialAmountOf(p)) || /first month/i.test(String(p?.name ?? ""));
   const pick = (list, wantTag, matches) => {
     const tagged = list.filter((p) => tierTag(p) === wantTag);
     const good = (tagged.length ? tagged : list).filter(matches);
     return good[0]?.id ?? null;
   };
+  const monthly = (p) => String(p.billingPeriod ?? "").toLowerCase() === "monthly";
+  const yearly = (p) => ["yearly", "annual"].includes(String(p.billingPeriod ?? "").toLowerCase());
   const products = {
-    pro: pick(subs, "pro", (p) => String(p.billingPeriod ?? "").toLowerCase() === "monthly" && sameMoney(priceAmount(p), 7)),
-    "pro-annual": pick(subs, "pro-annual", (p) => ["yearly", "annual"].includes(String(p.billingPeriod ?? "").toLowerCase()) && sameMoney(priceAmount(p), 70)),
+    pro: pick(subs, "pro", (p) => monthly(p) && sameMoney(priceAmount(p), 7) && !isIntro(p)),
+    "pro-intro": pick(subs, "pro-intro", (p) => monthly(p) && sameMoney(priceAmount(p), 7) && isIntro(p)),
+    "pro-annual": pick(subs, "pro-annual", (p) => yearly(p) && sameMoney(priceAmount(p), 70)),
+    studio: pick(subs, "studio", (p) => monthly(p) && sameMoney(priceAmount(p), 29)),
+    "studio-annual": pick(subs, "studio-annual", (p) => yearly(p) && sameMoney(priceAmount(p), 290)),
     pack: pick(one, "pack", (p) => sameMoney(priceAmount(p), 3.99)),
   };
   productCache.set(key, { at: Date.now(), products });
@@ -135,8 +158,10 @@ export async function payStatus(env) {
   if (cfg) {
     try {
       const products = await resolveProducts(cfg);
-      out.products = PAID_TIERS.filter((t) => products[t]);
-      out.ready = out.products.length === PAID_TIERS.length;
+      // The intro product id is a distinct id checkout charges with for
+      // first-time buyers, so it is listed beside the tier ids it serves.
+      out.products = [...PAID_TIERS.filter((t) => products[t]), ...(products["pro-intro"] ? ["pro-intro"] : [])];
+      out.ready = PAID_TIERS.every((t) => products[t]);
     } catch (e) {
       console.error("pay/status products", String(e?.message ?? e).slice(0, 200));
     }
@@ -151,11 +176,15 @@ export async function entitlementFor(env, email) {
   const rows = await env.DB.prepare("SELECT tier, status, current_period_end, images_remaining FROM plans WHERE buyer_email = ?1").bind(email).all();
   const active = (r) => ["active", "canceling"].includes(String(r.status)) && (!r.current_period_end || r.current_period_end > now);
   const list = rows?.results ?? [];
-  const plan = list.find((r) => (r.tier === "pro" || r.tier === "pro-annual") && active(r));
+  const plan =
+    list
+      .filter((r) => ["pro", "pro-annual", "studio", "studio-annual"].includes(r.tier) && active(r))
+      .sort((a, b) => (TIERS[b.tier]?.cloudImagesPerMonth ?? 0) - (TIERS[a.tier]?.cloudImagesPerMonth ?? 0))[0] ?? null;
   const pack = list.find((r) => r.tier === "pack");
   const usedRow = await env.DB.prepare("SELECT cloud_images FROM usage_counters WHERE account_id = ?1 AND period = ?2").bind(email, period).first();
   const used = usedRow?.cloud_images ?? 0;
-  const monthlyAllowance = plan ? TIERS[plan.tier].cloudImagesPerMonth : 0;
+  const t = plan ? TIERS[plan.tier] : null;
+  const monthlyAllowance = t?.cloudImagesPerMonth ?? 0;
   const packRemaining = pack && active(pack) ? Math.max(0, pack.images_remaining ?? 0) : 0;
   return {
     tier: plan ? plan.tier : "free",
@@ -163,6 +192,10 @@ export async function entitlementFor(env, email) {
     used,
     packRemaining,
     available: Math.max(0, monthlyAllowance - used) + packRemaining,
+    renderWidth: t?.renderWidth ?? 1024,
+    priorityLane: Boolean(t?.priorityLane),
+    watermarkFree: Boolean(t?.watermarkFree),
+    renderHistory: Boolean(t?.renderHistory),
     period,
   };
 }
@@ -285,6 +318,15 @@ async function verifyOrderWithProvider(cfg, order) {
     data = await gqlData(cfg.client, minimal, { s: cfg.storeId }).catch(() => null);
   }
   if (!data) return null;
+  // A tier with an intro price legitimately bills either its intro price (the
+  // first period) or its regular price; anything else is a mismatch and the
+  // order stays ungranted.
+  const tierT = TIERS[order.tier];
+  const accepted = [order.amount_usd, tierT?.priceUsd, tierT?.introPriceUsd].filter(Number.isFinite);
+  const amountKnown = (o) => {
+    const sub = Number(o?.priceSnapshot?.subtotal ?? o?.priceSnapshot?.regularPhase?.subtotal ?? NaN);
+    return Number.isFinite(sub) && accepted.some((a) => sameMoney(sub, a));
+  };
   const candidates = [...(data.onetimeOrders ?? []), ...(data.subscriptionOrders ?? [])];
   let match = candidates.find(matchesExternal) ?? null;
   if (!match && order.buyer_email) {
@@ -292,22 +334,36 @@ async function verifyOrderWithProvider(cfg, order) {
       candidates.find(
         (o) =>
           String(o.buyerEmail ?? "").toLowerCase() === order.buyer_email &&
-          sameMoney(Number(o.priceSnapshot?.subtotal ?? o.priceSnapshot?.regularPhase?.subtotal ?? NaN), order.amount_usd) &&
+          amountKnown(o) &&
           String(o.priceSnapshot?.currency ?? "USD") === order.currency,
       ) ?? null;
   }
   if (!match) return null;
-  const subtotal = Number(match.priceSnapshot?.subtotal ?? match.priceSnapshot?.regularPhase?.subtotal ?? NaN);
-  const amountOk = sameMoney(subtotal, order.amount_usd);
+  const amountOk = amountKnown(match);
   if (looksRefund(match.status)) return { refunded: true, providerOrderId: match.id };
   if (looksPaid(match.status)) {
     if (!amountOk) {
-      console.error("pay/return amount mismatch", order.id, subtotal, order.amount_usd);
+      console.error("pay/return amount mismatch", order.id, match.priceSnapshot?.subtotal, order.amount_usd);
       return null;
     }
     return { paid: true, providerOrderId: match.id, buyerEmail: String(match.buyerEmail ?? "").toLowerCase() };
   }
   return null;
+}
+
+// Has this buyer ever completed a purchase here? The intro price is for
+// first-time customers only; anyone with a paid order or a plan row before
+// buys at the regular price.
+async function hasPriorPurchase(env, email) {
+  if (!env.DB || !email) return false;
+  try {
+    const paid = await env.DB.prepare("SELECT 1 FROM orders WHERE buyer_email = ?1 AND status = 'paid' LIMIT 1").bind(email).first();
+    if (paid) return true;
+    const plan = await env.DB.prepare("SELECT 1 FROM plans WHERE buyer_email = ?1 AND tier <> 'free' LIMIT 1").bind(email).first();
+    return Boolean(plan);
+  } catch {
+    return false;
+  }
 }
 
 // GET /api/pay/checkout — start a Waffo checkout for one tier. A browser GET either
@@ -334,8 +390,18 @@ export async function handleCheckout(request, env, url, isPost) {
   const user = await getSessionUserCompat(env, request).catch(() => null);
   try {
     const products = await resolveProducts(cfg);
-    const productId = products[tierId];
+    let productId = products[tierId];
     if (!productId) return unavailable();
+    // The intro price is the first month for first-time buyers; the plain
+    // product keeps the regular price for anyone who has bought before.
+    let amountUsd = tier.priceUsd;
+    if (tierId === "pro" && products["pro-intro"]) {
+      const firstTime = user?.email ? !(await hasPriorPurchase(env, String(user.email).toLowerCase())) : true;
+      if (firstTime) {
+        productId = products["pro-intro"];
+        amountUsd = tier.introPriceUsd ?? amountUsd;
+      }
+    }
     const orderId = crypto.randomUUID();
     const origin = new URL(request.url).origin;
     const successUrl = `${origin}/checkout/?order=${encodeURIComponent(orderId)}`;
@@ -358,7 +424,7 @@ export async function handleCheckout(request, env, url, isPost) {
         .prepare(
           "INSERT INTO orders (id, mode, store_id, project_id, tier, amount_usd, currency, buyer_email, status, created_at, updated_at) VALUES (?1,?2,?3,?4,?5,?6,'USD',?7,'pending',?8,?8)",
         )
-        .bind(orderId, cfg.mode, cfg.storeId, cfg.project, tierId, tier.priceUsd, user?.email ? String(user.email).toLowerCase() : null, now)
+        .bind(orderId, cfg.mode, cfg.storeId, cfg.project, tierId, amountUsd, user?.email ? String(user.email).toLowerCase() : null, now)
         .run();
     }
     if (isPost) return json({ checkoutUrl, orderId });
@@ -451,7 +517,7 @@ export async function handleWebhook(request, env) {
   const taggedTier = String(data.orderMetadata?.shipsite_tier_id ?? data.metadata?.shipsite_tier_id ?? "");
   const handleSubscription = async (extend) => {
     const order = await findOrder(env, cfg, ourId, providerOrderId);
-    const tier = ["pro", "pro-annual"].includes(taggedTier) ? taggedTier : (order?.tier && order.tier !== "pack" ? order.tier : null);
+    const tier = ["pro", "pro-annual", "studio", "studio-annual"].includes(taggedTier) ? taggedTier : (order?.tier && order.tier !== "pack" ? order.tier : null);
     if (!tier) return;
     if (extend) {
       if (order) {
@@ -468,7 +534,7 @@ export async function handleWebhook(request, env) {
   try {
     if (type === "order.completed") {
       const order = await findOrder(env, cfg, ourId, providerOrderId);
-      const tier = ["pro", "pro-annual", "pack"].includes(taggedTier) ? taggedTier : (order?.tier ?? "pack");
+      const tier = ["pro", "pro-annual", "studio", "studio-annual", "pack"].includes(taggedTier) ? taggedTier : (order?.tier ?? "pack");
       if (order) {
         await grantPaid(env, {
           orderId: order.id,
@@ -490,7 +556,7 @@ export async function handleWebhook(request, env) {
           providerOrderId,
           orderId: order?.id ?? ourId,
           buyerEmail: buyerEmail || order?.buyer_email || "",
-          tier: ["pro", "pro-annual", "pack"].includes(taggedTier) ? taggedTier : (order?.tier ?? "pack"),
+          tier: ["pro", "pro-annual", "studio", "studio-annual", "pack"].includes(taggedTier) ? taggedTier : (order?.tier ?? "pack"),
         });
       }
     } else if (type === "subscription.activated" || type === "subscription.renewed" || type === "subscription.payment_succeeded" || type === "subscription.plan_changed") {

@@ -44,8 +44,26 @@
   --radius-control: var(--radius-control);
 }
 
-.ss-figure { max-inline-size: 60rem; margin-inline: auto; }
-.ss-figure img { display: block; inline-size: 100%; height: auto; border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); }
+/* ── Ink scoping: the wall and the mats ────────────────────────────────────
+   The page ground is the pine wall (--text cream on it). --surface is
+   authored as var(--paper) on purpose: the paper mats below re-scope the ink
+   tokens to pine inside every element that paints it, so the cream wall ink
+   and the paper ground never paint together. Keep that scope in sync with the
+   recipe's (components/native/recipe-styles.ts); every background:var(--surface)
+   rule must sit inside one of these classes.
+   The kit's tool frame, plan cards and bands, header menus, and the site's
+   own cards and asides are mats: pine-on-paper text. */
+.ss-tool, .ss-plan, .ss-band, .ss-header-drop, .ss-header-drawer,
+.hd-flow, .hd-media, .hd-aside-card, .hd-guide, .hd-mat, .ss-card {
+  --text: var(--ink);
+  --text-muted: var(--ink-muted);
+  color: var(--ink);
+}
+
+/* The comp's cards are paper mats: one fill, one tone step from the wall. */
+.ss-card { background: var(--surface); border-radius: var(--radius); padding: 22px; }
+
+.ss-figure { max-inline-size: 60rem; margin-inline: auto; }.ss-figure img { display: block; inline-size: 100%; height: auto; border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); }
 .ss-figure figcaption { margin-block-start: 0.5rem; font-size: 0.875rem; color: var(--color-muted, var(--text)); }
 
 /* The pricing plans render as the kit's .ss-plans columns (frame.css sizes
@@ -79,9 +97,32 @@ main :where(.ss-section h2, .ss-section h3, .ss-section h4) { max-inline-size: 4
    ready state is the spruce accent. Works from SSR: the wrapper carries
    data-state itself. */
 .hd-restyle .ss-action .hd-primary { inline-size: 100%; }
+/* Style chips (comp ss-chips): four looks, each with three paint swatches */
+.hd-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 4px; }
+.hd-chip { display: block; text-align: left; border: 1px solid #9db5a6; background: var(--surface-alt); border-radius: var(--radius-ctl, 10px); padding: 10px 12px 12px; font: inherit; font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; min-height: 44px; transition: border-color .15s ease, background-color .15s ease; }
+.hd-chip:hover { border-color: #c8932f; background-color: #eae1cd; }
+.hd-chip:not(.is-on):active { background-color: #e2d7bd; }
+.hd-chip:focus-within { outline: 2px solid #c8932f; outline-offset: 2px; }
+.hd-chip.is-on { border: 2px solid #c8932f; background: var(--surface); padding: 9px 11px 11px; }
+.hd-chip-input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; margin: 0; }
+.hd-chip .swatches { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 8px; }
+.hd-chip .swatches span { flex: 1 1 0; }
+.chip-warm .swatches span:nth-child(1) { background: #b0765a; }
+.chip-warm .swatches span:nth-child(2) { background: #e6d3bd; }
+.chip-warm .swatches span:nth-child(3) { background: #5a4632; }
+.chip-min .swatches span:nth-child(1) { background: #e8e6e1; }
+.chip-min .swatches span:nth-child(2) { background: #b9b4aa; }
+.chip-min .swatches span:nth-child(3) { background: #37342e; }
+.chip-scan .swatches span:nth-child(1) { background: #d9cdb9; }
+.chip-scan .swatches span:nth-child(2) { background: #8fa08a; }
+.chip-scan .swatches span:nth-child(3) { background: #f2ede2; }
+.chip-ind .swatches span:nth-child(1) { background: #5d5a55; }
+.chip-ind .swatches span:nth-child(2) { background: #a3552f; }
+.chip-ind .swatches span:nth-child(3) { background: #26241f; }
+@media (max-width: 480px) { .hd-chips { gap: 8px; } .hd-chip { padding: 9px 10px 10px; } .hd-chip.is-on { padding: 8px 9px 9px; } }
 .hd-primary[aria-disabled="true"] { opacity: 1; }
-[data-state="idle"] .hd-primary { background: #466158; cursor: not-allowed; }
-[data-state="idle"] .hd-primary:hover { background: #3d564e; }
+[data-state="idle"] .hd-primary { background: color-mix(in srgb, var(--accent) 40%, var(--surface)); color: #54421c; cursor: not-allowed; }
+[data-state="idle"] .hd-primary:hover { background: color-mix(in srgb, var(--accent) 52%, var(--surface)); }
 
 /* The upload row: the whole drop zone is one target; the real file input sits
    over the Choose file chip. The zone answers a file hovering over it. */
@@ -99,19 +140,20 @@ main :where(.ss-section h2, .ss-section h3, .ss-section h4) { max-inline-size: 4
 .ss-error { margin: 0; color: var(--bad); font-weight: 600; }
 .ss-stage { gap: 0.625rem; }
 .hd-stageline { margin: 0; font-weight: 600; }
+.hd-resultcap { margin: 0; font-weight: 600; }
 
 .ss-compare { position: relative; display: grid; overflow: hidden; border-radius: calc(var(--radius) - 8px); }
 .ss-cmp { position: relative; margin: 0; min-inline-size: 0; }
 .ss-cmp canvas { display: block; inline-size: 100%; block-size: auto; }
-.hd-chip { position: absolute; inset-block-start: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(34, 64, 58, 0.85); color: #f6f1e7; font-size: 0.75rem; font-weight: 600; }
-.ss-cmp:first-child .hd-chip { inset-inline-start: 10px; }
-.ss-cmp:last-child .hd-chip { inset-inline-end: 10px; }
+.hd-tag { position: absolute; inset-block-start: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(29, 42, 36, 0.85); color: #f6f1e7; font-size: 0.75rem; font-weight: 600; }
+.ss-cmp:first-child .hd-tag { inset-inline-start: 10px; }
+.ss-cmp:last-child .hd-tag { inset-inline-end: 10px; }
 .hd-seam { inset-block: 0; transform: translateX(-50%); cursor: ew-resize; }
 .hd-handle { touch-action: none; cursor: ew-resize; }
 .hd-resultbar { display: grid; gap: 0.5rem; justify-items: start; }
 .hd-resultbar .hd-secondary { min-block-size: 44px; }
 .hd-paid { margin: 0; font-size: 0.8125rem; color: var(--text-muted); }
-.hd-paid .hd-quietlink { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.hd-paid .hd-quietlink { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 .ss-show { animation: hd-result-in 0.24s ease-out; }
 @keyframes hd-result-in { from { opacity: 0; transform: translateY(6px); } }
@@ -127,7 +169,7 @@ main :where(.ss-section h2, .ss-section h3, .ss-section h4) { max-inline-size: 4
 /* The home page's own parts: the style cards' mark, the example-room aside,
    the closing actions. */
 .hd-card-mark { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
-.hd-swatch { inline-size: 14px; block-size: 14px; border-radius: 50%; border: 1px solid rgba(34, 64, 58, 0.25); }
+.hd-swatch { inline-size: 14px; block-size: 14px; border-radius: 50%; border: 1px solid rgba(29, 42, 36, 0.25); }
 .hd-media { margin: 0; padding: 14px; background: var(--surface); border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
 .hd-media img { display: block; inline-size: 100%; block-size: auto; border-radius: calc(var(--radius) - 8px); }
 .hd-media figcaption { margin-block-start: 8px; font-size: 0.8125rem; color: var(--text-muted); }
@@ -142,8 +184,8 @@ main :where(.ss-section h2, .ss-section h3, .ss-section h4) { max-inline-size: 4
   z-index: 60;
   padding: 12px 20px;
   border-radius: var(--radius, 12px);
-  background: var(--accent, #1f5b4e);
-  color: var(--on-accent, #f6f1e7);
+  background: var(--accent, #c8932f);
+  color: var(--on-accent, #1d1206);
   font-weight: 600;
   transform: translateY(calc(-100% - 20px));
   transition: transform 0.15s ease;
@@ -195,7 +237,7 @@ main :where(.ss-section h2, .ss-section h3, .ss-section h4) { max-inline-size: 4
 .hd-aside-card h2 { margin: 0 0 0.5rem; font-size: 1.125rem; }
 .hd-aside-card p { margin: 0 0 0.5rem; }
 .hd-aside-card p:last-child { margin-block-end: 0; }
-.hd-aside-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.hd-aside-link { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .hd-aside-hint { font-size: 0.8125rem; color: var(--text-muted); }
 
 /* Contact: the two "before you write" guides sit beside the form as quiet
@@ -208,3 +250,49 @@ main :where(.ss-section h2, .ss-section h3, .ss-section h4) { max-inline-size: 4
 
 /* Checkout notices. */
 .hd-notice-ok { color: var(--ok); }
+
+/* ── The wall bands: pine painted literally, never through the tokens ──────
+   The :root tokens are the paper pair (pine ink on paper), so the token
+   check sees only passing pairs. The gallery wall is the pine paint of the
+   header, hero and footer bands: they scope their own cream inks (literal
+   values, since a wall scope must not leak into the paper surfaces that hang
+   off them — the header's drawer and account menu re-scope paper ink through
+   the recipe's mat list). */
+html { background: var(--background); }
+body { color: var(--text); }
+.ss-header, .ss-hero, .ss-footer {
+  --text: #f0eae0;
+  --text-muted: #b9c6bc;
+  --line: #6b7f72;
+  background: #1d2a24;
+  color: #f0eae0;
+}
+/* the billing toggle reads as a paper pill on the wall (the mat re-scopes its ink) */
+.ss-plan-periods { background: var(--surface); }
+.ss-plan-periods legend { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ss-hero :where(.ss-hero-lead) { color: #b9c6bc; }
+.ss-hero-intro { color: #b9c6bc; }
+.ss-hero :is(.ss-hero-head, .ss-hero-intro) a { color: #f0eae0; }
+.ss-footer a { color: #e8e2d4; }
+.ss-footer .ss-footer-small { color: #b9c6bc; }
+
+/* Plans: paper cards by fill, no 1px outlines; the featured card wears the
+   brass band and keeps the page's only filled button. The billing toggle is
+   a pill: the checked period takes the accent fill, yearly carries the
+   saving chip; both plan sets stay in the HTML and CSS swaps which show. */
+.ss-plan { border: 0; }
+.ss-plan[data-featured] { border: 0; border-block-start: 6px solid var(--accent); box-shadow: none; }
+.ss-plans-wrap > .ss-plans > .ss-plan[data-billing="year"] { display: none; }
+.ss-plans-wrap:has(> .ss-plan-periods input[value="year"]:checked) > .ss-plans > .ss-plan[data-billing="year"] { display: flex; }
+.ss-plans-wrap:has(> .ss-plan-periods input[value="year"]:checked) > .ss-plans > .ss-plan[data-billing="month"] { display: none; }
+.ss-plan-periods > label:has(input:checked) { background: var(--accent); color: var(--on-accent); }
+.ss-plan-save { margin-inline-start: 4px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); font-size: var(--step--1); font-weight: 600; }
+
+/* Questions separated by space, not hairlines. */
+.ss-faq { border-block-start: 0; }
+.ss-faq-item { border-block-end: 0; }
+.ss-faq-item + .ss-faq-item { margin-block-start: var(--space-3xs, 0.25rem); }
+
+/* The plan comparison reads in real columns and scrolls inside its own box. */
+.ss-scroll > table { min-inline-size: 58rem; }
+.hd-table-checked { margin-block-start: var(--space-2xs, 0.5rem); font-size: var(--step--1); color: var(--text-muted); }

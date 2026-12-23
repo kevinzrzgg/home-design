@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy - Home Design",
-  "description": "How Home Design handles your data: the free result stays on your device, cloud images send your input to our server, payments run through Stripe.",
+  "description": "How Home Design handles your data: the free result stays on your device, cloud images send your input to our server, payments run through a hosted payment provider.",
   "h1": "Privacy Policy",
   "heroText": "",
   "ctas": [],
@@ -18,7 +18,7 @@
     {
       "id": "accounts-and-payments",
       "title": "Accounts and payments",
-      "body": "An account exists only after you buy a plan; buying is sign-in. Payments are processed by Stripe, which receives what it needs to take the payment. Card details never reach this site."
+      "body": "An account exists only after you buy a plan; buying is sign-in. Payments are processed by our payment provider, which receives what it needs to take the payment. Card details never reach this site."
     },
     {
       "id": "your-rights",
