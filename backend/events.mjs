@@ -9,6 +9,7 @@ const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 const SERVER_ONLY = new Set([
   "checkout_started", "checkout_completed", "purchase",
   "refund", "paid_task", "checkout_expired", "payment_failed",
+  "checkout_signin_required",
 ]);
 const MAX_EVENTS_PER_POST = 20;
 
@@ -60,9 +61,18 @@ export async function recordEvent(db, event) {
       "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
     ).bind(row.id, row.name, row.path, row.props, row.occurred_at, row.sid).run();
     return { status: 200, ok: true };
-  } catch {
+  } catch (e) {
+    console.error("recordEvent insert failed:", e?.message ?? e);
     return { status: 503, error: "store_unavailable" };
   }
+}
+
+// One server-written event with object props: how the Worker's own code reports
+// checkout_started, payment_failed, checkout_expired and friends, through the
+// same insert as every other event. Never throws; a failed store answers
+// { status: 503 } with no ok, so callers can retry without breaking the flow.
+export function recordServerEvent(db, name, props = {}, { id, path = "/api/pay" } = {}) {
+  return recordEvent(db, { name, path, props: propsJson(props), sid: "server", ...(id ? { id } : {}) });
 }
 
 // Burst guard per visitor: the QA visit header when present, else the event

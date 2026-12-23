@@ -7,6 +7,7 @@
 // never expire. Sales are live: every paid tier has a working checkout link.
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 import { getSessionUser } from "./auth.mjs";
+import { recordServerEvent } from "./events.mjs";
 
 export const TIERS = {
   free: { id: "free", name: "Free", priceUsd: 0, period: null, cloudImagesPerMonth: 0, checkout: false },
@@ -165,6 +166,20 @@ export async function payStatus(env) {
     } catch (e) {
       console.error("pay/status products", String(e?.message ?? e).slice(0, 200));
     }
+  }
+  // The recovery step's read: counts only, no per-order rows or buyer PII on
+  // the public status surface. Never fails the status answer.
+  try {
+    const recovery = await listAbandonedCheckouts(env);
+    out.recovery = {
+      expiry_hours: recovery.expiry_hours,
+      expired_unpaid: recovery.expired_unpaid,
+      with_consent: recovery.with_consent,
+      reminded: recovery.reminded,
+      not_contacted_unverifiable: recovery.not_contacted_unverifiable,
+    };
+  } catch (e) {
+    console.error("pay/status recovery", String(e?.message ?? e).slice(0, 200));
   }
   return out;
 }
@@ -378,7 +393,11 @@ export async function handleCheckout(request, env, url, isPost) {
     if (TIERS[tierId]) target.searchParams.set("plan", tierId);
     return isPost ? json({ error: "invalid_request" }, 400) : new Response(null, { status: 302, headers: { location: target.toString() } });
   }
-  const unavailable = () => {
+  const unavailable = async () => {
+    // Measured, never silent: every unreachable checkout (keys unbound, product
+    // unresolved, provider error, sales paused) is one payment_failed event.
+    // Awaited: an unawaited D1 write is dropped when the response returns.
+    await recordServerEvent(env.DB, "payment_failed", { tier: tierId, reason: "checkout_unavailable" });
     if (isPost) return json({ error: "sales_paused" }, 503);
     const target = new URL("/pricing/", url.origin);
     target.searchParams.set("checkout", "unavailable");
@@ -386,12 +405,12 @@ export async function handleCheckout(request, env, url, isPost) {
     return new Response(null, { status: 302, headers: { location: target.toString() } });
   };
   const cfg = payConfig(env);
-  if (!cfg) return unavailable();
+  if (!cfg) return await unavailable();
   const user = await getSessionUserCompat(env, request).catch(() => null);
   try {
     const products = await resolveProducts(cfg);
     let productId = products[tierId];
-    if (!productId) return unavailable();
+    if (!productId) return await unavailable();
     // The intro price is the first month for first-time buyers; the plain
     // product keeps the regular price for anyone who has bought before.
     let amountUsd = tier.priceUsd;
@@ -417,7 +436,7 @@ export async function handleCheckout(request, env, url, isPost) {
       ? await cfg.client.checkout.authenticated.create({ ...base, buyerIdentity: user.email })
       : await cfg.client.checkout.anonymous.create(base);
     const checkoutUrl = session?.checkoutUrl ?? session?.url ?? null;
-    if (!checkoutUrl) return unavailable();
+    if (!checkoutUrl) return await unavailable();
     const now = nowSec();
     if (env.DB) {
       await env.DB
@@ -427,6 +446,14 @@ export async function handleCheckout(request, env, url, isPost) {
         .bind(orderId, cfg.mode, cfg.storeId, cfg.project, tierId, amountUsd, user?.email ? String(user.email).toLowerCase() : null, now)
         .run();
     }
+    // The checkout session exists, so this is the one "checkout opened" fact:
+    // the order id joins it to the later completed / failed events.
+    await recordServerEvent(env.DB, "checkout_started", {
+      tier: tierId,
+      offer: url.searchParams.get("offer") ?? "",
+      amount_usd: amountUsd,
+      mode: cfg.mode,
+    });
     if (isPost) return json({ checkoutUrl, orderId });
     const cookie = `hd_order=${orderId}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`;
     return new Response(null, { status: 302, headers: { location: checkoutUrl, "set-cookie": cookie } });
@@ -580,7 +607,10 @@ export async function handlePortal(request, env, url) {
   const cfg = payConfig(env);
   if (!cfg) return back("unavailable");
   const user = await getSessionUserCompat(env, request).catch(() => null);
-  if (!user?.email) return back("signin");
+  if (!user?.email) {
+    await recordServerEvent(env.DB, "checkout_signin_required", { where: "portal" });
+    return back("signin");
+  }
   try {
     const link = await cfg.client.auth.createCustomerPortalLink({ storeId: cfg.storeId, buyerIdentity: user.email });
     const target = link?.url ?? link?.portalUrl ?? null;
@@ -589,5 +619,106 @@ export async function handlePortal(request, env, url) {
   } catch (e) {
     console.error("pay/portal", String(e?.message ?? e).slice(0, 300));
     return back("unavailable");
+  }
+}
+
+// ---- Abandoned-checkout recovery review -----------------------------------
+// Read-only by default: the review lists expired unpaid checkouts and counts
+// their consent state, and it never contacts anyone by itself. A reminder
+// exists only through sendRecoveryReminderOnce, at most once per order and
+// only when the buyer explicitly agreed (recovery_consent_at).
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const maskOrderId = (id) => `${String(id).slice(0, 8)}…`;
+const RECOVERY_EXPIRY_HOURS = 48;
+
+export async function listAbandonedCheckouts(env, opts = {}) {
+  const expiryHours = Number.isFinite(opts.expiryHours) && opts.expiryHours > 0 ? opts.expiryHours : RECOVERY_EXPIRY_HOURS;
+  const out = {
+    expiry_hours: expiryHours,
+    expired_unpaid: 0,
+    with_consent: 0,
+    reminded: 0,
+    not_contacted_unverifiable: 0,
+    orders: [],
+  };
+  if (!env.DB) return out;
+  const cutoff = nowSec() - expiryHours * 3600;
+  const cfg = payConfig(env);
+  const bind = [cutoff];
+  let sql =
+    "SELECT id, tier, amount_usd, mode, buyer_email, recovery_consent_at, expired_at, reminded_at, created_at FROM orders WHERE status = 'pending' AND created_at < ?1";
+  if (cfg) {
+    sql += " AND mode = ?2 AND store_id = ?3";
+    bind.push(cfg.mode, cfg.storeId);
+  }
+  sql += " ORDER BY created_at LIMIT 500";
+  const rows = (await env.DB.prepare(sql).bind(...bind).all())?.results ?? [];
+  for (const row of rows) {
+    // Exactly once per order: the event's deterministic id dedupes on the
+    // events table's primary key, and expired_at stops later passes from
+    // re-attempting. If the event insert fails, expired_at stays null and the
+    // next review retries it.
+    if (!row.expired_at) {
+      const recorded = await recordServerEvent(
+        env.DB,
+        "checkout_expired",
+        { tier: row.tier, mode: row.mode, order_id: maskOrderId(row.id) },
+        { id: `evt_exp_${row.id}` },
+      );
+      if (recorded?.ok) {
+        await env.DB.prepare("UPDATE orders SET expired_at = ?1, updated_at = ?1 WHERE id = ?2 AND expired_at IS NULL").bind(nowSec(), row.id).run();
+        row.expired_at = nowSec();
+      }
+    }
+    const emailOk = typeof row.buyer_email === "string" && EMAIL_RE.test(row.buyer_email);
+    const consent = Boolean(row.recovery_consent_at && row.recovery_consent_at > 0) && emailOk;
+    const reminded = Boolean(row.reminded_at && row.reminded_at > 0);
+    out.expired_unpaid += 1;
+    if (consent) out.with_consent += 1;
+    if (reminded) out.reminded += 1;
+    else if (!consent) out.not_contacted_unverifiable += 1;
+    out.orders.push({
+      order: maskOrderId(row.id),
+      tier: row.tier,
+      amount_usd: row.amount_usd,
+      mode: row.mode,
+      created_at: row.created_at,
+      buyer_email_present: Boolean(row.buyer_email),
+      recovery_consent: consent,
+      contacted: reminded ? "reminded once" : consent ? "consent verified, not yet reminded" : "not contacted — unverifiable",
+    });
+  }
+  return out;
+}
+
+// The only send path: at most one reminder per order, and only when the buyer
+// consented (recovery_consent_at set) and the buyer email verifies. `send`
+// receives the masked order id, tier and verified email — never raw PII beyond
+// that. The reminder flag is claimed atomically before send, so retries and
+// concurrent passes cannot send twice. Nothing calls this automatically.
+export async function sendRecoveryReminderOnce(env, orderId, send) {
+  if (!env.DB || !orderId || typeof send !== "function") return { sent: false, reason: "invalid_request" };
+  const row = await env.DB
+    .prepare("SELECT id, tier, mode, buyer_email, recovery_consent_at, reminded_at FROM orders WHERE id = ?1 AND status = 'pending'")
+    .bind(orderId)
+    .first();
+  if (!row) return { sent: false, reason: "not_pending" };
+  if (!(row.recovery_consent_at && row.recovery_consent_at > 0)) return { sent: false, reason: "no_consent" };
+  if (typeof row.buyer_email !== "string" || !EMAIL_RE.test(row.buyer_email)) return { sent: false, reason: "unverifiable" };
+  if (row.reminded_at && row.reminded_at > 0) return { sent: false, reason: "already_reminded" };
+  const claimed = await env.DB
+    .prepare("UPDATE orders SET reminded_at = ?1, updated_at = ?1 WHERE id = ?2 AND status = 'pending' AND reminded_at IS NULL")
+    .bind(nowSec(), orderId)
+    .run();
+  if (!claimed?.meta?.changes) return { sent: false, reason: "already_reminded" };
+  try {
+    await send({ order: maskOrderId(orderId), tier: row.tier, mode: row.mode, email: row.buyer_email });
+    return { sent: true };
+  } catch (e) {
+    // The send failed after the claim: leave reminded_at set (still max one
+    // attempt) and report the failure to the caller.
+    console.error("pay/recovery reminder", String(e?.message ?? e).slice(0, 200));
+    return { sent: false, reason: "send_failed" };
   }
 }
