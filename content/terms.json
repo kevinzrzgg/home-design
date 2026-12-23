@@ -1,6 +1,6 @@
 {
   "title": "Terms of Service - Home Design",
-  "description": "Terms for using Home Design: use the tool lawfully, you keep the rights to your photos, results are provided as they are, plans bill through Waffo.",
+  "description": "Terms for using Home Design: use the tool lawfully, you keep the rights to your photos, results are provided as they are, plans bill through Stripe.",
   "h1": "Terms of Service",
   "heroText": "",
   "ctas": [],
@@ -18,7 +18,7 @@
     {
       "id": "plans-and-billing",
       "title": "Plans and billing",
-      "body": "Paid plans are described on [the pricing page](/pricing/) and billed through Waffo. Subscriptions renew until cancelled: use the **Manage or cancel a subscription** link on the pricing page — or the same link in your account menu — to open the billing portal, where cancelling stops the next renewal. The free tier's limits are the ones the pricing page states. Refunds follow [the refund policy](/refund/); how we handle your data is in [the privacy policy](/privacy/)."
+      "body": "Paid plans are described on [the pricing page](/pricing/) and billed through Stripe. Subscriptions renew until cancelled, and the free tier's limits are the ones the pricing page states. Refunds and cancellations follow [the refund policy](/refund/); how we handle your data is in [the privacy policy](/privacy/)."
     },
     {
       "id": "the-service-as-it-is",

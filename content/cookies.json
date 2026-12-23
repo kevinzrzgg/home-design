@@ -1,25 +1,23 @@
 {
-  "title": "Cookie Policy — Home Design",
-  "description": "Cookie Policy for Home Design: data practices, commitments, and how to reach the operator.",
+  "title": "Cookie Policy - Home Design",
+  "description": "The cookies Home Design uses: what keeps you signed in, what measures basic use, and how to control them in your browser.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Home Design. Practices change only after this page is updated.",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "which-cookies",
+      "title": "Which cookies we use",
+      "body": "A sign-in cookie keeps your account recognised after you buy a plan. A basic measurement cookie counts page views so we know which pages are used; it holds no advertising identifiers. Free use of the tool sets no cookies at all."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Your browser can block or delete cookies in its settings; blocking the sign-in cookie means staying signed in will not work. Questions about this policy go through [the contact page](/contact/), and [the privacy policy](/privacy/) covers the data behind these cookies."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-22"
+    "@type": "WebPage"
   }
 }

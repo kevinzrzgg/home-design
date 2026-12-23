@@ -1,6 +1,6 @@
 {
   "title": "Checkout - Home Design",
-  "description": "Buy a Home Design plan through Waffo checkout: pick a plan on the pricing page, pay, and your cloud images unlock right away.",
+  "description": "Buy a Home Design plan through Stripe checkout: pick a plan on the pricing page, pay, and your cloud images unlock right away.",
   "h1": "Checkout",
   "heroText": "",
   "ctas": [],
@@ -8,27 +8,12 @@
     {
       "id": "how-checkout-works",
       "title": "How checkout works",
-      "body": "Buying takes about a minute, and the plan is live the moment you return.",
-      "steps": [
-        { "title": "Pick a plan", "body": "On [the pricing page](/pricing/), choose Pro — $7 a month or $70 a year — or the one-time credit pack at $3.99." },
-        { "title": "Pay on Waffo's page", "body": "Checkout runs on Waffo's hosted page, so your card details go to Waffo, never to this site." },
-        { "title": "Come back to the tool", "body": "Your account is created with the purchase — sign-in comes with buying — and the tool now renders in the cloud instead of on your device." }
-      ]
+      "body": "Checkout is handled by Stripe, so you pay on a Stripe-hosted page and card details never touch this site. Your account is created with the purchase: sign-in comes with buying, and there is no separate sign-up step."
     },
     {
       "id": "what-you-get",
       "title": "What you get",
-      "body": "",
-      "items": [
-        {
-          "title": "Pro — 40 cloud images a month",
-          "body": "Cloud renders run for you while your own device stays free, and the account area up top shows the plan and what is left this month. Cancel whenever; unused credits last to the end of the paid period."
-        },
-        {
-          "title": "Credit pack — 10 images that never expire",
-          "body": "Nothing to renew. The 10 cloud images sit on your account until you use them, on their own or stacked on top of a monthly allowance."
-        }
-      ]
+      "body": "The plan you buy unlocks its cloud images right away and shows its allowance in your account. Paid cloud images work alongside the free path that runs on your own device. Exact prices, allowances and the one-time credit pack are on the pricing page."
     },
     {
       "id": "problems-with-a-payment",

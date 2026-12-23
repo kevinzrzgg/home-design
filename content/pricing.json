@@ -10,7 +10,7 @@
       "primary": true,
       "action": "checkout",
       "product": "pro",
-      "provider": "waffo"
+      "provider": "stripe"
     },
     {
       "label": "Get Pro yearly",
@@ -18,7 +18,7 @@
       "primary": false,
       "action": "checkout",
       "product": "pro-annual",
-      "provider": "waffo"
+      "provider": "stripe"
     },
     {
       "label": "Buy credit pack",
@@ -26,7 +26,7 @@
       "primary": false,
       "action": "checkout",
       "product": "pack",
-      "provider": "waffo"
+      "provider": "stripe"
     }
   ],
   "sections": [
@@ -37,25 +37,24 @@
       "items": [
         {
           "title": "Free — $0",
-          "body": "The whole restyle on your own device, no sign-in: a photo in, a restyled before-and-after out, in seconds. Free use spends no credits and uploads nothing."
-        },
-        {
-          "title": "Credit pack — $3.99 once",
-          "body": "10 HD cloud images that never expire. Pay once, nothing to renew, and the images stay yours until you use them."
+          "body": "The whole tool on your own device, no sign-in. Free use spends no credits and runs slower, because your device does the rendering."
         },
         {
           "title": "Pro — $7 a month",
-          "body": "The full redesign: 40 HD cloud images a month, where the room's walls, furniture and decor are rebuilt in the style you picked. Renews monthly; cancel anytime."
+          "body": "40 cloud images a month from a stronger cloud model, instead of waiting on your device. Renews monthly; cancel anytime."
         },
         {
           "title": "Pro yearly — $70 a year",
-          "body": "The same 40 cloud images a month at $5.83 a month — save 17% against monthly billing. Billed $70 once a year."
+          "body": "The same 40 cloud images a month at $5.83 a month, save 17% against monthly billing. Billed $70 once a year."
+        },
+        {
+          "title": "Credit pack — $3.99 once",
+          "body": "10 cloud images that never expire. Pay once, nothing to renew, and the images stay yours until you use them."
         }
       ],
       "table": {
         "caption": "What separates the plans",
         "columns": [
-          "",
           "Free",
           "Pro monthly",
           "Pro yearly",
@@ -67,8 +66,7 @@
               "Price",
               "$0",
               "$7 a month",
-              "$70 a year ($5.83 a month)",
-              "$3.99 once"
+              "$70 a year ($5.83 a month)"
             ],
             "status": "working",
             "recordKey": "plan-price",
@@ -79,8 +77,7 @@
               "Cloud images",
               "0",
               "40 a month",
-              "40 a month",
-              "10 one-time"
+              "40 a month"
             ],
             "status": "working",
             "recordKey": "plan-quota",
@@ -90,7 +87,6 @@
             "cells": [
               "Where it runs",
               "your device",
-              "the cloud",
               "the cloud",
               "the cloud"
             ],
@@ -103,8 +99,7 @@
               "Credits expire",
               "never needed",
               "monthly reset",
-              "monthly reset",
-              "never"
+              "monthly reset"
             ],
             "status": "working",
             "recordKey": "plan-expiry",
@@ -115,8 +110,7 @@
               "Renewal",
               "none",
               "monthly",
-              "yearly",
-              "none"
+              "yearly"
             ],
             "status": "working",
             "recordKey": "plan-renewal",
@@ -130,15 +124,20 @@
       "id": "comparison",
       "title": "Which plan fits",
       "body": "A short guide to choosing, in one sentence each.",
-      "table": {
-        "caption": "Which plan fits",
-        "columns": ["If you are…", "Pick", "Why"],
-        "rows": [
-          { "cells": ["Redesigning once or twice", "Free tool, or the credit pack", "The free restyle is instant and uploads nothing; the pack adds the full HD redesign for a job or two."] },
-          { "cells": ["Redesigning every week", "Pro monthly", "Covers a room a day with room to spare."] },
-          { "cells": ["In it for a season", "Pro yearly", "The same allowance at 17% less, for a renovation project that runs months."] }
-        ]
-      }
+      "items": [
+        {
+          "title": "You redesign once or twice",
+          "body": "Stay on the free tool on your device, or buy the credit pack if waiting is the problem."
+        },
+        {
+          "title": "You redesign every week",
+          "body": "Pro monthly is the plan: 40 cloud images covers a room a day with room to spare."
+        },
+        {
+          "title": "You are in it for a season",
+          "body": "Pro yearly is the same allowance at 17% less, for a renovation project that runs months."
+        }
+      ]
     },
     {
       "id": "faq",
@@ -149,7 +148,7 @@
   "faq": [
     {
       "question": "How do I cancel a subscription?",
-      "answer": "Use the **Manage or cancel a subscription** link on this page (it is also in your account menu once you are signed in): it opens the billing portal, where cancelling stops the next renewal and the plan runs to the end of the period you paid for. Details are in the refund and cancellation policy."
+      "answer": "Cancel from your account settings, and the plan runs to the end of the period you paid for; it does not renew after that. Details are in the refund and cancellation policy."
     },
     {
       "question": "Can I get a refund?",
@@ -165,7 +164,7 @@
     },
     {
       "question": "Is the free tool limited?",
-      "answer": "It is not metered: no daily count, no sign-up, no watermark, and the free restyle takes seconds because it runs entirely on your device. What money buys is the deeper redesign: HD cloud renders that rebuild the room's walls, furniture and decor — 40 a month on Pro, or 10 with the one-time pack."
+      "answer": "It is not metered: no daily count, no sign-up, no watermark. Its only limit is speed, because the free result renders on your device; the plans buy cloud renders instead of waiting."
     }
   ],
   "schema": {
@@ -198,7 +197,7 @@
             "name": "How do I cancel a subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use the Manage or cancel a subscription link on the pricing page (also in your account menu): it opens the billing portal, where cancelling stops the next renewal and the plan runs to the end of the period you paid for."
+              "text": "Cancel from your account settings, and the plan runs to the end of the period you paid for; it does not renew after that."
             }
           },
           {

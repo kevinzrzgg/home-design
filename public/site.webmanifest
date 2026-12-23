@@ -4,8 +4,8 @@
   "description": "Upload a room photo, pick a style, and see your room redesigned right in your browser. Free, no sign-up; faster HD cloud renders on paid plans.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ded7c9",
-  "theme_color": "#ded7c9",
+  "background_color": "#1d2a24",
+  "theme_color": "#1d2a24",
   "icons": [
     {
       "src": "/favicon.svg",
