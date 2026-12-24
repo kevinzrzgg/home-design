@@ -215,7 +215,7 @@
     },
     {
       "question": "Is the free tool limited?",
-      "answer": "The free on-device style preview is not metered: no daily count, no sign-up, no watermark. Cloud renders are not generally available yet — the plans buy cloud renders from a stronger model once cloud renders launch."
+      "answer": "No. The only usage limits on this page are the cloud-render allowances in the plans above, and each begins when cloud renders launch."
     }
   ],
   "schema": {
@@ -304,7 +304,7 @@
             "name": "Is the free tool limited?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free on-device style preview is not metered: no daily count, no sign-up, no watermark. Cloud renders are not generally available yet."
+              "text": "No. The only usage limits on this page are the cloud-render allowances in the plans above, and each begins when cloud renders launch."
             }
           }
         ]

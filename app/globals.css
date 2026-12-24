@@ -121,8 +121,8 @@ main :where(.ss-section h2, .ss-section h3, .ss-section h4) { max-inline-size: 4
 .chip-ind .swatches span:nth-child(3) { background: #26241f; }
 @media (max-width: 480px) { .hd-chips { gap: 8px; } .hd-chip { padding: 9px 10px 10px; } .hd-chip.is-on { padding: 8px 9px 9px; } }
 .hd-primary[aria-disabled="true"] { opacity: 1; }
-[data-state="idle"] .hd-primary { background: color-mix(in srgb, var(--accent) 40%, var(--surface)); color: #54421c; cursor: not-allowed; }
-[data-state="idle"] .hd-primary:hover { background: color-mix(in srgb, var(--accent) 52%, var(--surface)); }
+[data-state="idle"] .hd-primary { background: var(--accent); color: var(--on-accent); cursor: not-allowed; }
+[data-state="idle"] .hd-primary:hover { background: var(--accent); }
 
 /* The upload row: the whole drop zone is one target; the real file input sits
    over the Choose file chip. The zone answers a file hovering over it. */
@@ -267,8 +267,10 @@ body { color: var(--text); }
   background: #1d2a24;
   color: #f0eae0;
 }
-/* the billing toggle reads as a paper pill on the wall (the mat re-scopes its ink) */
-.ss-plan-periods { background: var(--surface); }
+/* the billing toggle reads as a paper pill on the wall (the mat re-scopes its ink);
+   its corners follow the site's one control radius, like every other button */
+.ss-plan-periods { background: var(--surface); border-radius: var(--radius); }
+.ss-plan-periods > label { border-radius: var(--radius); }
 .ss-plan-periods legend { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ss-hero :where(.ss-hero-lead) { color: #b9c6bc; }
 .ss-hero-intro { color: #b9c6bc; }

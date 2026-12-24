@@ -151,7 +151,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
         }
         if (s.id === "faq") {
           return (
-            <Section key={s.id} id="billing-faq" title={s.title} lead={s.body}>
+            <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
               <Faq items={(content.faq ?? []).map((f): FaqEntry => ({ question: f.question, answer: <Rich text={f.answer} /> }))} />
             </Section>
           );
