@@ -5,13 +5,13 @@
   "heroText": "Upload a photo of your room, choose a style, and get a redesigned version of the same space beside the original. The free result is made on your own device: no sign-up, no account, and the photo never leaves it. Download the before-and-after without a watermark and use it however you like.",
   "ctas": [
     {
+      "href": "#tool",
       "label": "Redesign my room",
-      "href": "/",
       "primary": true
     },
     {
-      "label": "See what the cloud plan adds",
       "href": "/pricing/",
+      "label": "See what the cloud plan adds",
       "primary": false
     }
   ],
