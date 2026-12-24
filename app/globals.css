@@ -74,9 +74,9 @@
    pricing page's title alike, one clear scale above the 18px body copy. */
 .ss-hero h1 { font-size: var(--step-4); }
 
-/* One reading measure on every page: a section's prose holds 45-90 characters
+/* One reading measure on every page: a section's prose holds 45-75 characters
    a line and its headings keep one narrower width, whatever sits beside it. */
-main :where(.ss-section p, .ss-section li) { max-inline-size: 75ch; }
+main :where(.ss-section p, .ss-section li) { max-inline-size: 68ch; }
 main :where(.ss-section h2, .ss-section h3, .ss-section h4) { max-inline-size: 40ch; }
 .hd-droptext { max-inline-size: 60ch; margin-inline: auto; }
 
