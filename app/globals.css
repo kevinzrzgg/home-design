@@ -329,3 +329,22 @@ table:has(thead th:nth-child(4)) thead th { min-inline-size: 9.5rem; }
 /* Steps split around the drawing keep their numbering: the second list counts on. */
 ol.ss-points.hd-steps-continue { counter-reset: ss-point 2; }
 .hd-table-checked { margin-block-start: var(--space-2xs, 0.5rem); font-size: var(--step--1); color: var(--text-muted); }
+
+/* post-launch: balanced headline/lead breaks and a measure that fits the words */
+main :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+main :where(p, li) {
+  text-wrap: pretty;
+}
+main .ss-lead,
+main .lead {
+  text-wrap: balance;
+  max-inline-size: min(100%, var(--ss-lead, 880px));
+}
+
+/* post-launch: one section rhythm — the plain-page hero's stacked call-to-action column
+   added its own room above the next section; its actions sit on one row beside the lead,
+   so every pair of sections is spaced by the same 72px section padding alone */
+section.ss-page-hero > .ss-container { gap: var(--ss-related); }
+section.ss-page-hero .ss-flow { flex-direction: row; flex-wrap: wrap; }

@@ -77,7 +77,7 @@ export function Faqs({ faq }: { faq?: { question: string; answer: string }[] }) 
 export function SimplePage({ content, config, path }: { content: PageContent; config: SiteConfig; path?: string }) {
   return (
     <Chrome config={config} path={path}>
-      <Section level={1} id="top" title={content.h1} lead={content.heroText}>
+      <Section level={1} id="top" className="ss-page-hero" title={content.h1} lead={content.heroText}>
         {content.ctas.map((c, i) => <a key={i} className={c.primary ? "ss-primary" : "ss-secondary"} href={c.href}>{c.label}</a>)}
       </Section>
       <Sections sections={content.sections} />
