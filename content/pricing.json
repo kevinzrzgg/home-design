@@ -57,11 +57,11 @@
         },
         {
           "title": "Pro — $3.99 the first month, then $7 a month",
-          "body": "40 cloud renders a month from a stronger cloud model — available when cloud renders launch. The first month costs $3.99 for first-time customers, then $7 a month; cancel anytime."
+          "body": "40 cloud renders a month from a stronger cloud model — available when cloud renders launch. Cancel anytime."
         },
         {
           "title": "Pro yearly — $70 a year",
-          "body": "The same 40 cloud renders a month at $5.83 a month, save 17% against monthly billing, available when cloud renders launch. Billed $70 once a year."
+          "body": "The same monthly allowance at $5.83 a month, save 17% against monthly billing, available when cloud renders launch. Billed $70 once a year."
         },
         {
           "title": "Studio — $29 a month",
@@ -166,7 +166,7 @@
         },
         {
           "title": "You redesign every week",
-          "body": "Pro monthly is the plan: 40 cloud renders covers a room a day with room to spare, available when cloud renders launch."
+          "body": "Pro monthly is the plan: an allowance that covers a room a day with room to spare, available when cloud renders launch."
         },
         {
           "title": "You are redoing a whole home, or handing renders to your contractor",
@@ -186,8 +186,8 @@
   ],
   "faq": [
     {
-      "question": "How does the $3.99 first month work?",
-      "answer": "Your first Pro month costs $3.99 instead of $7; after the first month the plan renews at $7 a month, and you can cancel anytime. The offer is for first-time customers."
+      "question": "How does the first month's intro price work?",
+      "answer": "Your first Pro month is billed at the intro price shown on the Pro card; after the first month the plan renews at its regular monthly price, and you can cancel anytime. The offer is for first-time customers."
     },
     {
       "question": "When can I use my cloud renders?",
@@ -245,10 +245,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does the $3.99 first month work?",
+            "name": "How does the first month's intro price work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Your first Pro month costs $3.99 instead of $7; after the first month the plan renews at $7 a month, and you can cancel anytime. The offer is for first-time customers."
+              "text": "Your first Pro month is billed at the intro price shown on the Pro card; after the first month the plan renews at its regular monthly price, and you can cancel anytime. The offer is for first-time customers."
             }
           },
           {

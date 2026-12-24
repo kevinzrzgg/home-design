@@ -58,7 +58,21 @@
     {
       "id": "reporting-and-appeals",
       "title": "Reporting and appeals",
-      "body": "To report an upload, a result or an account you think breaches this policy, write through [the contact page](/contact/). Pick the case that fits, and include the image or a link to it, what is wrong with it, and where you saw it. We treat reports as confidential, and we do not disclose the identity of the person who reported. If your own upload was refused or your account was restricted and you believe that was a mistake, write through the same form and mark it as an appeal within 30 days: include the email on the account and why you think the decision was wrong. Someone who did not make the original decision reviews the appeal, and we reply by email with the outcome and the reason."
+      "body": "To report an upload, a result or an account you think breaches this policy, write through [the contact page](/contact/).",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "Pick the case that fits, and include the image or a link to it, what is wrong with it, and where you saw it."
+        },
+        {
+          "title": "Confidentiality",
+          "body": "We treat reports as confidential, and we do not disclose the identity of the person who reported."
+        },
+        {
+          "title": "Appeals",
+          "body": "If your own upload was refused or your account was restricted and you believe that was a mistake, write through the same form and mark it as an appeal within 30 days: include the email on the account and why you think the decision was wrong. Someone who did not make the original decision reviews the appeal, and we reply by email with the outcome and the reason."
+        }
+      ]
     },
     {
       "id": "enforcement",

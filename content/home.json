@@ -5,14 +5,9 @@
   "heroText": "Home Design is not generally available yet. When it opens, you upload a photo of your room, choose a style, and get a redesigned version of the same space beside the original — free to try on your own device, no sign-up. Join the waitlist and be first through the door at launch.",
   "ctas": [
     {
-      "href": "/contact/",
-      "label": "Join the waitlist",
+      "href": "#tool",
+      "label": "Choose a room photo",
       "primary": true
-    },
-    {
-      "href": "/pricing/",
-      "label": "See what the plans will add",
-      "primary": false
     }
   ],
   "sections": [
@@ -80,8 +75,8 @@
     },
     {
       "id": "start-now",
-      "title": "Be first to try it",
-      "body": "The room redesign is not generally available yet. Join the waitlist through the form on the [contact page](/contact/), and you will hear the day it opens."
+      "title": "Try it on your own room",
+      "body": "The full cloud redesign is not open yet, but the style preview in the tool above runs on your own photo right now — free, no sign-up."
     }
   ],
   "faq": [

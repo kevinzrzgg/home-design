@@ -22,6 +22,8 @@ type CardLook = {
   period: string;
   regular?: string;
   terms?: string;
+  /** The plan's price per cloud image, so the buyer can compare sizes directly. */
+  unit?: string;
   offer: string;
   featured?: boolean;
 };
@@ -34,14 +36,15 @@ const CARD_LOOK: Record<string, CardLook> = {
     amount: "$3.99",
     period: "the first month",
     regular: "$7",
-    terms: "then $7 a month",
+    terms: "first-time customers only",
+    unit: "$0.175 a cloud image",
     offer: "pro-intro",
     featured: true,
   },
-  "Pro yearly": { product: "pro-annual", billing: "year", amount: "$5.83", period: "a month", terms: "$70 a year, save 17%", offer: "pro-annual" },
-  Studio: { product: "studio", billing: "month", amount: "$29", period: "a month", offer: "studio" },
-  "Studio yearly": { product: "studio-annual", billing: "year", amount: "$24.17", period: "a month", terms: "$290 a year, save 17%", offer: "studio-annual" },
-  "Credit pack": { product: "pack", amount: "$3.99", period: "once", offer: "pack" },
+  "Pro yearly": { product: "pro-annual", billing: "year", amount: "$5.83", period: "a month", terms: "$70 a year, save 17%", unit: "$0.146 a cloud image", offer: "pro-annual" },
+  Studio: { product: "studio", billing: "month", amount: "$29", period: "a month", unit: "$0.193 a cloud image", offer: "studio" },
+  "Studio yearly": { product: "studio-annual", billing: "year", amount: "$24.17", period: "a month", terms: "$290 a year, save 17%", unit: "$0.161 a cloud image", offer: "studio-annual" },
+  "Credit pack": { product: "pack", amount: "$3.99", period: "once", unit: "$0.40 a cloud image", offer: "pack" },
 };
 
 /** The pricing page: the four kinds a buyer picks among (free, Pro, Studio,
@@ -74,6 +77,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
           {look.period ? <span className="ss-plan-period">{look.period}</span> : null}
         </p>
         {look.terms ? <p className="ss-plan-terms">{look.terms}</p> : null}
+        {look.unit ? <p className="ss-plan-unit">{look.unit}</p> : null}
         <p>
           <Rich text={item.body} />
         </p>
@@ -90,11 +94,6 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
             >
               {cta.label}
             </a>
-          </p>
-        ) : null}
-        {cta ? (
-          <p className="ss-plan-terms" data-shipsite-launch-note="">
-            {t.checkoutLaunchNote}
           </p>
         ) : null}
       </article>
@@ -128,6 +127,9 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
                   <div className="ss-plans">
                     {s.items.map((it) => card({ title: it.title, body: it.body }))}
                   </div>
+                  <p className="ss-plan-terms ss-launch-note" data-shipsite-launch-note="">
+                    {t.checkoutLaunchNote}
+                  </p>
                 </div>
               ) : null}
               {s.table ? (
