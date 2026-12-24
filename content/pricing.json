@@ -1,6 +1,7 @@
 {
   "title": "Home Design Pricing: Free Preview, Pro and Studio Plans, Credit Pack",
   "description": "Home Design pricing: the on-device style preview is free. Pro adds 40 cloud renders a month for $7 once cloud renders launch, or buy a 10-render credit pack once for $3.99.",
+  "dateModified": "2026-12-23",
   "h1": "Home Design pricing",
   "heroText": "Plans on this page add cloud renders — the same redesign done for you in the cloud instead of on your device — and every cloud benefit becomes available when cloud renders launch. The free on-device style preview already runs in your browser.",
   "ctas": [
@@ -61,7 +62,7 @@
         },
         {
           "title": "Pro yearly — $70 a year",
-          "body": "The same monthly allowance at $5.83 a month, save 17% against monthly billing, available when cloud renders launch. Billed $70 once a year."
+          "body": "The same monthly allowance as monthly Pro, billed once a year — available when cloud renders launch."
         },
         {
           "title": "Studio — $29 a month",
@@ -69,7 +70,7 @@
         },
         {
           "title": "Studio yearly — $290 a year",
-          "body": "Everything in Studio at $24.17 a month, save 17% against monthly billing, available when cloud renders launch. Billed $290 once a year."
+          "body": "Everything in Studio, billed once a year — available when cloud renders launch."
         },
         {
           "title": "Credit pack — $3.99 once",
@@ -87,19 +88,6 @@
           "Credit pack"
         ],
         "rows": [
-          {
-            "cells": [
-              "Price",
-              "$3.99 first month, then $7 a month",
-              "$70 a year ($5.83 a month)",
-              "$29 a month",
-              "$290 a year ($24.17 a month)",
-              "$3.99 once"
-            ],
-            "status": "working",
-            "recordKey": "plan-price",
-            "observedAt": "2026-12-23"
-          },
           {
             "cells": [
               "Cloud renders (at launch)",
@@ -170,7 +158,7 @@
         },
         {
           "title": "You are redoing a whole home, or handing renders to your contractor",
-          "body": "Studio is the plan: 150 renders a month at 1536px, on the priority lane, with watermark-free downloads for commercial use, available when cloud renders launch."
+          "body": "Studio is the plan: its higher allowance and commercial-use rights are built for that scale."
         },
         {
           "title": "You are in it for a season",

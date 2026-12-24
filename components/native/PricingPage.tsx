@@ -41,9 +41,9 @@ const CARD_LOOK: Record<string, CardLook> = {
     offer: "pro-intro",
     featured: true,
   },
-  "Pro yearly": { product: "pro-annual", billing: "year", amount: "$5.83", period: "a month", terms: "$70 a year, save 17%", unit: "$0.146 a cloud image", offer: "pro-annual" },
+  "Pro yearly": { product: "pro-annual", billing: "year", amount: "$5.83", period: "a month", terms: "$70 a year, save 17%", offer: "pro-annual" },
   Studio: { product: "studio", billing: "month", amount: "$29", period: "a month", unit: "$0.193 a cloud image", offer: "studio" },
-  "Studio yearly": { product: "studio-annual", billing: "year", amount: "$24.17", period: "a month", terms: "$290 a year, save 17%", unit: "$0.161 a cloud image", offer: "studio-annual" },
+  "Studio yearly": { product: "studio-annual", billing: "year", amount: "$24.17", period: "a month", terms: "$290 a year, save 17%", offer: "studio-annual" },
   "Credit pack": { product: "pack", amount: "$3.99", period: "once", unit: "$0.40 a cloud image", offer: "pack" },
 };
 
@@ -106,6 +106,18 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
       <Section level={1} id="top" className="ss-pricing-top" title={content.h1} lead={content.heroText}>
         <CheckoutErrorNotice t={t} />
       </Section>
+      {content.dateModified ? (
+        <div className="ss-container">
+          <p className="hd-updated">
+            Last updated{" "}
+            <time dateTime={content.dateModified}>
+              {new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(
+                new Date(`${content.dateModified}T00:00:00`),
+              )}
+            </time>
+          </p>
+        </div>
+      ) : null}
       {content.sections.map((s: PageSection) => {
         if (s.id === "plans") {
           return (
