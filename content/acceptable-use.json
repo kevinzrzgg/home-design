@@ -1,6 +1,6 @@
 {
   "title": "Acceptable Use - Home Design",
-  "description": "What you may and may not do with Home Design: lawful photos only, no uploads of rooms you have no right to share, no automated abuse of the tool.",
+  "description": "What you may and may not upload to Home Design: lawful photos only — no sexual content, violence, child-unsafe material, deepfakes or infringements — and how review, reporting, appeals and enforcement work.",
   "h1": "Acceptable Use Policy",
   "heroText": "",
   "ctas": [],
@@ -12,18 +12,82 @@
     },
     {
       "id": "what-you-may-not-upload",
-      "title": "What you may not upload",
-      "body": "Do not upload photos of identifiable people, private interiors you have no right to share, copyrighted renderings or photographs you did not make or license, or anything unlawful. We may refuse or remove results that break these rules."
+      "title": "Content we do not allow",
+      "body": "None of the categories below may be uploaded or generated with the tool — neither in the room photo you give it nor in the result you ask it to make. Uploading them, or trying to, is a breach of this policy. We may refuse, remove or block any upload or result in these categories, and we may report what the law requires us to report.",
+      "items": [
+        {
+          "title": "Sexual content",
+          "body": "Nudity, sexual acts or sexually suggestive material, in any part of an image."
+        },
+        {
+          "title": "Violence and gore",
+          "body": "Graphic violence, gore or bodily harm, or imagery that glorifies a violent act."
+        },
+        {
+          "title": "Child-unsafe content",
+          "body": "Anything that sexualizes, endangers or exploits a minor. Suspected child sexual abuse material is removed and reported to the relevant child-protection authorities."
+        },
+        {
+          "title": "Non-consensual private content",
+          "body": "Images of real people or private interiors shared without the consent of the people shown or the owner of the space."
+        },
+        {
+          "title": "Deepfakes and impersonation",
+          "body": "Photos of identifiable people used to fake a likeness, or content made to look like someone said or did something they did not."
+        },
+        {
+          "title": "Malicious or defamatory speech",
+          "body": "Content that harasses, threatens, defames or demeans a person or group, or is built to deceive or harm others."
+        },
+        {
+          "title": "Copyright and trademark infringement",
+          "body": "Photos, renderings or brand marks you did not make and do not have a licence to use."
+        }
+      ]
+    },
+    {
+      "id": "how-uploads-are-reviewed",
+      "title": "How uploads are reviewed",
+      "body": "Two layers review what reaches the redesign. First, an automated check runs on every upload before it is processed: file type and size checks, hash matching against lists of known abuse material, and classifiers that flag the prohibited categories above. Uploads that fail the automated check never reach the model. Second, a human reviews everything the automated layer flags and every report a visitor sends: a person looks at the image and the account behind it and decides whether this policy was breached. Machine review decides what a human sees; a human decides what happens to your account."
     },
     {
       "id": "how-you-may-not-use-the-service",
       "title": "How you may not use the service",
-      "body": "Do not automate the tool or scrape the site, do not resell access to the service, do not try to bypass plan limits or payment, and do not use the service to mislead: if you show a redesigned image where viewers would take it for a photograph of the real room, such as in a listing or an advertisement, say that it is a rendering."
+      "body": "Do not automate the tool or scrape the site, do not resell access to the service, do not try to bypass plan limits or billing, and do not use the service to mislead: if you show a redesigned image where viewers would take it for a photograph of the real room, such as in a listing or an advertisement, say that it is a rendering."
+    },
+    {
+      "id": "reporting-and-appeals",
+      "title": "Reporting and appeals",
+      "body": "To report an upload, a result or an account you think breaches this policy, write through [the contact page](/contact/). Pick the case that fits, and include the image or a link to it, what is wrong with it, and where you saw it. We treat reports as confidential, and we do not disclose the identity of the person who reported. If your own upload was refused or your account was restricted and you believe that was a mistake, write through the same form and mark it as an appeal within 30 days: include the email on the account and why you think the decision was wrong. Someone who did not make the original decision reviews the appeal, and we reply by email with the outcome and the reason."
     },
     {
       "id": "enforcement",
       "title": "Enforcement",
-      "body": "Accounts used in breach of this policy may be suspended and paid plans cancelled without refund for credits already spent. If you think a result or an account breaches this policy, report it through [the contact page](/contact/). The full legal terms are in [the terms of service](/terms/)."
+      "body": "Breaches are handled in steps, matched to how serious and how repeated they are. Serious breaches — child-unsafe content, credible threats, or anything else unlawful — skip the first two steps and the account is terminated straight away, and what the law requires us to report, we report. The legal frame around this — termination, liability and the terms themselves — is in [the terms of service](/terms/).",
+      "steps": [
+        {
+          "title": "Warning",
+          "body": "For a first, minor breach: we tell you which rule was broken, remove the content, and ask you to stop. The account stays open."
+        },
+        {
+          "title": "Suspension",
+          "body": "For a repeated or serious breach: the account is suspended — sign-in, uploads and any remaining credits stop working — for a stated period or until you reply to us. Suspended accounts can still appeal."
+        },
+        {
+          "title": "Termination",
+          "body": "For breaches that continue after a suspension, or severe ones at once: the account is closed and may not be reopened under a new email. We keep the records needed to meet our legal duties."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why was my upload refused?",
+      "answer": "The automated check flagged it, or a reviewer matched it to one of the categories above. The refusal names the category. If it named the wrong one, appeal through [the contact page](/contact/) within 30 days."
+    },
+    {
+      "question": "What happens to a refused upload?",
+      "answer": "It is not processed, and we keep only what we need to decide an appeal and to meet our legal duties. How long we keep uploads and account records is in [the privacy policy](/privacy/)."
     }
   ],
   "schema": {
