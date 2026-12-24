@@ -158,7 +158,7 @@
             "name": "Will my photo be uploaded to a server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not for a free result. The style preview is processed in your browser and the file never leaves your device. A cloud render sends your photo to the site's server for processing."
+              "text": "Not for a free result. The style preview is processed in your browser and the file never leaves your device. A paid cloud render, once cloud renders launch, will send your photo to the site's server for processing — cloud renders are not open yet."
             }
           },
           {

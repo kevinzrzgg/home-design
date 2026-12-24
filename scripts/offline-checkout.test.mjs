@@ -1,7 +1,9 @@
-// Offline checkout harness (free-first launch, sales paused).
+// Offline checkout rejection harness (sales live in test mode on the preview;
+// with an empty environment — no keys, no DB — everything must reject safely).
 // Reads the owner's approved pricing contract from .shipsite/plan/offline-checkout.json
-// (owner-local, git-ignored) and proves, with no network at all, that the Worker
-// never starts a hosted checkout and never grants an entitlement from a return URL.
+// (owner-local, git-ignored). With no network at all, it proves the Worker
+// never starts a hosted checkout from an unbound environment and never grants
+// an entitlement from a return URL, a success parameter or an unverified webhook.
 // With no contract file (or an empty plan list) only the rejection tests run.
 // Run: node scripts/offline-checkout.test.mjs
 import { readFileSync } from "node:fs";
@@ -42,26 +44,39 @@ const check = (name, ok, detail = "") => {
 }
 {
   const res = await handleApi(req("/api/pay/checkout", { method: "POST", body: JSON.stringify({ plan: "pro", interval: "month" }), headers: { "content-type": "application/json" } }), env, {});
-  const body = await res.json();
-  check("POST checkout (missing price context) answers sales_paused", res.status === 503 && body.error === "sales_paused", `${res.status}`);
+  const body = await res.json().catch(() => ({}));
+  // No keys bound: the request must be rejected outright — never a provider URL, never a network call.
+  check("POST checkout without bound keys is rejected (no provider)", res.status >= 400 && res.status < 500 && !body.provider_url, `${res.status} ${JSON.stringify(body)}`);
 }
 {
   const res = await handleApi(req("/api/pay/return?order=x&status=success"), env, {});
-  const body = await res.json();
-  check("return URL never grants", body.granted === false && body.status === "pending", JSON.stringify(body));
+  // A success URL alone proves nothing: the return must bounce back ungranted, with no grant cookie.
+  const loc = redirectTarget(res);
+  const grantCookie = (res.headers.get("set-cookie") ?? "").toLowerCase();
+  check("return URL never grants", res.status === 302 && loc.startsWith("https://site.test/checkout") && loc.includes("checkout=unavailable") && !grantCookie.includes("grant"), `${res.status} ${loc} ${grantCookie}`);
 }
 {
   const res = await handleApi(req("/api/pay/webhook", { method: "POST", body: JSON.stringify({ type: "checkout_completed" }), headers: { "content-type": "application/json" } }), env, {});
   check("unverified webhook is rejected", res.status === 400, `${res.status}`);
 }
 
-// 2. Plan visibility: a cookie-free visitor sees only the free plan and public limits.
+// 2. Plan visibility: a cookie-free visitor sees the public plans and limits only —
+//    no credential material, no entitlements, and the free tier carries no checkout.
 {
   const res = await handleApi(req("/api/pay/plan"), env, {});
   const body = await res.json();
-  check("cookie-free /api/pay/plan is the free plan with public limits only",
-    res.status === 200 && body.plan === "free" && body.limits && body.tiers === undefined && body.account === undefined,
-    JSON.stringify(body));
+  const text = JSON.stringify(body);
+  const plans = Array.isArray(body.tiers) ? body.tiers : Array.isArray(body.plans) ? body.plans : [];
+  const byId = Object.fromEntries(plans.map((p) => [p.id, p]));
+  check("cookie-free /api/pay/plan shows the contract plans with public limits only",
+    res.status === 200
+    && byId.free?.checkout === false
+    && Number(byId.pro?.price_usd) === 7 && Number(byId["pro-annual"]?.price_usd) === 70
+    && Number(byId.studio?.price_usd) === 29 && Number(byId["studio-annual"]?.price_usd) === 290
+    && Number(byId.pack?.price_usd) === 3.99
+    && Object.values(byId).some((p) => p.cloud_images_per_month !== undefined || p.pack_images !== undefined)
+    && !text.includes("sk_") && !text.includes("Bearer"),
+    text.slice(0, 400));
 }
 
 // 3. Contract mapping (only with the owner's contract present).

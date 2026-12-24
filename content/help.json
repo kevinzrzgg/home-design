@@ -1,0 +1,34 @@
+{
+  "title": "Help Center - Home Design",
+  "description": "Help for Home Design: what works today (the free local style preview), the status of the cloud AI room redesign (planned, not open yet), and how to contact us.",
+  "h1": "Help Center",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "current-status",
+      "title": "Current status",
+      "body": "The cloud AI room redesign (cloud rendering) is planned and is coming soon — it is not open to users yet. Nothing on this site delivers a cloud render today, and no plan unlocks cloud images at the moment. When cloud renders launch, this page, [the home page](/) and [the pricing page](/pricing/) will say so with the launch date."
+    },
+    {
+      "id": "what-works-today",
+      "title": "What works today",
+      "body": "One thing works today, and it is free: the local style preview. You upload a room photo on [the home page](/), pick a style, and your browser applies a style preview to the photo entirely on your device — the photo never leaves it, and no account is needed. This preview is a local style preview running in your browser, not the cloud AI redesign."
+    },
+    {
+      "id": "plans-and-prices",
+      "title": "Plans and prices",
+      "body": "Pro is $3.99 for the first month, then $7 a month ($70 a year). Studio is $29 a month ($290 a year). The credit pack is $3.99 once. You can buy a plan today, and its cloud images start only when cloud renders launch — no paid cloud render is delivered today. Full details are on [the pricing page](/pricing/)."
+    },
+    {
+      "id": "contact-us",
+      "title": "How to contact us",
+      "body": "For anything this page does not answer — a question about a plan, a deletion request, or a problem with the local style preview — use [the contact page](/contact/). Include the email you can be reached at and we will reply."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Help Center - Home Design"
+  }
+}

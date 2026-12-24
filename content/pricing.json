@@ -5,7 +5,7 @@
   "heroText": "Plans on this page add cloud renders — the same redesign done for you in the cloud instead of on your device — and every cloud benefit becomes available when cloud renders launch. The free on-device style preview already runs in your browser.",
   "ctas": [
     {
-      "label": "Get Pro",
+      "label": "Get Pro — launches soon",
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
@@ -13,7 +13,7 @@
       "provider": "waffo"
     },
     {
-      "label": "Get Pro yearly",
+      "label": "Get Pro yearly — launches soon",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
@@ -21,7 +21,7 @@
       "provider": "waffo"
     },
     {
-      "label": "Get Studio",
+      "label": "Get Studio — launches soon",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
@@ -29,7 +29,7 @@
       "provider": "waffo"
     },
     {
-      "label": "Get Studio yearly",
+      "label": "Get Studio yearly — launches soon",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
@@ -37,7 +37,7 @@
       "provider": "waffo"
     },
     {
-      "label": "Buy credit pack",
+      "label": "Buy credit pack — launches soon",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",

@@ -225,6 +225,35 @@
       "lastModified": "2026-12-24"
     },
     {
+      "path": "/help/",
+      "contentKey": "privacy",
+      "title": "Help Center - Home Design",
+      "description": "Help for Home Design: what works today (the free local style preview), the status of the cloud AI room redesign (planned, not open yet), and how to contact us.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Help",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "432b63745742f459906c30931e7808aa7f16ae59d17b4d8fe96f67622378fb86",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ce833e992430036263fca1a491a5b5599f04dc8f73e5d7509b48c4ca4d4710be",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23",
+      "h1": "Help Center"
+    },
+    {
       "path": "/checkout/",
       "contentKey": "checkout",
       "title": "Checkout - Home Design",
@@ -965,7 +994,7 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "The free result is rendered on the visitor's own device; the photo file is never uploaded. Only a paid cloud render sends the input to the site's server."
+      "privacyNote": "The free result is rendered on the visitor's own device; the photo file is never uploaded. Only a paid cloud render, once cloud renders launch, will send the input to the site's server — cloud renders are not open yet."
     }
   ],
   "runtimeRequirements": {
@@ -1026,7 +1055,7 @@
       "path": "/images/entities/plan-quota.svg",
       "subject": "Cloud images",
       "purpose": "",
-      "alt": "Cloud images",
+      "alt": "Cloud images — coming soon",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1164,6 +1193,10 @@
         {
           "label": "Refunds",
           "href": "/refund/"
+        },
+        {
+          "label": "Help",
+          "href": "/help/"
         }
       ]
     }

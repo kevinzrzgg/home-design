@@ -12,8 +12,8 @@ import { track } from "../../lib/shipsite-events";
 const HD_OFFER: PaywallOffer = {
   id: "hd-pack",
   tierId: "pack",
-  button: "Get the credit pack — $3.99",
-  terms: null,
+  button: "Get the credit pack — launches soon",
+  terms: "Paid cloud renders are not open yet — cloud images start only when cloud renders launch.",
   href: "/api/pay/checkout?plan=pack",
 };
 

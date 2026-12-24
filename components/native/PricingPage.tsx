@@ -92,6 +92,11 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
             </a>
           </p>
         ) : null}
+        {cta ? (
+          <p className="ss-plan-terms" data-shipsite-launch-note="">
+            {t.checkoutLaunchNote}
+          </p>
+        ) : null}
       </article>
     );
   };
