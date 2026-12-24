@@ -2,7 +2,6 @@ import { Chrome, DataTable, Rich } from "./PageKit";
 import { Cards, Faq, Section, type FaqEntry } from "../Layout";
 import CheckoutErrorNotice from "../CheckoutErrorNotice";
 import ManageSubscriptionLink from "./ManageSubscriptionLink";
-import PlanLaunchButton from "./PlanLaunchButton";
 import PayEvents from "./PayEvents";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageSection } from "../../lib/content";
@@ -51,12 +50,10 @@ const CARD_LOOK: Record<string, CardLook> = {
 
 /** The pricing page: the four kinds a buyer picks among (free, Pro, Studio,
  *  credit pack) as cards beside the billing toggle, the comparison table,
- *  and the billing FAQ. Each paid card's own button is a launch button:
- *  checkout is closed while the paid cloud renders are, so the button
- *  records the buy click and reveals an inline launch notice with the
- *  waitlist link instead of navigating into a failing checkout; the featured
- *  Pro card wears the brass band and keeps the page's only filled button;
- *  the free card carries none. */
+ *  and the billing FAQ. Each paid card's own button is a real checkout link
+ *  on the owner's hosted checkout (the plan is purchasable today); the
+ *  featured Pro card wears the brass band and keeps the page's only filled
+ *  button; the free card carries none. */
 export default function PricingPage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const ctas = content.ctas as CheckoutCta[];
@@ -87,15 +84,19 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
           <Rich text={item.body} />
         </p>
         {cta ? (
-          <PlanLaunchButton
-            label={cta.label}
-            product={look.product}
-            offer={look.offer}
-            primary={cta.primary}
-            notice={t.planLaunchNotice}
-            noticeLinkLabel={t.planLaunchLink}
-            noticeHref="/contact/"
-          />
+          <p className="ss-plan-action">
+            <a
+              href={`/api/pay/checkout?plan=${look.product}`}
+              data-shipsite-checkout=""
+              data-product={look.product}
+              data-shipsite-offer={look.offer}
+              data-shipsite-cta=""
+              data-shipsite-moment="page"
+              className={cta.primary ? "ss-primary" : "ss-secondary"}
+            >
+              {cta.label}
+            </a>
+          </p>
         ) : null}
       </article>
     );

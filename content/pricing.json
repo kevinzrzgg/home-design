@@ -1,45 +1,45 @@
 {
   "title": "Home Design Pricing: Free Preview, Pro and Studio Plans, Credit Pack",
-  "description": "Home Design pricing: the on-device style preview is free. Pro adds 40 cloud renders a month for $7 once cloud renders launch, plus a one-time 10-render credit pack at $3.99 — prices shown now, purchases open with the launch.",
+  "description": "Home Design pricing: the on-device style preview is free. Pro adds 40 cloud renders a month for $7 once cloud renders launch, plus a one-time 10-render credit pack at $3.99 — buy now through hosted checkout, cloud renders start at launch.",
   "dateModified": "2026-12-23",
   "h1": "Home Design pricing",
   "heroText": "Plans on this page add cloud renders — the same redesign done for you in the cloud instead of on your device — and every cloud benefit becomes available when cloud renders launch. The free on-device style preview already runs in your browser.",
   "ctas": [
     {
-      "label": "Get Pro — launches soon",
-      "href": "/pricing/",
+      "label": "Get Pro",
+      "href": "/api/pay/checkout?plan=pro",
       "primary": true,
       "action": "checkout",
       "product": "pro",
       "provider": "waffo"
     },
     {
-      "label": "Get Pro yearly — launches soon",
-      "href": "/pricing/",
+      "label": "Get Pro yearly",
+      "href": "/api/pay/checkout?plan=pro-annual",
       "primary": false,
       "action": "checkout",
       "product": "pro-annual",
       "provider": "waffo"
     },
     {
-      "label": "Get Studio — launches soon",
-      "href": "/pricing/",
+      "label": "Get Studio",
+      "href": "/api/pay/checkout?plan=studio",
       "primary": false,
       "action": "checkout",
       "product": "studio",
       "provider": "waffo"
     },
     {
-      "label": "Get Studio yearly — launches soon",
-      "href": "/pricing/",
+      "label": "Get Studio yearly",
+      "href": "/api/pay/checkout?plan=studio-annual",
       "primary": false,
       "action": "checkout",
       "product": "studio-annual",
       "provider": "waffo"
     },
     {
-      "label": "Buy credit pack — launches soon",
-      "href": "/pricing/",
+      "label": "Buy credit pack",
+      "href": "/api/pay/checkout?plan=pack",
       "primary": false,
       "action": "checkout",
       "product": "pack",
@@ -199,7 +199,7 @@
     },
     {
       "question": "How do I pay?",
-      "answer": "By card, through a hosted checkout once it opens with cloud renders launch. Buying a plan also creates your account, so sign-in comes with the purchase and no separate registration is needed."
+      "answer": "By card, through a hosted checkout on this page — buying a plan also creates your account, so sign-in comes with the purchase and no separate registration is needed. Your plan's cloud renders start when cloud renders launch."
     },
     {
       "question": "Is the free tool limited?",
@@ -284,7 +284,7 @@
             "name": "How do I pay?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "By card, through a hosted checkout once it opens with cloud renders launch. Buying a plan also creates your account."
+              "text": "By card, through a hosted checkout on this page. Buying a plan also creates your account, and your plan's cloud renders start when cloud renders launch."
             }
           },
           {
