@@ -1,6 +1,6 @@
 {
-  "title": "Home Design: Redesign Your Room From a Photo — Coming Soon",
-  "description": "Home Design is coming soon: upload a room photo, pick a style, and see your room redesigned right in your browser. Join the waitlist; free to try at launch, no sign-up.",
+  "title": "Home Design: Free Room Style Preview — Cloud AI Redesign Coming Soon",
+  "description": "Try a free room style preview on your own device right now — no sign-up, your photo never leaves it. The full cloud AI redesign is coming soon; join the waitlist to be first.",
   "brandName": "Home Design",
   "domain": "home-design.space",
   "language": "en",
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Home Design: Redesign Your Room From a Photo — Coming Soon",
-      "description": "Coming soon: redesign a room from a photo in your browser. Pick a style, see a before-and-after of your own space, and download it free at launch. Join the waitlist.",
+      "title": "Home Design: Free Room Style Preview — Cloud AI Redesign Coming Soon",
+      "description": "Try a free room style preview on your own device right now — no sign-up, your photo never leaves it. The full cloud AI redesign is coming soon; join the waitlist to be first.",
       "index": true,
       "canonical": "/",
       "navLabel": "Home",
