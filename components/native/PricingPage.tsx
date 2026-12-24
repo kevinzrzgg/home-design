@@ -41,9 +41,9 @@ const CARD_LOOK: Record<string, CardLook> = {
     offer: "pro-intro",
     featured: true,
   },
-  "Pro yearly": { product: "pro-annual", billing: "year", amount: "$5.83", period: "a month", terms: "$70 a year, save 17%", offer: "pro-annual" },
-  Studio: { product: "studio", billing: "month", amount: "$29", period: "a month", unit: "$0.193 a cloud image", offer: "studio" },
-  "Studio yearly": { product: "studio-annual", billing: "year", amount: "$24.17", period: "a month", terms: "$290 a year, save 17%", offer: "studio-annual" },
+  "Pro yearly": { product: "pro-annual", billing: "year", amount: "$5.83", period: "a month", terms: "$70 a year", offer: "pro-annual" },
+  Studio: { product: "studio", billing: "month", amount: "$29", period: "a month", offer: "studio" },
+  "Studio yearly": { product: "studio-annual", billing: "year", amount: "$24.17", period: "a month", terms: "$290 a year", offer: "studio-annual" },
   "Credit pack": { product: "pack", amount: "$3.99", period: "once", unit: "$0.40 a cloud image", offer: "pack" },
 };
 
