@@ -2,12 +2,14 @@ import { Chrome, DataTable, Rich } from "./PageKit";
 import { Cards, Faq, Section, type FaqEntry } from "../Layout";
 import CheckoutErrorNotice from "../CheckoutErrorNotice";
 import ManageSubscriptionLink from "./ManageSubscriptionLink";
+import PlanLaunchButton from "./PlanLaunchButton";
 import PayEvents from "./PayEvents";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageSection } from "../../lib/content";
 import type { NativeRouteProps } from "./registry";
 
 type CheckoutCta = { label: string; href: string; primary?: boolean; action?: string; product?: string };
+type LaunchCta = { label: string; primary?: boolean };
 
 /** How each approved plan card typesets. The title's price words split into
  *  the big figure, the period and the terms line; a yearly card leads with
@@ -49,16 +51,19 @@ const CARD_LOOK: Record<string, CardLook> = {
 
 /** The pricing page: the four kinds a buyer picks among (free, Pro, Studio,
  *  credit pack) as cards beside the billing toggle, the comparison table,
- *  and the billing FAQ. Each paid card's own button starts checkout for that
- *  plan and period; the featured Pro card wears the brass band and keeps the
- *  page's only filled button; the free card carries none. */
+ *  and the billing FAQ. Each paid card's own button is a launch button:
+ *  checkout is closed while the paid cloud renders are, so the button
+ *  records the buy click and reveals an inline launch notice with the
+ *  waitlist link instead of navigating into a failing checkout; the featured
+ *  Pro card wears the brass band and keeps the page's only filled button;
+ *  the free card carries none. */
 export default function PricingPage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const ctas = content.ctas as CheckoutCta[];
-  const ctaFor = new Map<string, { label: string; href: string; primary?: boolean }>();
+  const ctaFor = new Map<string, LaunchCta>();
   for (const c of ctas) {
     if (c.action === "checkout" && c.product) {
-      ctaFor.set(c.product, { label: c.label, href: `/api/pay/checkout?plan=${c.product}`, primary: c.primary });
+      ctaFor.set(c.product, { label: c.label, primary: c.primary });
     }
   }
 
@@ -82,19 +87,15 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
           <Rich text={item.body} />
         </p>
         {cta ? (
-          <p className="ss-plan-action">
-            <a
-              className={cta.primary ? "ss-primary" : "ss-secondary"}
-              href={cta.href}
-              data-shipsite-checkout=""
-              data-product={look.product}
-              data-shipsite-cta=""
-              data-shipsite-moment="page"
-              data-shipsite-offer={look.offer}
-            >
-              {cta.label}
-            </a>
-          </p>
+          <PlanLaunchButton
+            label={cta.label}
+            product={look.product}
+            offer={look.offer}
+            primary={cta.primary}
+            notice={t.planLaunchNotice}
+            noticeLinkLabel={t.planLaunchLink}
+            noticeHref="/contact/"
+          />
         ) : null}
       </article>
     );

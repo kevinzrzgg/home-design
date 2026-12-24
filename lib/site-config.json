@@ -226,18 +226,18 @@
     },
     {
       "path": "/help/",
-      "contentKey": "privacy",
+      "contentKey": "help",
       "title": "Help Center - Home Design",
       "description": "Help for Home Design: what works today (the free local style preview), the status of the cloud AI room redesign (planned, not open yet), and how to contact us.",
       "index": false,
-      "canonical": "/privacy/",
+      "canonical": "/help/",
       "navLabel": "Help",
       "role": "legal",
       "routeArchetype": "legal",
       "indexPolicy": "index",
       "publicExposure": true,
       "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "compositionIdOrTemplateFamily": "route:/help/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
       "designIrHash": "432b63745742f459906c30931e7808aa7f16ae59d17b4d8fe96f67622378fb86",
@@ -1170,10 +1170,6 @@
         {
           "label": "AI Room Design Guide",
           "href": "/ai-room-design/"
-        },
-        {
-          "label": "Checkout",
-          "href": "/checkout/"
         }
       ]
     },

@@ -15,6 +15,11 @@ const HD_OFFER: PaywallOffer = {
   button: "Get the credit pack — launches soon",
   terms: "Paid cloud renders are not open yet — cloud images start only when cloud renders launch.",
   href: "/api/pay/checkout?plan=pack",
+  // Checkout is closed while the paid cloud renders are: the button reveals
+  // this notice inline instead of navigating into a failing checkout.
+  notice: "The credit pack is not purchasable yet — it opens when cloud renders launch.",
+  noticeHref: "/contact/",
+  noticeLinkLabel: "Join the waitlist",
 };
 
 const STYLES = ["warm-modern", "minimalist", "scandinavian", "industrial"] as const;

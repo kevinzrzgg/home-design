@@ -1,6 +1,6 @@
 {
   "title": "Home Design Pricing: Free Preview, Pro and Studio Plans, Credit Pack",
-  "description": "Home Design pricing: the on-device style preview is free. Pro adds 40 cloud renders a month for $7 once cloud renders launch, or buy a 10-render credit pack once for $3.99.",
+  "description": "Home Design pricing: the on-device style preview is free. Pro adds 40 cloud renders a month for $7 once cloud renders launch, plus a one-time 10-render credit pack at $3.99 — prices shown now, purchases open with the launch.",
   "dateModified": "2026-12-23",
   "h1": "Home Design pricing",
   "heroText": "Plans on this page add cloud renders — the same redesign done for you in the cloud instead of on your device — and every cloud benefit becomes available when cloud renders launch. The free on-device style preview already runs in your browser.",
@@ -150,7 +150,7 @@
       "items": [
         {
           "title": "You redesign once or twice",
-          "body": "Stay on the free on-device preview, or buy the credit pack if waiting in the cloud is the problem once renders launch."
+          "body": "Stay on the free on-device preview; take the credit pack once renders launch, when waiting in the cloud is the problem."
         },
         {
           "title": "You redesign every week",
@@ -199,7 +199,7 @@
     },
     {
       "question": "How do I pay?",
-      "answer": "By card, through a hosted checkout. Buying a plan also creates your account, so sign-in comes with the purchase and no separate registration is needed."
+      "answer": "By card, through a hosted checkout once it opens with cloud renders launch. Buying a plan also creates your account, so sign-in comes with the purchase and no separate registration is needed."
     },
     {
       "question": "Is the free tool limited?",
@@ -284,7 +284,7 @@
             "name": "How do I pay?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "By card, through a hosted checkout. Buying a plan also creates your account."
+              "text": "By card, through a hosted checkout once it opens with cloud renders launch. Buying a plan also creates your account."
             }
           },
           {

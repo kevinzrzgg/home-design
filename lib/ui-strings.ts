@@ -34,7 +34,9 @@ const primary = {
   plansChecked: "Prices checked",
   checkoutUnavailable: "Checkout is temporarily unavailable. The free tool keeps working, and you can try again later.",
   checkoutPaid: "Payment received — your plan is on this account. Its cloud renders unlock when cloud renders launch.",
-  checkoutLaunchNote: "Paid cloud renders are not open yet — you can buy a plan today, and its cloud images start only when cloud renders launch.",
+  checkoutLaunchNote: "Paid cloud renders are not open yet — the paid plans become purchasable when cloud renders launch, and the free on-device preview runs today.",
+  planLaunchNotice: "This plan is not purchasable yet — it opens when cloud renders launch. Join the waitlist and we will email you the day checkout opens.",
+  planLaunchLink: "Join the waitlist",
   // Inner pages
   aboutAsideLabel: "Try the tool",
   aboutAsideTitle: "Try it on your room",

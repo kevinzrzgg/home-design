@@ -18,7 +18,7 @@
     {
       "id": "accounts-and-payments",
       "title": "Accounts and payments",
-      "body": "An account exists only after you buy a plan; buying is sign-in. Payments are processed by our payment provider, which receives what it needs to take the payment. Card details never reach this site."
+      "body": "An account exists only after you buy a plan, once checkout opens with cloud renders launch; buying is sign-in. When payments begin, they are processed by our payment provider, which receives what it needs to take the payment. Card details never reach this site."
     },
     {
       "id": "your-rights",

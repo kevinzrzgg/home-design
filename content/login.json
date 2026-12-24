@@ -2,7 +2,7 @@
   "title": "Sign In - Home Design",
   "description": "Sign in to Home Design to see your plan, whose cloud renders start only when cloud renders launch, and reopen the room redesigns you saved. The free tool needs no account.",
   "h1": "Sign In to Home Design",
-  "heroText": "The free local style preview works on your own device with no sign-in and no watermark. You can buy a plan today — its cloud images start only when cloud renders launch — but the free tool needs no account.",
+  "heroText": "The free local style preview works on your own device with no sign-in and no watermark. Plans become purchasable when cloud renders launch — the free tool needs no account.",
   "ctas": [
     {
       "label": "Use the free tool",
@@ -14,7 +14,7 @@
     {
       "id": "what-you-get",
       "title": "What your account holds",
-      "body": "An account is created when you buy a plan, and it is how the site knows which cloud renders are yours.",
+      "body": "An account is created when you buy a plan, once checkout opens with cloud renders launch, and it is how the site knows which cloud renders are yours.",
       "items": [
         {
           "title": "Your allowance",

@@ -1,6 +1,6 @@
 {
   "title": "Checkout - Home Design",
-  "description": "Buy a Home Design plan through a secure hosted checkout: pick a plan on the pricing page, pay, and your plan's cloud renders unlock when cloud renders launch.",
+  "description": "Checkout is not open yet: it opens when cloud renders launch, and plans become purchasable then — through a secure hosted checkout, with the plan's cloud renders unlocking at launch.",
   "h1": "Checkout",
   "heroText": "",
   "ctas": [],
@@ -8,7 +8,7 @@
     {
       "id": "how-checkout-works",
       "title": "How checkout works",
-      "body": "Checkout is handled by our payment provider, so you pay on a secure hosted page and card details never touch this site. Your account is created with the purchase: sign-in comes with buying, and there is no separate sign-up step."
+      "body": "When checkout opens, it will be handled by our payment provider, so you will pay on a secure hosted page and card details will never touch this site. Your account will be created with the purchase: sign-in will come with buying, and there is no separate sign-up step."
     },
     {
       "id": "what-you-get",

@@ -51,6 +51,11 @@ export type PaywallOffer = {
   terms: string | null;
   /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio". */
   href: string;
+  /** The inline notice revealed on click while checkout is closed; given, the button does not navigate. */
+  notice?: string;
+  /** The waitlist (contact) link inside that notice, with its words. */
+  noticeHref?: string;
+  noticeLinkLabel?: string;
 };
 
 export type PaywallExperiment = { id: string; variant: string };
@@ -172,8 +177,9 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
   return out;
 }
 
-function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
-  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-shipsite-checkout": "", "data-product": offer.tierId };
+function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks, checkout = false): Record<string, string> {
+  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-product": offer.tierId };
+  if (checkout) out["data-shipsite-checkout"] = "";
   if (/[?&]offer=/.test(offer.href)) out["data-offer"] = offer.id;
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
   return out;
@@ -218,9 +224,42 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  const [open, setOpen] = useState(false);
+  const noticeId = `paywall-launch-${useId()}`;
+  // While checkout is closed the offer carries a launch notice: the button
+  // stays (the buy click stays measurable) but reveals the notice inline
+  // instead of navigating into a failing checkout.
+  if (offer.notice?.trim()) {
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-expanded={open}
+          aria-controls={noticeId}
+          {...ctaMarks(moment, offer, marks)}
+          style={look.button}
+        >
+          {offer.button}
+        </button>
+        {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+        {open ? (
+          <p role="status" id={noticeId} style={look.terms}>
+            {offer.notice}
+            {offer.noticeHref && offer.noticeLinkLabel ? (
+              <>
+                {" "}
+                <a href={offer.noticeHref} style={look.link}>{offer.noticeLinkLabel}</a>
+              </>
+            ) : null}
+          </p>
+        ) : null}
+      </>
+    );
+  }
   return (
     <>
-      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks, true)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -301,6 +340,7 @@ export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, fr
   const mine = useMomentSlot("wait", marks.experiment, !!offer && !!title?.trim() && waitIsComparable(freeSeconds, paidSeconds));
   const titleId = useTitleId();
   const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState(false);
   if (hidden || !mine || !offer) return null;
   const free = freeSeconds as number;
   const paid = paidSeconds as number;
@@ -311,8 +351,27 @@ export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, fr
     return (
       <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
         <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <a href={offer.href} rel="nofollow" {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
+        {offer.notice?.trim() ? (
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-expanded={open}
+            aria-controls={`${titleId}-notice`}
+            {...ctaMarks("wait", offer, marks)}
+            style={look.link}
+          >
+            {offer.button}
+          </button>
+        ) : (
+          <a href={offer.href} rel="nofollow" {...ctaMarks("wait", offer, marks, true)} style={look.link}>{offer.button}</a>
+        )}
         {offer.terms ? <span>{offer.terms}</span> : null}
+        {open && offer.notice?.trim() ? (
+          <span role="status" id={`${titleId}-notice`}>
+            {offer.notice}
+            {offer.noticeHref && offer.noticeLinkLabel ? <>{" "}<a href={offer.noticeHref} style={look.link}>{offer.noticeLinkLabel}</a></> : null}
+          </span>
+        ) : null}
         {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
       </p>
     );
