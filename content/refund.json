@@ -13,7 +13,7 @@
     {
       "id": "refunds",
       "title": "Refunds",
-      "body": "If you were charged within the last 14 days and have not used the plan's paid cloud images, ask for a refund and we will return the full amount. Once paid images are used, the charge stands, because the cost of rendering them cannot be recovered. The one-time credit pack is refundable within 14 days only if no credit has been spent."
+      "body": "If you were charged within the last 14 days and have not used the plan's paid cloud renders — which unlock when cloud renders launch — ask for a refund and we will return the full amount. Once paid renders are used, the charge stands, because the cost of rendering them cannot be recovered. The one-time credit pack is refundable within 14 days only if no credit has been spent."
     },
     {
       "id": "how-to-reach-us",

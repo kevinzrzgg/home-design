@@ -1,6 +1,6 @@
 {
   "title": "About Home Design",
-  "description": "Home Design redesigns a room photo in the style you pick. Learn who runs it, how results are made, and what it does not do.",
+  "description": "Home Design, coming soon, will redesign a room photo in the style you pick. Learn who runs it, how results will be made, and what it does not do.",
   "h1": "About Home Design",
   "heroText": "",
   "ctas": [],
@@ -8,12 +8,12 @@
     {
       "id": "what-this-is",
       "title": "What this is",
-      "body": "Home Design is an ai room design tool: you upload one room photo, pick a style, and get a redesigned image of the same room beside the original. It is for homeowners and renters deciding how a space could look before they spend money on it."
+      "body": "Home Design is an ai room design tool: you upload one room photo, pick a style, and get a redesigned image of the same room beside the original. The redesign is not generally available yet — join the waitlist on [the contact page](/contact/) to hear the day it opens. It is for homeowners and renters deciding how a space could look before they spend money on it."
     },
     {
       "id": "how-a-result-is-made",
       "title": "How a result is made",
-      "body": "The free result runs on your own device, so your room photo is never uploaded. For cloud images, your input is sent to the site's server and a stronger cloud model renders the redesign; the before-and-after pair is yours to download without a watermark. You can pick from a range of interior design styles."
+      "body": "At launch the free preview runs on your own device, so your room photo is never uploaded. Cloud images, available when cloud renders launch, will send your input to the site's server and a stronger cloud model will render the redesign; the before-and-after pair will be yours to download without a watermark. You can pick from a range of interior design styles."
     },
     {
       "id": "what-it-does-not-do",
@@ -23,7 +23,7 @@
     {
       "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "Home Design is an independent site run by its owner. Questions, corrections and deletion requests go through [the contact page](/contact/). To try the tool itself, [redesign your own room](/) from the home page; cloud image plans and prices are on [the pricing page](/pricing/)."
+      "body": "Home Design is an independent site run by its owner. Questions, corrections and deletion requests go through [the contact page](/contact/). To try the on-device style preview that runs there today, open [the home page](/); cloud image plans and prices are on [the pricing page](/pricing/)."
     }
   ],
   "schema": {

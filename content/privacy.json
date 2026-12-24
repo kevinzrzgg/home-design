@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy - Home Design",
-  "description": "How Home Design handles your data: the free result stays on your device, cloud images send your input to our server, payments run through a hosted payment provider.",
+  "description": "How Home Design handles your data: the free style preview stays on your device, cloud renders send your input to our server once launched, payments run through a hosted payment provider.",
   "h1": "Privacy Policy",
   "heroText": "",
   "ctas": [],
@@ -8,12 +8,12 @@
     {
       "id": "the-short-version",
       "title": "The short version",
-      "body": "Free use runs on your own device and your room photo never leaves it. Each cloud image sends your input to this site's server so the redesign can be rendered. We do not sell data and we do not run advertising networks on this site."
+      "body": "Free use runs on your own device and your room photo never leaves it. Cloud renders, available when cloud renders launch, send your input to this site's server so the redesign can be rendered; they are not generally available yet. We do not sell data and we do not run advertising networks on this site."
     },
     {
       "id": "what-we-receive-and-keep",
       "title": "What we receive and keep",
-      "body": "A cloud image request sends the input you gave the tool to our server. We keep only what the service needs to deliver your result, to meter your plan's image allowance, and to keep an audit trail for payments. Ask us to delete your records through the contact page and we will remove them."
+      "body": "When cloud renders launch, a cloud render request will send the input you gave the tool to our server. We keep only what the service needs to deliver your result, to meter your plan's image allowance, and to keep an audit trail for payments. Ask us to delete your records through the contact page and we will remove them."
     },
     {
       "id": "accounts-and-payments",

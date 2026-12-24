@@ -1,52 +1,52 @@
 {
-  "title": "Home Design: Redesign Your Room From a Photo, Free",
-  "description": "Redesign a room from a photo in your browser. Pick a style, see a before-and-after of your own space, and download the result free, with no sign-up.",
+  "title": "Home Design: Redesign Your Room From a Photo — Coming Soon",
+  "description": "Home Design is coming soon: pick a style and see your room redesigned from a photo, with a watermark-free before-and-after. Join the waitlist to try it first.",
   "h1": "Home Design",
-  "heroText": "Upload a photo of your room, choose a style, and get a redesigned version of the same space beside the original. The free result is made on your own device: no sign-up, no account, and the photo never leaves it. Download the before-and-after without a watermark and use it however you like.",
+  "heroText": "Home Design is not generally available yet. When it opens, you upload a photo of your room, choose a style, and get a redesigned version of the same space beside the original — free to try on your own device, no sign-up. Join the waitlist and be first through the door at launch.",
   "ctas": [
     {
-      "href": "#tool",
-      "label": "Redesign my room",
+      "href": "/contact/",
+      "label": "Join the waitlist",
       "primary": true
     },
     {
       "href": "/pricing/",
-      "label": "See what the cloud plan adds",
+      "label": "See what the plans will add",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "tool-explanation",
-      "title": "How the room redesign works",
-      "body": "The tool does one job: it takes the room photo you already have and returns a redesigned image of that same room in the style you picked. You keep both versions, so the change is easy to judge. Here is what happens from the moment you pick a file.",
+      "title": "How the room redesign will work",
+      "body": "The finished tool does one job: it takes the room photo you already have and returns a redesigned image of that same room in the style you picked. You will keep both versions, so the change is easy to judge. The redesign is not generally available yet; here is what happens at launch.",
       "steps": [
         {
           "title": "Add your room photo",
-          "body": "Any clear photo of the space works: a living room, bedroom, kitchen or home office, shot from where you normally stand. The restyle is applied to your photo itself, so the room keeps its shape and perspective while the look moves toward the style you picked."
+          "body": "Any clear photo of the space will work: a living room, bedroom, kitchen or home office, shot from where you normally stand. The restyle is applied to your photo itself, so the room keeps its shape and perspective while the look moves toward the style you picked."
         },
         {
           "title": "Choose a style",
-          "body": "Pick the look you want the room redesign to move toward, from warm minimal to bold color palette choices. The style steers the new wall treatment, furniture and home decor in the result."
+          "body": "You will pick the look you want the room redesign to move toward, from warm minimal to bold color palette choices. The style steers the new wall treatment, furniture and home decor in the result."
         },
         {
           "title": "Wait for the result",
-          "body": "The restyle is rendered on your own device, not on a server. Most rooms come back in a few seconds, and a progress bar keeps you posted the whole time."
+          "body": "At launch the free preview is rendered on your own device, not on a server, so most rooms come back in a few seconds, and a progress bar keeps you posted the whole time. Cloud renders on the paid plans follow when cloud renders launch."
         },
         {
           "title": "Compare and download",
-          "body": "The finished result appears beside your original photo as a before-and-after pair. Download the redesigned image without a watermark, straight from the page, and no account is ever asked for."
+          "body": "The finished result appears beside your original photo as a before-and-after pair. You will be able to download the redesigned image without a watermark, straight from the page, and no account is ever asked for."
         }
       ]
     },
     {
       "id": "what-you-can-try",
-      "title": "What to try first",
-      "body": "Most visitors start with the room they are about to spend money on. The tool is built for exactly that moment: you want to see a look on your own walls before you buy paint, a sofa or a whole new layout. These uses are where it pays off quickest.",
+      "title": "What you will be able to do first",
+      "body": "Most visitors will start with the room they are about to spend money on. The tool is built for exactly that moment: you want to see a look on your own walls before you buy paint, a sofa or a whole new layout. These uses are where it will pay off quickest.",
       "items": [
         {
           "title": "Test a color palette",
-          "body": "Try a wall colour or a full palette on your own room instead of a sample pot on one wall. If the green you liked online looks heavy in your light, you will see it before the paint is bought."
+          "body": "Put a wall colour or a full palette on your own room instead of a sample pot on one wall. If the green you liked online looks heavy in your light, you will see it before the paint is bought."
         },
         {
           "title": "Compare furniture looks",
@@ -54,7 +54,7 @@
         },
         {
           "title": "Rehearse a renovation",
-          "body": "Before you commit to a renovation, render the finished look. Estate agents pay for the same job under the name virtual staging; here you run it yourself on photos of your own place."
+          "body": "Before you commit to a renovation, render the finished look. Estate agents pay for the same job under the name virtual staging; at launch you run it yourself on photos of your own place."
         },
         {
           "title": "Try styles room by room",
@@ -64,8 +64,8 @@
     },
     {
       "id": "free-and-private",
-      "title": "Free, and your photo stays yours",
-      "body": "The free tool runs entirely in your browser. Your photo is not uploaded anywhere to make the free result, and nothing about the job is tied to an account, because there is no account. That is the trade: free and private, because your device does the work. If you would rather have the result from a stronger cloud model, the paid plans on the [pricing page](/pricing/) sell exactly that.",
+      "title": "Free at launch, and your photo stays yours",
+      "body": "The free tier is planned to run entirely in your browser: your photo is not uploaded anywhere to make a free result, and nothing about the job is tied to an account, because there is no account. That is the trade: free and private, because your device does the work. If you would rather have the result from a stronger cloud model, the paid plans on the [pricing page](/pricing/) will sell exactly that once cloud renders launch.",
       "image": {
         "src": "/images/upload-example-room.png",
         "alt": "A person sitting on a couch looking at their phone in a living room",
@@ -76,38 +76,38 @@
     {
       "id": "who-it-is-for",
       "title": "Who Home Design is for",
-      "body": "Homeowners and renters in the middle of a decorating decision. You do not need design software, a floor plan or any training: if you can take a photo of your room, you can use the tool. It is not a drawing program and it does not produce construction documents; it answers one question, which is what this room could look like. If you want to know who runs the site and what it does and does not do, that is on the [about page](/about/)."
+      "body": "Homeowners and renters in the middle of a decorating decision. You do not need design software, a floor plan or any training: if you can take a photo of your room, you will be able to use the tool. It is not a drawing program and it does not produce construction documents; it answers one question, which is what this room could look like. If you want to know who runs the site and what it does and does not do, that is on the [about page](/about/)."
     },
     {
       "id": "start-now",
-      "title": "See your room redesigned",
-      "body": "Pick a photo, pick a style, and judge the result on your own walls before you spend a cent."
+      "title": "Be first to try it",
+      "body": "The room redesign is not generally available yet. Join the waitlist through the form on the [contact page](/contact/), and you will hear the day it opens."
     }
   ],
   "faq": [
     {
-      "question": "Is the room redesign really free?",
-      "answer": "Yes. The whole tool runs on your own device, so a free result costs you nothing and the site nothing. There is no sign-up, no daily count and no watermark on the download. The paid plans only add speed: results rendered in the cloud instead of on your device."
+      "question": "Is the room redesign available now?",
+      "answer": "Not yet in full. What runs on the page today is an on-device style preview: it shows the palette you picked on your own photo, free and without sign-up. The full AI redesign that rebuilds walls, furniture and decor is coming soon — join the waitlist to hear the day it opens."
     },
     {
-      "question": "Is the first render slow?",
-      "answer": "No. The free result is rendered on your device, and most rooms come back in a few seconds. A paid cloud render is a different job: a stronger cloud model, usually back in well under a minute."
+      "question": "Is the free tier really free?",
+      "answer": "Yes, and it is planned to stay that way. The free style preview runs on your own device, so a free result costs you nothing and the site nothing: no sign-up, no daily count, no watermark on the download. The paid plans only add cloud renders, once cloud renders launch."
     },
     {
-      "question": "Is my photo uploaded to a server?",
-      "answer": "Not for a free result. The image is processed in your browser and the file never leaves your device. A cloud render is different: making one sends your photo to the site's server for processing, which is why cloud images are part of the paid plans."
+      "question": "Will my photo be uploaded to a server?",
+      "answer": "Not for a free result. The style preview is processed in your browser and the file never leaves your device. A cloud render is different: making one sends your photo to the site's server for processing, which is why cloud images are part of the paid plans once cloud renders launch."
     },
     {
       "question": "Can I use the result commercially?",
-      "answer": "Yes. The redesigned image is yours to download without a watermark, so you can use it in a listing, a moodboard or a client presentation. You are responsible for having the right to photograph the room in the first place."
+      "answer": "That is the plan. When the redesign opens, the redesigned image will be yours to download without a watermark, so you can use it in a listing, a moodboard or a client presentation. You are responsible for having the right to photograph the room in the first place."
     },
     {
-      "question": "What photos work best?",
+      "question": "What photos will work best?",
       "answer": "A well-lit, straight-on photo of one room, taken from standing height, gives the cleanest result. Cluttered or very dark photos make it harder for the tool to keep the room's geometry, so the before-and-after may drift from your actual space."
     },
     {
-      "question": "Who can I contact about a wrong result?",
-      "answer": "Write through the form on the [contact page](/contact/). Include the photo you used, the style you picked and what you expected, and you will get a reply from the site's owner."
+      "question": "How do I join the waitlist?",
+      "answer": "Use the form on the [contact page](/contact/) and pick “Join the waitlist”. Leave the email you want the launch note sent to, and you will get one message when the room redesign opens — nothing else."
     }
   ],
   "schema": {
@@ -126,7 +126,7 @@
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web browser",
         "url": "https://home-design.space/",
-        "description": "Redesign a room from a photo in your browser and download a watermark-free before-and-after.",
+        "description": "Coming soon: redesign a room from a photo in your browser and download a watermark-free before-and-after.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -139,26 +139,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is the room redesign really free?",
+            "name": "Is the room redesign available now?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The whole tool runs on your own device, so a free result costs you nothing and the site nothing. There is no sign-up, no daily count and no watermark on the download."
+              "text": "Not yet in full. What runs on the page today is an on-device style preview. The full AI redesign is coming soon; join the waitlist to hear the day it opens."
             }
           },
           {
             "@type": "Question",
-            "name": "Is the first render slow?",
+            "name": "Is the free tier really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The free result is rendered on your device, and most rooms come back in a few seconds."
+              "text": "Yes, and it is planned to stay that way. The free style preview runs on your own device: no sign-up, no daily count, no watermark on the download."
             }
           },
           {
             "@type": "Question",
-            "name": "Is my photo uploaded to a server?",
+            "name": "Will my photo be uploaded to a server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not for a free result. The image is processed in your browser and the file never leaves your device. A cloud render sends your photo to the site's server for processing."
+              "text": "Not for a free result. The style preview is processed in your browser and the file never leaves your device. A cloud render sends your photo to the site's server for processing."
             }
           },
           {
@@ -166,12 +166,12 @@
             "name": "Can I use the result commercially?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The redesigned image is yours to download without a watermark, so you can use it in a listing, a moodboard or a client presentation."
+              "text": "That is the plan. When the redesign opens, the redesigned image will be yours to download without a watermark."
             }
           },
           {
             "@type": "Question",
-            "name": "What photos work best?",
+            "name": "What photos will work best?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "A well-lit, straight-on photo of one room, taken from standing height, gives the cleanest result."
@@ -179,10 +179,10 @@
           },
           {
             "@type": "Question",
-            "name": "Who can I contact about a wrong result?",
+            "name": "How do I join the waitlist?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Write through the form on the contact page, including the photo, the style and what you expected."
+              "text": "Use the form on the contact page and pick Join the waitlist. You will get one message when the room redesign opens."
             }
           }
         ]

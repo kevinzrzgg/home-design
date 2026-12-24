@@ -78,7 +78,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         <Section id={s.id} title={s.title}>
           <p><Rich text={s.body} /></p>
           <div className="ss-actions">
-            <a className="ss-primary hd-primary" href="#tool">{primary.label}</a>
+            <a className="ss-primary hd-primary" href={primary.href}>{primary.label}</a>
             {secondary ? (
               <a className="ss-secondary hd-secondary" href={secondary.href}>{secondary.label}</a>
             ) : null}

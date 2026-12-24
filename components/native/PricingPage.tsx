@@ -130,12 +130,14 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
                   <div className="ss-scroll">
                     <DataTable table={s.table} />
                   </div>
-                  <p className="hd-table-checked">
-                    {t.plansChecked}{" "}
-                    <time dateTime={(s.table as { lastCheckedAt?: string }).lastCheckedAt}>
-                      {(s.table as { lastCheckedAt?: string }).lastCheckedAt}
-                    </time>
-                  </p>
+                  {(s.table as { lastCheckedAt?: string }).lastCheckedAt ? (
+                    <p className="hd-table-checked">
+                      {t.plansChecked}{" "}
+                      <time dateTime={(s.table as { lastCheckedAt?: string }).lastCheckedAt}>
+                        {(s.table as { lastCheckedAt?: string }).lastCheckedAt}
+                      </time>
+                    </p>
+                  ) : null}
                 </>
               ) : null}
               <ManageSubscriptionLink />

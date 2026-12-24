@@ -1,0 +1,35 @@
+{
+  "title": "Acceptable Use - Home Design",
+  "description": "What you may and may not do with Home Design: lawful photos only, no uploads of rooms you have no right to share, no automated abuse of the tool.",
+  "h1": "Acceptable Use Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-you-may-use-it",
+      "title": "How you may use it",
+      "body": "Home Design makes a redesigned image from a room photo you supply. You may use it on photos of rooms you own, rent or are otherwise allowed to photograph, and on photos you have permission to use. The full redesign is not generally available yet; these rules apply to the on-device style preview that runs today and to the full tool when it launches."
+    },
+    {
+      "id": "what-you-may-not-upload",
+      "title": "What you may not upload",
+      "body": "Do not upload photos of identifiable people, private interiors you have no right to share, copyrighted renderings or photographs you did not make or license, or anything unlawful. We may refuse or remove results that break these rules."
+    },
+    {
+      "id": "how-you-may-not-use-the-service",
+      "title": "How you may not use the service",
+      "body": "Do not automate the tool or scrape the site, do not resell access to the service, do not try to bypass plan limits or payment, and do not use the service to mislead: if you show a redesigned image where viewers would take it for a photograph of the real room, such as in a listing or an advertisement, say that it is a rendering."
+    },
+    {
+      "id": "enforcement",
+      "title": "Enforcement",
+      "body": "Accounts used in breach of this policy may be suspended and paid plans cancelled without refund for credits already spent. If you think a result or an account breaches this policy, report it through [the contact page](/contact/). The full legal terms are in [the terms of service](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Acceptable Use Policy",
+    "dateModified": "2026-12-24"
+  }
+}

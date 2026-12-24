@@ -1,8 +1,8 @@
 {
-  "title": "Home Design Pricing: Free Tool, $7 Pro Plan, Credit Pack",
-  "description": "Home Design pricing: the whole tool is free on your device. Pro adds 40 cloud images a month for $7, or buy a 10-image credit pack once for $3.99.",
+  "title": "Home Design Pricing: Free Preview, Pro and Studio Plans, Credit Pack",
+  "description": "Home Design pricing: the on-device style preview is free. Pro adds 40 cloud renders a month for $7 once cloud renders launch, or buy a 10-render credit pack once for $3.99.",
   "h1": "Home Design pricing",
-  "heroText": "The tool is free on your own device, and the plans on this page only add cloud renders: the same redesign done for you in the cloud instead of on your device. Pick a plan if you repeat the job and would rather not wait.",
+  "heroText": "Plans on this page add cloud renders — the same redesign done for you in the cloud instead of on your device — and every cloud benefit becomes available when cloud renders launch. The free on-device style preview already runs in your browser.",
   "ctas": [
     {
       "label": "Get Pro",
@@ -49,31 +49,31 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pro and Studio, each sold monthly or yearly, plus a one-time pack for a job or two. The free tool stays free either way, with no sign-up and no daily count.",
+      "body": "Pro and Studio, each sold monthly or yearly, plus a one-time pack for a job or two. Cloud-render benefits are not generally available yet: they go live when cloud renders launch. The free on-device preview is not metered, with no sign-up and no daily count.",
       "items": [
         {
           "title": "Free — $0",
-          "body": "The whole tool on your own device, no sign-in. Free use spends no credits, and the result renders on your own device."
+          "body": "The free on-device style preview, no sign-in. Free use spends no credits, and the preview renders on your own device. The full AI redesign is not generally available yet."
         },
         {
           "title": "Pro — $3.99 the first month, then $7 a month",
-          "body": "40 cloud images a month from a stronger cloud model, instead of waiting on your device. The first month costs $3.99 for first-time customers, then $7 a month; cancel anytime."
+          "body": "40 cloud renders a month from a stronger cloud model — available when cloud renders launch. The first month costs $3.99 for first-time customers, then $7 a month; cancel anytime."
         },
         {
           "title": "Pro yearly — $70 a year",
-          "body": "The same 40 cloud images a month at $5.83 a month, save 17% against monthly billing. Billed $70 once a year."
+          "body": "The same 40 cloud renders a month at $5.83 a month, save 17% against monthly billing, available when cloud renders launch. Billed $70 once a year."
         },
         {
           "title": "Studio — $29 a month",
-          "body": "150 high-resolution cloud renders a month at 1536px, on the priority lane, with watermark-free downloads for commercial use and render history saved to your account."
+          "body": "150 high-resolution cloud renders a month at 1536px, on the priority lane, with watermark-free downloads for commercial use and render history saved to your account — available when cloud renders launch."
         },
         {
           "title": "Studio yearly — $290 a year",
-          "body": "Everything in Studio at $24.17 a month, save 17% against monthly billing. Billed $290 once a year."
+          "body": "Everything in Studio at $24.17 a month, save 17% against monthly billing, available when cloud renders launch. Billed $290 once a year."
         },
         {
           "title": "Credit pack — $3.99 once",
-          "body": "10 cloud images that never expire. Pay once, nothing to renew, and the images stay yours until you use them."
+          "body": "10 cloud renders that never expire, available when cloud renders launch. Pay once, nothing to renew, and the renders stay yours until you use them."
         }
       ],
       "table": {
@@ -102,7 +102,7 @@
           },
           {
             "cells": [
-              "Cloud images",
+              "Cloud renders (at launch)",
               "40 a month",
               "40 a month",
               "150 a month",
@@ -116,11 +116,11 @@
           {
             "cells": [
               "Where it runs",
-              "the cloud",
-              "the cloud",
-              "the cloud",
-              "the cloud",
-              "the cloud"
+              "cloud, at launch",
+              "cloud, at launch",
+              "cloud, at launch",
+              "cloud, at launch",
+              "cloud, at launch"
             ],
             "status": "working",
             "recordKey": "plan-runtime",
@@ -152,26 +152,25 @@
             "recordKey": "plan-renewal",
             "observedAt": "2026-12-23"
           }
-        ],
-        "lastCheckedAt": "2026-12-23"
+        ]
       }
     },
     {
       "id": "comparison",
       "title": "Which plan fits",
-      "body": "A short guide to choosing, in one sentence each.",
+      "body": "A short guide to choosing, in one sentence each. Cloud-render allowances all start when cloud renders launch.",
       "items": [
         {
           "title": "You redesign once or twice",
-          "body": "Stay on the free tool on your device, or buy the credit pack if waiting is the problem."
+          "body": "Stay on the free on-device preview, or buy the credit pack if waiting in the cloud is the problem once renders launch."
         },
         {
           "title": "You redesign every week",
-          "body": "Pro monthly is the plan: 40 cloud images covers a room a day with room to spare."
+          "body": "Pro monthly is the plan: 40 cloud renders covers a room a day with room to spare, available when cloud renders launch."
         },
         {
           "title": "You are redoing a whole home, or handing renders to your contractor",
-          "body": "Studio is the plan: 150 renders a month at 1536px, on the priority lane, with watermark-free downloads for commercial use."
+          "body": "Studio is the plan: 150 renders a month at 1536px, on the priority lane, with watermark-free downloads for commercial use, available when cloud renders launch."
         },
         {
           "title": "You are in it for a season",
@@ -191,8 +190,12 @@
       "answer": "Your first Pro month costs $3.99 instead of $7; after the first month the plan renews at $7 a month, and you can cancel anytime. The offer is for first-time customers."
     },
     {
+      "question": "When can I use my cloud renders?",
+      "answer": "Cloud renders are not generally available yet: the cloud service launches soon, and every plan's allowance starts the day it does. Plans bought now keep their price and allowance from launch; join the waitlist on the [contact page](/contact/) to hear it first."
+    },
+    {
       "question": "What does Studio add over Pro?",
-      "answer": "110 more cloud renders a month (150 against 40), higher-resolution 1536px renders, the priority lane so your renders start first, watermark-free downloads for commercial use, and render history saved to your account."
+      "answer": "110 more cloud renders a month (150 against 40), higher-resolution 1536px renders, the priority lane so your renders start first, watermark-free downloads for commercial use, and render history saved to your account — all available when cloud renders launch."
     },
     {
       "question": "How do I cancel a subscription?",
@@ -212,7 +215,7 @@
     },
     {
       "question": "Is the free tool limited?",
-      "answer": "It is not metered: no daily count, no sign-up, no watermark. The free result renders on your device; the plans buy cloud renders from a stronger model instead."
+      "answer": "The free on-device style preview is not metered: no daily count, no sign-up, no watermark. Cloud renders are not generally available yet — the plans buy cloud renders from a stronger model once cloud renders launch."
     }
   ],
   "schema": {
@@ -246,6 +249,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Your first Pro month costs $3.99 instead of $7; after the first month the plan renews at $7 a month, and you can cancel anytime. The offer is for first-time customers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When can I use my cloud renders?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cloud renders are not generally available yet. Every plan's allowance starts the day cloud renders launch; plans bought now keep their price and allowance from launch."
             }
           },
           {
@@ -293,7 +304,7 @@
             "name": "Is the free tool limited?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It is not metered: no daily count, no sign-up, no watermark. The free result renders on your device."
+              "text": "The free on-device style preview is not metered: no daily count, no sign-up, no watermark. Cloud renders are not generally available yet."
             }
           }
         ]

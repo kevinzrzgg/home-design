@@ -1,6 +1,6 @@
 {
-  "title": "Home Design: Redesign Your Room From a Photo, Free",
-  "description": "Upload a room photo, pick a style, and see your room redesigned right in your browser. Free, no sign-up; faster HD cloud renders on paid plans.",
+  "title": "Home Design: Redesign Your Room From a Photo — Coming Soon",
+  "description": "Home Design is coming soon: upload a room photo, pick a style, and see your room redesigned right in your browser. Join the waitlist; free to try at launch, no sign-up.",
   "brandName": "Home Design",
   "domain": "home-design.space",
   "language": "en",
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Home Design: Redesign Your Room From a Photo, Free",
-      "description": "Redesign a room from a photo in your browser. Pick a style, see a before-and-after of your own space, and download the result free, with no sign-up.",
+      "title": "Home Design: Redesign Your Room From a Photo — Coming Soon",
+      "description": "Coming soon: redesign a room from a photo in your browser. Pick a style, see a before-and-after of your own space, and download it free at launch. Join the waitlist.",
       "index": true,
       "canonical": "/",
       "navLabel": "Home",
@@ -47,8 +47,8 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Home Design Pricing: Free Tool, $7 Pro Plan, Credit Pack",
-      "description": "Home Design pricing: the whole tool is free on your device. Pro adds 40 cloud images a month for $7, or buy a 10-image credit pack once for $3.99.",
+      "title": "Home Design Pricing: Free Preview Today, $7 Pro Plan, Credit Pack",
+      "description": "Home Design pricing: the on-device style preview is free today. At launch, Pro adds 40 cloud images a month for $7, or buy a 10-image credit pack once for $3.99.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -77,7 +77,7 @@
       "path": "/about/",
       "contentKey": "about",
       "title": "About Home Design",
-      "description": "Home Design redesigns a room photo in the style you pick. Learn who runs it, how results are made, and what it does not do.",
+      "description": "Home Design, coming soon, will redesign a room photo in the style you pick. Learn who runs it, how results will be made, and what it does not do.",
       "index": false,
       "canonical": "/about/",
       "navLabel": "About",
@@ -133,7 +133,7 @@
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy - Home Design",
-      "description": "How Home Design handles your data: the free result stays on your device, cloud images send your input to our server, payments run through a hosted checkout.",
+      "description": "How Home Design handles your data: the free style preview stays on your device, cloud renders send your input to our server once launched, payments run through a hosted checkout.",
       "index": false,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -214,10 +214,21 @@
       "lastModified": "2026-12-23"
     },
     {
+      "path": "/acceptable-use/",
+      "contentKey": "acceptable-use",
+      "title": "Acceptable Use - Home Design",
+      "description": "What you may and may not do with Home Design: lawful photos only, no uploads of rooms you have no right to share, no automated abuse of the tool.",
+      "index": false,
+      "canonical": "/acceptable-use/",
+      "navLabel": "Acceptable Use",
+      "routeArchetype": "legal",
+      "lastModified": "2026-12-24"
+    },
+    {
       "path": "/checkout/",
       "contentKey": "checkout",
       "title": "Checkout - Home Design",
-      "description": "Buy a Home Design plan through hosted checkout: pick a plan on the pricing page, pay, and your cloud images unlock right away.",
+      "description": "Buy a Home Design plan through hosted checkout: pick a plan on the pricing page, pay, and your plan's cloud renders unlock when cloud renders launch.",
       "index": false,
       "canonical": "/checkout/",
       "navLabel": "Checkout",
@@ -1141,6 +1152,10 @@
         {
           "label": "Terms",
           "href": "/terms/"
+        },
+        {
+          "label": "Acceptable Use",
+          "href": "/acceptable-use/"
         },
         {
           "label": "Cookies",

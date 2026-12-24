@@ -23,7 +23,7 @@
     {
       "id": "privacy-and-deletion",
       "title": "Privacy and deletion",
-      "body": "Include the email you used and describe what you want deleted. If a cloud image request included your room photo, say so and we will remove it from our records."
+      "body": "Include the email you used and describe what you want deleted. If a cloud render request included your room photo, say so and we will remove it from our records."
     },
     {
       "id": "feature-ideas",
@@ -33,7 +33,7 @@
     {
       "id": "what-we-cannot-help-with",
       "title": "What we cannot help with",
-      "body": "We cannot redesign a room for you by email, and we do not give personal interior design advice. Both need the tool itself: run your room photo through [the tool](/). We also cannot take disputes about a payment platform's own decisions; those you raise with the platform."
+      "body": "We cannot redesign a room for you by email, and we do not give personal interior design advice. Both need the tool itself, which is not generally available yet: join the waitlist through the form above, and meanwhile try the on-device style preview on [the home page](/). We also cannot take disputes about a payment platform's own decisions; those you raise with the platform."
     }
   ],
   "schema": {
