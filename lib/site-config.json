@@ -308,6 +308,17 @@
       "copyContractRef": "copy:2b91725147df1804f61c1c400fc696a3648524b7e96b118f4b4d292988cd960a",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/ai-room-design/",
+      "contentKey": "ai-room-design",
+      "role": "guide",
+      "title": "AI Room Design: Preview a Redesigned Room Free",
+      "description": "See how AI room design works on your own room photo: preview a redesigned room free in your browser, no sign-up, in a step-by-step walkthrough.",
+      "index": true,
+      "navLabel": "AI Room Design Guide",
+      "lastModified": "2026-12-24",
+      "canonical": "/ai-room-design/"
     }
   ],
   "nav": [
@@ -318,6 +329,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "AI Room Design Guide",
+      "href": "/ai-room-design/"
     }
   ],
   "navGroups": [],
@@ -1151,6 +1166,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "AI Room Design Guide",
+          "href": "/ai-room-design/"
         },
         {
           "label": "Checkout",

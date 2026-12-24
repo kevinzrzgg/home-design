@@ -1,0 +1,91 @@
+{
+  "title": "AI Room Design: Preview a Redesigned Room Free",
+  "description": "See how AI room design works on your own room photo: preview a redesigned room free in your browser, no sign-up, in a step-by-step walkthrough.",
+  "h1": "AI Room Design: Preview Your Room's New Look, Free, On Your Own Device",
+  "heroText": "AI room design means this: you upload a room photo, an AI model returns the same room redesigned in a style you picked, and you judge the room redesign before spending money on furniture or renovation. This page walks you through doing exactly that with the free preview that runs right on this site.",
+  "ctas": [
+    {
+      "label": "Try the free preview",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Browse style names first",
+      "href": "/#tool"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What the preview actually does",
+      "body": "You give the tool a photograph of a room you know — yours — and a style you are considering. The model studies the photo: where the windows are, where the sofa sits, how the light falls. It then returns the same room, same layout, same walls, restyled in the look you chose. The point is not a pretty picture of somebody else's home. The point is answering, on your own walls, the question you would otherwise settle with a credit card: does this style work here? Inspiration boards show you a style in a stranger's room. This shows it in yours, before you buy a single chair or call a contractor."
+    },
+    {
+      "id": "on-device",
+      "title": "What \"on your own device\" means",
+      "body": "The free preview on this site runs in your browser, on your own machine. The photo you add never leaves your device: it is not uploaded to a server, it is not stored anywhere but your screen, and nobody sees it but you. There is no account to create and nothing to sign up for — you open the tool and use it. This is not a promise about a future version; it is how the tool on the homepage works today. The practical consequence is privacy you can verify: load the page, go offline after the model is ready, and the preview still works, because the work is happening on your hardware, not ours."
+    },
+    {
+      "id": "how-it-works",
+      "title": "Step by step, from photo to preview",
+      "body": "The whole run takes four steps, and the first one you do away from the computer.",
+      "items": [
+        {
+          "title": "1. Take a clear photo of the room from where you normally stand",
+          "body": "Stand where you actually see the room — the doorway you walk through, the spot on the couch. Shoot straight-on rather than at a steep angle, with the lights on or in good daylight, so the model can read the walls, floor and furniture clearly. Include enough of the room to show its shape. Don't stage it: the model redesigns what is there, and your real sofa is exactly what you want to see replaced."
+        },
+        {
+          "title": "2. Add the photo to the tool on the homepage",
+          "body": "Open the [homepage](/), add your photo, and it stays on your device from that moment on. Nothing is uploaded, so there is no upload wait and no file-size ceremony."
+        },
+        {
+          "title": "3. Pick the style you want the room to move toward",
+          "body": "Choose one style per run. If you are torn between two names — say you cannot decide whether what you like is Scandinavian or Japandi — the [style guide](/#tool) sorts out the vocabulary in a minute, and you can simply run the photo twice."
+        },
+        {
+          "title": "4. Wait while the model works, then judge the result",
+          "body": "The tool shows a progress bar and an estimated wait while it runs. When the preview appears, judge it like a designer's proposal, not like a photo: more on how to do that below."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: one rented living room",
+      "body": "Say your living room has beige walls, a dark brown sofa and a rug you never chose — the standard rental starting point — and you are considering a mid-century modern look before buying a new sofa. You photograph it from the doorway, add it to the tool, pick the style, and wait. What comes back should be the same room: same window in the same place, same doorway, same general furniture arrangement. What has changed is the surface — lighter wood tones, slimmer furniture legs, a different palette on the walls and textiles. Now check the output the way you'd check any quote before paying. First, structure: windows, doors and built-ins should be where your photo put them; if the model has moved a window, that run isn't a usable answer. Second, your decision: does the restyled room look like a room you would enjoy living in, and does the new palette work with the light your photo shows? Third, the shopping list: the preview is now your reference image for what to look for — the sofa shape, the wood finish, the wall color — and you can save it to compare against prices. If the result disappoints, that is a useful answer too, and it cost you nothing."
+    },
+    {
+      "id": "the-wait",
+      "title": "What the wait is really like",
+      "body": "The free preview earns its zero price with your patience. Because the model runs on your device rather than a rented server, the first run has real setup: it can download several gigabytes of model weights to your browser, and there is no guarantee that this part, or the generation itself, is fast — it depends on your machine and your connection. The tool is honest about it: you get a progress bar and an estimated wait, so you always know whether it is working or stuck. The download belongs to the first run; once the model is on your device, coming back later for another style on the same or a different photo skips that part. If you are on a laptop with a decent connection, start the first run, make a coffee, and read the rest of this page while it works."
+    },
+    {
+      "id": "what-to-try",
+      "title": "Four things worth trying first",
+      "body": "You are here because a decision is coming: furniture, paint, or a renovation. Aim each early run at that decision.",
+      "items": [
+        {
+          "title": "Test a color palette on your own walls",
+          "body": "Paint is the cheapest big change and the easiest to regret. Run your photo toward two or three different palettes and compare what the same room looks like in each. The [style guide](/#tool) names the palettes each look is known for, so you can ask for them precisely."
+        },
+        {
+          "title": "Compare furniture looks before you shop",
+          "body": "Run the same photo under two styles and look at what happens to the sofa in each. The style that keeps appealing to you across runs is the one worth shopping for — and the previews tell you the shapes and finishes to search for."
+        },
+        {
+          "title": "Rehearse a renovation before you quote it",
+          "body": "If a bigger change is on the table, use a run as low-stakes virtual staging: see the room as it could be before you commit money to drawings or a contractor. A preview that convinces you is a brief; one that doesn't saves you the project."
+        },
+        {
+          "title": "Try styles room by room",
+          "body": "A style that sings in a bedroom can fall flat in a kitchen. Run each room you plan to change — one photo, one style, one judgment at a time — instead of assuming a whole-home look."
+        }
+      ]
+    },
+    {
+      "id": "when-free-is-enough",
+      "title": "If the wait is the problem",
+      "body": "The free, on-device preview is the whole product until you decide it isn't. When it is — a renovation deadline, a long list of rooms, simply a day when patience runs out — the same redesign can run for you in the cloud instead of on your device, which is what the paid plans buy. What those plans cost and what each includes lives on the [pricing page](/pricing/), where it can be kept current; this page won't repeat it. And if you are weighing this tool against cloud tools you have seen advertised, the [verified comparison](/about/) lays out the differences with sources, so you can choose on facts rather than on whichever ad you saw last."
+    }
+  ],
+  "faq": []
+}
