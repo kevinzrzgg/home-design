@@ -67,6 +67,8 @@ export type PageSection = {
 
 export type PageContent = {
   title?: string;
+  /** The page's real last-updated date (YYYY-MM-DD); the home page shows it as a visible marker. */
+  dateModified?: string;
   description?: string;
   eyebrow?: string;
   h1: string;

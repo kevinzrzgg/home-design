@@ -1,6 +1,7 @@
 {
   "title": "Home Design: Free Room Style Preview — Cloud AI Redesign Coming Soon",
   "description": "Try a free room style preview on your own device right now — no sign-up, your photo never leaves it. The full cloud AI redesign is coming soon; join the waitlist to be first.",
+  "dateModified": "2026-12-24",
   "h1": "Home Design",
   "heroText": "Home Design is not generally available yet. When it opens, you upload a photo of your room, choose a style, and get a redesigned version of the same space beside the original — free to try on your own device, no sign-up. Join the waitlist and be first through the door at launch.",
   "ctas": [
@@ -71,7 +72,25 @@
     {
       "id": "who-it-is-for",
       "title": "Who Home Design is for",
-      "body": "Homeowners and renters in the middle of a decorating decision. You do not need design software, a floor plan or any training: if you can take a photo of your room, you will be able to use the tool. It is not a drawing program and it does not produce construction documents; it answers one question, which is what this room could look like. If you want to know who runs the site and what it does and does not do, that is on the [about page](/about/)."
+      "body": "Homeowners and renters in the middle of a decorating decision. You do not need design software, a floor plan or any training: if you can take a photo of your room, you will be able to use the tool. It is not a drawing program and it does not produce construction documents; it answers one question, which is what this room could look like. If you want to know who runs the site and what it does and does not do, that is on the [about page](/about/).",
+      "table": {
+        "caption": "What it answers, and what it does not",
+        "columns": ["It answers", "It does not do"],
+        "rows": [
+          {
+            "cells": [
+              "What this room could look like — from any clear photo, with no design software, floor plan or training",
+              "Drawing: it is not a drawing program"
+            ]
+          },
+          {
+            "cells": [
+              "One decorating decision: homeowners and renters choosing a look before they buy",
+              "Construction documents: it produces none"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "start-now",

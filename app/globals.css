@@ -297,4 +297,35 @@ body { color: var(--text); }
 
 /* The plan comparison reads in real columns and scrolls inside its own box. */
 .ss-scroll > table { min-inline-size: 58rem; }
+/* Column heads keep their words on one line: at 390px the six-plan comparison
+   otherwise squeezes "Studio monthly" into 112px and breaks it across two lines.
+   Only wide tables (four columns or more) take the minimum; the .ss-scroll box
+   scrolls the rest. */
+table:has(thead th:nth-child(4)) thead th { min-inline-size: 9.5rem; }
+
+/* Home: the real last-updated date the page's strategy commits to, one muted
+   line under the tool so it never competes with the first screen. */
+.hd-updated { margin: 0; font-size: var(--step--1, 0.8125rem); color: var(--text-muted, var(--muted)); }
+
+/* Home: the redesign promise drawn once, not photographed — the same schematic
+   room before and after a style; walls, floor and furniture move, shape and
+   perspective do not (a diagram in code, no stock filler). */
+.hd-before-after { max-inline-size: 42rem; }
+.hd-ba-rooms { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-s, 1rem); }
+.hd-ba-panel { display: grid; gap: 6px; }
+.hd-ba-label { font-size: var(--step--1, 0.8125rem); font-weight: 600; }
+.hd-room { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--radius-s, 8px); overflow: hidden; border: 1px solid var(--line, color-mix(in srgb, currentColor 15%, transparent)); }
+.hd-room-window { position: absolute; inset-block-start: 14%; inset-inline-start: 8%; inline-size: 30%; block-size: 36%; border: 1px solid rgb(0 0 0 / 15%); border-radius: 2px; }
+.hd-room-sofa { position: absolute; inset-block-end: 24%; inset-inline-end: 9%; inline-size: 44%; block-size: 24%; border-radius: 4px; }
+.hd-room-floor { position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 22%; }
+.hd-room-before { background: #e9e4da; }
+.hd-room-before .hd-room-window { background: #cfe0e6; }
+.hd-room-before .hd-room-sofa { background: #8f887a; }
+.hd-room-before .hd-room-floor { background: #b8ab93; }
+.hd-room-after { background: #c9c2b4; }
+.hd-room-after .hd-room-window { background: #d9e6ea; }
+.hd-room-after .hd-room-sofa { background: #b3743c; }
+.hd-room-after .hd-room-floor { background: #8a6a45; }
+/* Steps split around the drawing keep their numbering: the second list counts on. */
+ol.ss-points.hd-steps-continue { counter-reset: ss-point 2; }
 .hd-table-checked { margin-block-start: var(--space-2xs, 0.5rem); font-size: var(--step--1); color: var(--text-muted); }
