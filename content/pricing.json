@@ -146,7 +146,7 @@
     {
       "id": "comparison",
       "title": "Which plan fits",
-      "body": "A short guide to choosing, in one sentence each. Cloud-render allowances all start when cloud renders launch.",
+      "body": "A short guide to choosing, in one sentence each — match a plan to how often you redesign and what you do with the renders.",
       "items": [
         {
           "title": "You redesign once or twice",
@@ -169,7 +169,7 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "The short answers to what buyers ask most: cancelling, refunds and what happens to credits. The [refund and cancellation policy](/refund/) holds the full terms."
+      "body": "The short answers to what buyers ask most: cancelling, refunds and what happens to credits."
     }
   ],
   "faq": [
@@ -183,7 +183,7 @@
     },
     {
       "question": "What does Studio add over Pro?",
-      "answer": "110 more cloud renders a month (150 against 40), higher-resolution 1536px renders, the priority lane so your renders start first, watermark-free downloads for commercial use, and render history saved to your account — all available when cloud renders launch."
+      "answer": "Studio is the heavier tier, built for the month the renders leave your desk: the full list of what it adds sits on the Studio card above."
     },
     {
       "question": "How do I cancel a subscription?",
@@ -199,7 +199,7 @@
     },
     {
       "question": "How do I pay?",
-      "answer": "By card, through a hosted checkout on this page — buying a plan also creates your account, so sign-in comes with the purchase and no separate registration is needed. Your plan's cloud renders start when cloud renders launch."
+      "answer": "By card, through a hosted checkout on this page — buying a plan also creates your account, so sign-in comes with the purchase and no separate registration is needed. You confirm the amount on the hosted page before anything is charged."
     },
     {
       "question": "Is the free tool limited?",
@@ -252,7 +252,7 @@
             "name": "What does Studio add over Pro?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "110 more cloud renders a month (150 against 40), higher-resolution 1536px renders, the priority lane so your renders start first, watermark-free downloads for commercial use, and render history saved to your account."
+              "text": "Studio is the heavier tier, built for the month the renders leave your desk: the full list of what it adds sits on the Studio card above."
             }
           },
           {
@@ -284,7 +284,7 @@
             "name": "How do I pay?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "By card, through a hosted checkout on this page. Buying a plan also creates your account, and your plan's cloud renders start when cloud renders launch."
+              "text": "By card, through a hosted checkout on this page. Buying a plan also creates your account, and you confirm the amount on the hosted page before anything is charged."
             }
           },
           {
