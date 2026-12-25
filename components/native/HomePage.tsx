@@ -1,5 +1,5 @@
 import { Cards, HeroTool, Points, Section, type Point } from "../Layout";
-import { Chrome, DataTable, Faqs, Rich } from "./PageKit";
+import { Chrome, DataTable, Faqs, Rich, Updated } from "./PageKit";
 import RoomRestyle from "./RoomRestyle";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageSection } from "../../lib/content";
@@ -142,18 +142,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
       <HeroTool title={content.h1} intro={content.heroText}>
         <RoomRestyle t={t} />
       </HeroTool>
-      {content.dateModified ? (
-        <div className="ss-container">
-          <p className="hd-updated">
-            Last updated{" "}
-            <time dateTime={content.dateModified}>
-              {new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(
-                new Date(`${content.dateModified}T00:00:00`),
-              )}
-            </time>
-          </p>
-        </div>
-      ) : null}
+      <Updated date={content.dateModified} />
       {content.sections.filter((s) => s.id !== "start-now").map((s) => render(s))}
       <Faqs faq={content.faq} />
       {content.sections.filter((s) => s.id === "start-now").map((s) => render(s))}

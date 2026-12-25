@@ -1,4 +1,4 @@
-import { Chrome, DataTable, Rich } from "./PageKit";
+import { Chrome, DataTable, Rich, Updated } from "./PageKit";
 import { Cards, Faq, Section, type FaqEntry } from "../Layout";
 import CheckoutErrorNotice from "../CheckoutErrorNotice";
 import ManageSubscriptionLink from "./ManageSubscriptionLink";
@@ -108,18 +108,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
       <Section level={1} id="top" className="ss-pricing-top" title={content.h1} lead={content.heroText}>
         <CheckoutErrorNotice t={t} />
       </Section>
-      {content.dateModified ? (
-        <div className="ss-container">
-          <p className="hd-updated">
-            Last updated{" "}
-            <time dateTime={content.dateModified}>
-              {new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(
-                new Date(`${content.dateModified}T00:00:00`),
-              )}
-            </time>
-          </p>
-        </div>
-      ) : null}
+      <Updated date={content.dateModified} />
       {content.sections.map((s: PageSection) => {
         if (s.id === "plans") {
           return (
