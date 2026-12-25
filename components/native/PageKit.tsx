@@ -77,7 +77,8 @@ export function Faqs({ faq }: { faq?: { question: string; answer: string }[] }) 
 export function Updated({ date }: { date?: string }) {
   if (!date) return null;
   return (
-    <div className="ss-container">
+    <div className="ss-lines">
+      <div className="ss-container">
       <p className="hd-updated">
         Last updated{" "}
         <time dateTime={date}>
@@ -86,6 +87,7 @@ export function Updated({ date }: { date?: string }) {
           )}
         </time>
       </p>
+      </div>
     </div>
   );
 }

@@ -76,7 +76,8 @@
 
 /* One reading measure on every page: a section's prose holds 45-75 characters
    a line and its headings keep one narrower width, whatever sits beside it. */
-main :where(.ss-section p, .ss-section li) { max-inline-size: 68ch; }
+main :where(.ss-section p, .ss-section li) { max-inline-size: 60ch; }
+.ss-hero .ss-hero-intro > p { max-inline-size: 60ch; }
 main :where(.ss-section h2, .ss-section h3, .ss-section h4) { max-inline-size: 40ch; }
 .hd-droptext { max-inline-size: 60ch; margin-inline: auto; }
 
@@ -313,9 +314,9 @@ table:has(thead th:nth-child(4)) thead th { min-inline-size: 9.5rem; }
 .hd-before-after { max-inline-size: 42rem; }
 .hd-ba-rooms { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-s, 1rem); }
 .hd-ba-panel { display: grid; gap: 6px; }
-.hd-ba-label { font-size: var(--step--1, 0.8125rem); font-weight: 600; }
+.hd-ba-label { position: absolute; inset-inline: 0; inset-block-end: 0; padding: 3px 8px; font-size: var(--step--1, 0.8125rem); font-weight: 600; color: #45402f; background: rgb(255 255 255 / 78%); text-align: center; }
 .hd-room { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--radius-s, 8px); overflow: hidden; border: 1px solid var(--line, color-mix(in srgb, currentColor 15%, transparent)); }
-.hd-room-window { position: absolute; inset-block-start: 14%; inset-inline-start: 8%; inline-size: 30%; block-size: 36%; border: 1px solid rgb(0 0 0 / 15%); border-radius: 2px; }
+.hd-room-window { position: absolute; inset-block-start: 22%; inset-inline-start: 8%; inline-size: 30%; block-size: 36%; border: 1px solid rgb(0 0 0 / 15%); border-radius: 2px; }
 .hd-room-sofa { position: absolute; inset-block-end: 24%; inset-inline-end: 9%; inline-size: 44%; block-size: 24%; border-radius: 4px; }
 .hd-room-floor { position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 22%; }
 .hd-room-before { background: #e9e4da; }

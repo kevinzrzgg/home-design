@@ -50,19 +50,19 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
               <figure className="hd-media hd-before-after">
                 <div className="hd-ba-rooms">
                   <span className="hd-ba-panel">
-                    <span className="hd-ba-label">Your photo</span>
-                    <span className="hd-room hd-room-before" aria-hidden="true">
-                      <span className="hd-room-window" />
-                      <span className="hd-room-sofa" />
-                      <span className="hd-room-floor" />
+                    <span className="hd-room hd-room-before">
+                      <span className="hd-room-window" aria-hidden="true" />
+                      <span className="hd-room-sofa" aria-hidden="true" />
+                      <span className="hd-room-floor" aria-hidden="true" />
+                      <span className="hd-ba-label">Your photo</span>
                     </span>
                   </span>
                   <span className="hd-ba-panel">
-                    <span className="hd-ba-label">One style, applied</span>
-                    <span className="hd-room hd-room-after" aria-hidden="true">
-                      <span className="hd-room-window" />
-                      <span className="hd-room-sofa" />
-                      <span className="hd-room-floor" />
+                    <span className="hd-room hd-room-after">
+                      <span className="hd-room-window" aria-hidden="true" />
+                      <span className="hd-room-sofa" aria-hidden="true" />
+                      <span className="hd-room-floor" aria-hidden="true" />
+                      <span className="hd-ba-label">One style, applied</span>
                     </span>
                   </span>
                 </div>

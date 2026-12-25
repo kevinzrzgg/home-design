@@ -28,7 +28,7 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
             guides.length ? (
               <div className="hd-guides">
                 {guides.map((g) => (
-                  <article key={g.id} className="hd-guide">
+                  <article key={g.id} id={g.id} className="hd-guide">
                     <h3>{g.title}</h3>
                     <p><Rich text={g.body} /></p>
                   </article>
@@ -46,7 +46,7 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
             <div className="ss-body">
               <Cards>
                 {cards.map((s) => (
-                  <article key={s.id} className="ss-card">
+                  <article key={s.id} id={s.id} className="ss-card">
                     <h2>{s.title}</h2>
                     <p><Rich text={s.body} /></p>
                   </article>

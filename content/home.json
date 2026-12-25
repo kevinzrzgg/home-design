@@ -27,7 +27,7 @@
         },
         {
           "title": "Wait for the result",
-          "body": "At launch the free preview is rendered on your own device, not on a server, so most rooms come back in a few seconds, and a progress bar keeps you posted the whole time. Cloud renders on the paid plans follow when cloud renders launch."
+          "body": "At launch the free preview is rendered on your own device, not on a server, so most rooms come back in a few seconds, and a progress bar keeps you posted the whole time. Older laptops and rooms with a lot of glass and mirrors — the surfaces that give the model the least to hold on to — can take closer to a minute."
         },
         {
           "title": "Compare and download",
@@ -50,7 +50,7 @@
         },
         {
           "title": "Rehearse a renovation",
-          "body": "Before you commit to a renovation, render the finished look. Estate agents pay for the same job under the name virtual staging; at launch you run it yourself on photos of your own place."
+          "body": "Before you commit to a renovation, render the finished look. Estate agents pay for the same job under the name [virtual staging](https://en.wikipedia.org/wiki/Virtual_staging); at launch you run it yourself on photos of your own place."
         },
         {
           "title": "Try styles room by room",
@@ -61,7 +61,7 @@
     {
       "id": "free-and-private",
       "title": "Free at launch, and your photo stays yours",
-      "body": "The free tier is planned to run entirely in your browser: your photo is not uploaded anywhere to make a free result, and nothing about the job is tied to an account, because there is no account. That is the trade: free and private, because your device does the work. If you would rather have the result from a stronger cloud model, the paid plans on the [pricing page](/pricing/) will sell exactly that once cloud renders launch.",
+      "body": "The free tier is planned to run entirely in your browser, on the same [WebGPU technology](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) modern browsers already ship for on-device AI: your photo is not uploaded anywhere to make a free result, and nothing about the job is tied to an account, because there is no account. That is the trade: free and private, because your device does the work. If you would rather have the result from a stronger cloud model, the paid plans on the [pricing page](/pricing/) will sell exactly that once cloud renders launch.",
       "image": {
         "src": "/images/upload-example-room.png",
         "alt": "A person sitting on a couch looking at their phone in a living room",
@@ -105,11 +105,11 @@
     },
     {
       "question": "Is the free tier really free?",
-      "answer": "Yes, and it is planned to stay that way. The free style preview runs on your own device, so a free result costs you nothing and the site nothing: no sign-up, no daily count, no watermark on the download. The paid plans only add cloud renders, once cloud renders launch."
+      "answer": "Yes, and it is planned to stay that way. The free style preview runs on your own device, so a free result costs you nothing and the site nothing: no sign-up, no daily count, no watermark on the download. There is no card to add and no trial that later turns into a charge; what a paid plan will change is on the [pricing page](/pricing/)."
     },
     {
       "question": "Will my photo be uploaded to a server?",
-      "answer": "Not for a free result. The style preview is processed in your browser and the file never leaves your device. A cloud render is different: making one sends your photo to the site's server for processing, which is why cloud images are part of the paid plans once cloud renders launch."
+      "answer": "Not for a free result. The style preview is processed in your browser and the file never leaves your device. A cloud render is different by nature: making one means sending your photo to a server for processing — which is exactly why the free preview never does it."
     },
     {
       "question": "Can I use the result commercially?",
@@ -164,7 +164,7 @@
             "name": "Is the free tier really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, and it is planned to stay that way. The free style preview runs on your own device: no sign-up, no daily count, no watermark on the download."
+              "text": "Yes, and it is planned to stay that way. The free style preview runs on your own device: no sign-up, no daily count, no watermark on the download, and no card or trial that later turns into a charge."
             }
           },
           {
@@ -172,7 +172,7 @@
             "name": "Will my photo be uploaded to a server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not for a free result. The style preview is processed in your browser and the file never leaves your device. A paid cloud render, once cloud renders launch, will send your photo to the site's server for processing — cloud renders are not open yet."
+              "text": "Not for a free result. The style preview is processed in your browser and the file never leaves your device. A cloud render is different: making one means sending your photo to a server for processing, which is why the free preview never does it."
             }
           },
           {
