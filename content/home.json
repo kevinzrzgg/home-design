@@ -109,7 +109,7 @@
     },
     {
       "question": "Will my photo be uploaded to a server?",
-      "answer": "Not for a free result. The style preview is processed in your browser and the file never leaves your device. A cloud render is different by nature: making one means sending your photo to a server for processing — which is exactly why the free preview never does it."
+      "answer": "Not for a free result. The free result is rendered on the visitor's own device; the photo file is never uploaded. Only a paid cloud render, once cloud renders launch, will send the input to the site's server — cloud renders are not open yet."
     },
     {
       "question": "Can I use the result commercially?",
@@ -172,7 +172,7 @@
             "name": "Will my photo be uploaded to a server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not for a free result. The style preview is processed in your browser and the file never leaves your device. A cloud render is different: making one means sending your photo to a server for processing, which is why the free preview never does it."
+              "text": "Not for a free result. The free result is rendered on the visitor's own device; the photo file is never uploaded. Only a paid cloud render, once cloud renders launch, will send the input to the site's server — cloud renders are not open yet."
             }
           },
           {

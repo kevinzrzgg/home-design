@@ -13,7 +13,7 @@
     {
       "id": "how-a-result-is-made",
       "title": "How a result is made",
-      "body": "At launch the free preview runs on your own device, so your room photo is never uploaded. Cloud images, available when cloud renders launch, will send your input to the site's server and a stronger cloud model will render the redesign; the before-and-after pair will be yours to download without a watermark. You can pick from a range of interior design styles."
+      "body": "The free result is rendered on the visitor's own device; the photo file is never uploaded. Only a paid cloud render, once cloud renders launch, will send the input to the site's server — cloud renders are not open yet. A stronger cloud model will render that redesign, and the before-and-after pair will be yours to download without a watermark. You can pick from a range of interior design styles."
     },
     {
       "id": "what-it-does-not-do",

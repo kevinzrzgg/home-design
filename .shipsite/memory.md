@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-27 · Pro 首月优惠不得低于约 $2.80 的 40 张云渲染成本；业主问过 $2 会不会亏，结论是会亏，不亏的首月价为 $2.99，续费仍为 $7。 — why: 业主要求不亏才设首月价，避免以后再被改回 $2。 (from dijiang:turn_fa956257d50c46a5ac52)
 
 ## Open issues
 - 2026-12-22 · Payments open issues closed and verified live on home-design-dev: /api/pay/status keysBound=true mode=test ready=true store STO_2DGMFEOEug6qL07O6R4AdA products [pro,pro-annual,pack]; GET /api/pay/checkout?plan=pack 302s  — why: 2026-12-22 QA had blocked 3 rounds on sales_paused and keysBound=false; backend/waffo.mjs now binds test keys and resolves products by shipsite_tier_id tags; verified by curl on the deployed dev Worker. (from run_c0ea7558-f7c)
