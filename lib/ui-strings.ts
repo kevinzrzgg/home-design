@@ -69,7 +69,7 @@ const primary = {
   offerBullet2: "Credits never expire; use them whenever you like",
   offerBullet3: "The cloud render will rebuild walls, furniture and decor once cloud renders launch",
   offerWorkaround: "The free comparison stays yours — download it any time, no watermark.",
-  offerCompare: "Pro renews at $7 a month or $70 a year if you render often",
+  offerCompare: "Pro renews at $9 a month or $90 a year if you render often",
   offerWaitTitle: "While this runs — the HD cloud option, coming soon",
   offerWaitBullet: "The credit pack adds 10 HD cloud renders for $3.99, once — they rebuild walls, furniture and decor when cloud renders launch",
   portalSignin: "The billing portal opens once you are signed in. Sign in with the account you paid with, then use the Manage or cancel a subscription link on the pricing page.",
