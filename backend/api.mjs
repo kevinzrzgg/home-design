@@ -1,7 +1,7 @@
 // The site's /api routes: Google sign-in, payments on Waffo, the metered cloud
 // render, site events and the contact form. Tier numbers follow the pricing
-// contract (.shipsite/plan/pricing.md): free 0/mo, pro $7 · 40/mo, pro-annual
-// $70/yr · 40/mo, pack $3.99 · 10 images that never expire.
+// contract (.shipsite/plan/pricing.md): free 0/mo, pro $9 · 40/mo, pro-annual
+// $90/yr · 40/mo, pack $3.99 · 10 images that never expire.
 import { rateLimited, storeContact } from "./contact.mjs";
 import { handleEvents } from "./events.mjs";
 import { startGoogleAuth, handleGoogleCallback, getSessionUser, endSession, signOutHeaders, googleConfigured } from "./auth.mjs";
