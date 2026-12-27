@@ -156,6 +156,21 @@ export async function payStatus(env) {
     project: env.SHIPSITE_PROJECT_ID ?? "",
     products: [],
   };
+  // Machine-readable evidence of the Waffo binding for QA and the operator
+  // (P30): names only, never values. mode matches the key the checkout
+  // actually charges with; storeId is the one store this site resolves
+  // products and orders in (out.store). The production/preview split is the
+  // same one paymentKeys() uses, so binding always names the keys checkout
+  // would pick — an unbound environment reports setup with the names it
+  // would need, still no values.
+  out.binding = {
+    mode: out.mode,
+    storeId: out.store,
+    paymentProvider: env.PAYMENT_PROVIDER ?? null,
+    keyNames: env.SHIPSITE_ENVIRONMENT === "production"
+      ? ["PAYMENT_MERCHANT_ID", "PAYMENT_PRIVATE_KEY"]
+      : ["PAYMENT_TEST_MERCHANT_ID", "PAYMENT_TEST_PRIVATE_KEY"],
+  };
   if (cfg) {
     try {
       const products = await resolveProducts(cfg);
