@@ -71,7 +71,7 @@ const check = (name, ok, detail = "") => {
   check("cookie-free /api/pay/plan shows the contract plans with public limits only",
     res.status === 200
     && byId.free?.checkout === false
-    && Number(byId.pro?.price_usd) === 7 && Number(byId["pro-annual"]?.price_usd) === 70
+    && Number(byId.pro?.price_usd) === 9 && Number(byId["pro-annual"]?.price_usd) === 90
     && Number(byId.studio?.price_usd) === 29 && Number(byId["studio-annual"]?.price_usd) === 290
     && Number(byId.pack?.price_usd) === 3.99
     && Object.values(byId).some((p) => p.cloud_images_per_month !== undefined || p.pack_images !== undefined)

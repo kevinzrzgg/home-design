@@ -268,11 +268,27 @@ body { color: var(--text); }
   background: #1d2a24;
   color: #f0eae0;
 }
-/* the billing toggle reads as a paper pill on the wall (the mat re-scopes its ink);
-   its corners follow the site's one control radius, like every other button */
-.ss-plan-periods { background: var(--surface); border-radius: var(--radius); }
-.ss-plan-periods > label { border-radius: var(--radius); }
-.ss-plan-periods legend { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Plans: paper cards by fill, no 1px outlines; the featured card wears the
+   brass band and keeps the page's only filled button. Each Pro/Studio card
+   carries its own Annual switch (the owner's third mock: top right of the
+   card) and keeps both billing faces in the HTML; the switch swaps which
+   face shows. display: contents lets the face's parts join the card's own
+   flex column and gaps, so the action keeps its bottom-anchored margin. */
+.ss-plan { border: 0; }
+.ss-plan[data-featured] { border: 0; border-block-start: 6px solid var(--accent); box-shadow: none; }
+.ss-plan-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2xs); flex-wrap: wrap; }
+.ss-plan-head > .ss-plan-name { margin-block: 0; }
+.hd-annual-toggle { display: inline-flex; align-items: center; gap: 6px; min-block-size: var(--ss-control); padding-inline: var(--space-s); border: 1px solid var(--line, color-mix(in srgb, currentColor 18%, transparent)); border-radius: var(--radius, 999px); background: var(--surface); cursor: pointer; font-weight: 600; font-size: var(--step--1); }
+.hd-annual-input { position: absolute; inline-size: 1px; block-size: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hd-annual-toggle:has(.hd-annual-input:focus-visible) { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
+.hd-annual-toggle:has(.hd-annual-input:checked) { background: var(--accent); color: var(--on-accent); }
+.ss-plan-save { padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); font-size: var(--step--1); font-weight: 600; }
+.ss-plan-face { display: contents; }
+.ss-plan-face > * { margin-block: 0; }
+.ss-plan-face[data-billing="year"] { display: none; }
+.ss-plan:has(.hd-annual-input:checked) > .ss-plan-face[data-billing="month"] { display: none; }
+.ss-plan:has(.hd-annual-input:checked) > .ss-plan-face[data-billing="year"] { display: contents; }
+.ss-plan-face-name, .ss-plan-unit { font-size: var(--step--1); color: var(--text-muted, var(--muted)); }
 .ss-hero :where(.ss-hero-lead) { color: #b9c6bc; }
 .ss-hero-intro { color: #b9c6bc; }
 .ss-hero :is(.ss-hero-head, .ss-hero-intro) a { color: #f0eae0; }

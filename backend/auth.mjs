@@ -6,6 +6,12 @@
 
 const SESSION_COOKIE = "shipsite_session";
 const STATE_COOKIE = "shipsite_oauth";
+// A readable companion to the HttpOnly session cookie: the header reads it to
+// know a session is stored before it asks GET /api/auth/me (so a signed-out
+// visit logs no 401). Without it the page the sign-in returns to keeps saying
+// "Sign in" — the visitor cannot tell the sign-in worked.
+const HINT_COOKIE = "shipsite_session_hint";
+const HINT_MAX_AGE = 30 * 86400;
 const SESSION_DAYS = 30;
 const STATE_TTL_MS = 10 * 60 * 1000;
 const SESSION_TTL_MS = SESSION_DAYS * 24 * 60 * 60 * 1000;
@@ -73,7 +79,16 @@ function safeReturn(raw) {
 
 const sessionCookie = (token) => `${SESSION_COOKIE}=${token}; Path=/; Max-Age=${SESSION_DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`;
 
-export const signOutHeaders = () => ({ "set-cookie": `${SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` });
+export const signOutHeaders = () => ({
+  "set-cookie": [
+    `${SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`,
+    `${HINT_COOKIE}=; Path=/; Max-Age=0; Secure; SameSite=Lax`,
+  ],
+});
+
+// /api/auth/me sets this too: a session that outlives the hint cookie (say the
+// visitor returns after the hint expired) re-arms the header probe in one call.
+export const sessionHintHeader = () => `${HINT_COOKIE}=1; Path=/; Max-Age=${HINT_MAX_AGE}; Secure; SameSite=Lax`;
 
 export function googleConfigured(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
@@ -149,7 +164,8 @@ export async function handleGoogleCallback(request, env) {
   if (!env.DB) return json({ error: "store_unavailable" }, 503);
   const sessionToken = await createSession(env.DB, idClaims);
   const clearState = `${STATE_COOKIE}=; Path=/api/auth/google; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
-  return redirect(claims.r, { "set-cookie": [sessionCookie(sessionToken), clearState] });
+  const setHint = `${HINT_COOKIE}=1; Path=/; Max-Age=${HINT_MAX_AGE}; Secure; SameSite=Lax`;
+  return redirect(claims.r, { "set-cookie": [sessionCookie(sessionToken), clearState, setHint] });
 }
 
 async function createSession(db, idClaims) {

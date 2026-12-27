@@ -14,8 +14,8 @@ type LaunchCta = { label: string; primary?: boolean };
  *  the big figure, the period and the terms line; a yearly card leads with
  *  its monthly equivalent and states the billed-a-year price beside it; the
  *  Pro card leads with the $3.99 first month and the regular price struck.
- *  Monthly and yearly sets both stay in the HTML: the billing toggle only
- *  swaps which set shows. */
+ *  Monthly and yearly faces both stay in the HTML: each card's own Annual
+ *  switch (the owner's third mock: top right of the card) swaps the face. */
 type CardLook = {
   product: string;
   billing?: string;
@@ -36,24 +36,24 @@ const CARD_LOOK: Record<string, CardLook> = {
     billing: "month",
     amount: "$3.99",
     period: "the first month",
-    regular: "$7",
+    regular: "$9",
     terms: "first-time customers only",
-    unit: "$0.175 a cloud image",
+    unit: "$0.225 a cloud image",
     offer: "pro-intro",
     featured: true,
   },
-  "Pro yearly": { product: "pro-annual", billing: "year", amount: "$5.83", period: "a month", terms: "$70 a year, save 17%", offer: "pro-annual" },
-  Studio: { product: "studio", billing: "month", amount: "$29", period: "a month", offer: "studio" },
-  "Studio yearly": { product: "studio-annual", billing: "year", amount: "$24.17", period: "a month", terms: "$290 a year, save 17%", offer: "studio-annual" },
+  "Pro yearly": { product: "pro-annual", billing: "year", amount: "$7.50", period: "a month", terms: "$90 a year, save 17%", unit: "$0.19 a cloud image", offer: "pro-annual" },
+  Studio: { product: "studio", billing: "month", amount: "$29", period: "a month", unit: "$0.19 a cloud render", offer: "studio" },
+  "Studio yearly": { product: "studio-annual", billing: "year", amount: "$24.17", period: "a month", terms: "$290 a year, save 17%", unit: "$0.16 a cloud render", offer: "studio-annual" },
   "Credit pack": { product: "pack", amount: "$3.99", period: "once", unit: "$0.40 a cloud image", offer: "pack" },
 };
 
 /** The pricing page: the four kinds a buyer picks among (free, Pro, Studio,
- *  credit pack) as cards beside the billing toggle, the comparison table,
- *  and the billing FAQ. Each paid card's own button is a real checkout link
- *  on the owner's hosted checkout (the plan is purchasable today); the
- *  featured Pro card wears the brass band and keeps the page's only filled
- *  button; the free card carries none. */
+ *  credit pack) as cards, each Pro/Studio card carrying its own Annual
+ *  switch, plus the comparison table and the billing FAQ. Each paid card's
+ *  own button is a real checkout link on the owner's hosted checkout (the
+ *  plan is purchasable today); the featured Pro card wears the brass band
+ *  and keeps the page's only filled button; the free card carries none. */
 export default function PricingPage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const ctas = content.ctas as CheckoutCta[];
@@ -64,15 +64,35 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
     }
   }
 
-  const card = (item: { title: string; body: string }) => {
-    const dash = item.title.indexOf(" — ");
-    const name = dash === -1 ? item.title : item.title.slice(0, dash);
-    const look = CARD_LOOK[name];
-    if (!look) return null;
+  type PlanFace = { title: string; body: string };
+  // One card per plan kind; the monthly and yearly content both stay in the
+  // card as faces, and the card's own Annual switch picks the face (the
+  // owner's third mock: the switch sits at the top right of each card that
+  // has both periods).
+  const planGroups = (s: PageSection) => {
+    const groups: Array<{ name: string; month: PlanFace; year?: PlanFace }> = [];
+    for (const it of s.items ?? []) {
+      const dash = it.title.indexOf(" — ");
+      const name = dash === -1 ? it.title : it.title.slice(0, dash);
+      if (name.endsWith(" yearly")) {
+        const base = groups.find((g) => g.name === name.slice(0, -" yearly".length));
+        if (base) base.year = { title: it.title, body: it.body };
+        continue;
+      }
+      if (!CARD_LOOK[name]) continue;
+      groups.push({ name, month: { title: it.title, body: it.body } });
+    }
+    return groups;
+  };
+
+  const face = (item: PlanFace, look: CardLook) => {
     const cta = ctaFor.get(look.product);
+    const dash = item.title.indexOf(" — ");
     return (
-      <article key={name} className="ss-plan" data-plan={look.product} data-billing={look.billing} data-featured={look.featured ? "" : undefined}>
-        <h3 className="ss-plan-name">{name}</h3>
+      <div className="ss-plan-face" data-billing={look.billing === "year" ? "year" : "month"}>
+        {look.billing === "year" ? (
+          <p className="ss-plan-face-name">{dash === -1 ? item.title : item.title.slice(0, dash)}</p>
+        ) : null}
         <p className="ss-plan-price" data-shipsite-plan-option="" data-product={look.product}>
           <span className="ss-plan-amount">{look.amount}</span>
           {look.regular ? <s>{look.regular}</s> : null}
@@ -98,6 +118,28 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
             </a>
           </p>
         ) : null}
+      </div>
+    );
+  };
+
+  const card = (g: { name: string; month: PlanFace; year?: PlanFace }) => {
+    const monthLook = CARD_LOOK[g.name];
+    const yearLook = g.year ? CARD_LOOK[`${g.name} yearly`] : undefined;
+    const inputId = `hd-annual-${g.name.toLowerCase().replace(/\s+/g, "-")}`;
+    return (
+      <article key={g.name} className="ss-plan" data-plan={g.name} {...(monthLook.featured ? { "data-featured": "" } : {})}>
+        <div className="ss-plan-head">
+          <h3 className="ss-plan-name">{g.name}</h3>
+          {g.year && yearLook ? (
+            <label className="hd-annual-toggle" htmlFor={inputId}>
+              <input id={inputId} className="hd-annual-input" type="checkbox" />
+              <span>Annual</span>
+              <span className="ss-plan-save">{t.billingSave}</span>
+            </label>
+          ) : null}
+        </div>
+        {face(g.month, monthLook)}
+        {g.year && yearLook ? face(g.year, yearLook) : null}
       </article>
     );
   };
@@ -115,21 +157,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
             <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
               {s.items?.length ? (
                 <div className="ss-plans-wrap hd-mat">
-                  <fieldset className="ss-plan-periods">
-                    <legend>{t.billingLegend}</legend>
-                    <label>
-                      <input type="radio" name="hd-billing" value="month" defaultChecked />
-                      <span>{t.periodMonthly}</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="hd-billing" value="year" />
-                      <span>{t.periodYearly}</span>
-                      <span className="ss-plan-save">{t.billingSave}</span>
-                    </label>
-                  </fieldset>
-                  <div className="ss-plans">
-                    {s.items.map((it) => card({ title: it.title, body: it.body }))}
-                  </div>
+                  <div className="ss-plans">{planGroups(s).map((g) => card(g))}</div>
                   <p className="ss-plan-terms ss-launch-note" data-shipsite-launch-note="">
                     {t.checkoutLaunchNote}
                   </p>

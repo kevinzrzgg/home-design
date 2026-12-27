@@ -1,18 +1,20 @@
 // The site's payments on Waffo, the owner's merchant of record.
-// Tier numbers come from the pricing contract (.shipsite/plan/pricing.md):
-// free $0 with 0 cloud images; pro $7/mo with 40/mo (first month $3.99 for
-// first-time buyers); pro-annual $70/yr with 40/mo; studio $29/mo and
-// studio-annual $290/yr with 150/mo at 1536px, priority lane, watermark-free
-// commercial use and render history; pack $3.99 once for 10 cloud images that
-// never expire. Sales are live: every paid tier has a working checkout link.
+// Tier numbers come from the pricing contract as the owner set them
+// (owner words 2026-12-28, orq_rk9mhgtv8m / orq_r1gbap3k14): free $0 with 0
+// cloud images; pro $9/mo with 40/mo (first month $3.99 for first-time
+// buyers); pro-annual $90/yr — the contract's "about ten months' price"
+// (save 17% off $108); studio $29/mo and studio-annual $290/yr with 150/mo
+// at 1536px, priority lane, watermark-free commercial use and render
+// history; pack $3.99 once for 10 cloud images that never expire. Sales are
+// live: every paid tier has a working checkout link.
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 import { getSessionUser } from "./auth.mjs";
 import { recordServerEvent } from "./events.mjs";
 
 export const TIERS = {
   free: { id: "free", name: "Free", priceUsd: 0, period: null, cloudImagesPerMonth: 0, checkout: false },
-  pro: { id: "pro", name: "Pro", priceUsd: 7, period: "monthly", cloudImagesPerMonth: 40, introPriceUsd: 3.99, introDays: 30, checkout: true },
-  "pro-annual": { id: "pro-annual", name: "Pro yearly", priceUsd: 70, period: "yearly", cloudImagesPerMonth: 40, checkout: true },
+  pro: { id: "pro", name: "Pro", priceUsd: 9, period: "monthly", cloudImagesPerMonth: 40, introPriceUsd: 3.99, introDays: 30, checkout: true },
+  "pro-annual": { id: "pro-annual", name: "Pro yearly", priceUsd: 90, period: "yearly", cloudImagesPerMonth: 40, checkout: true },
   studio: { id: "studio", name: "Studio", priceUsd: 29, period: "monthly", cloudImagesPerMonth: 150, renderWidth: 1536, priorityLane: true, watermarkFree: true, renderHistory: true, checkout: true },
   "studio-annual": { id: "studio-annual", name: "Studio yearly", priceUsd: 290, period: "yearly", cloudImagesPerMonth: 150, renderWidth: 1536, priorityLane: true, watermarkFree: true, renderHistory: true, checkout: true },
   pack: { id: "pack", name: "Credit pack", priceUsd: 3.99, period: "once", cloudImagesPerMonth: 0, images: 10, checkout: true },
@@ -133,9 +135,9 @@ export async function resolveProducts(cfg) {
   const monthly = (p) => String(p.billingPeriod ?? "").toLowerCase() === "monthly";
   const yearly = (p) => ["yearly", "annual"].includes(String(p.billingPeriod ?? "").toLowerCase());
   const products = {
-    pro: pick(subs, "pro", (p) => monthly(p) && sameMoney(priceAmount(p), 7) && !isIntro(p)),
-    "pro-intro": pick(subs, "pro-intro", (p) => monthly(p) && sameMoney(priceAmount(p), 7) && isIntro(p)),
-    "pro-annual": pick(subs, "pro-annual", (p) => yearly(p) && sameMoney(priceAmount(p), 70)),
+    pro: pick(subs, "pro", (p) => monthly(p) && sameMoney(priceAmount(p), 9) && !isIntro(p)),
+    "pro-intro": pick(subs, "pro-intro", (p) => monthly(p) && sameMoney(priceAmount(p), 9) && isIntro(p)),
+    "pro-annual": pick(subs, "pro-annual", (p) => yearly(p) && sameMoney(priceAmount(p), 90)),
     studio: pick(subs, "studio", (p) => monthly(p) && sameMoney(priceAmount(p), 29)),
     "studio-annual": pick(subs, "studio-annual", (p) => yearly(p) && sameMoney(priceAmount(p), 290)),
     pack: pick(one, "pack", (p) => sameMoney(priceAmount(p), 3.99)),

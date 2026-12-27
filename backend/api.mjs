@@ -4,7 +4,7 @@
 // $70/yr · 40/mo, pack $3.99 · 10 images that never expire.
 import { rateLimited, storeContact } from "./contact.mjs";
 import { handleEvents } from "./events.mjs";
-import { startGoogleAuth, handleGoogleCallback, getSessionUser, endSession, signOutHeaders, googleConfigured } from "./auth.mjs";
+import { startGoogleAuth, handleGoogleCallback, getSessionUser, endSession, signOutHeaders, sessionHintHeader, googleConfigured } from "./auth.mjs";
 import { payStatus, planForUser, handleCheckout, handleReturn, handleWebhook, handlePortal } from "./waffo.mjs";
 import { handleCloudRender } from "./render.mjs";
 
@@ -25,7 +25,11 @@ export async function handleApi(request, env, ctx) {
   if (route === "GET /api/auth/me") {
     const user = await getSessionUser(env, request);
     const plan = user ? await planForUser(env, request) : null;
-    return json({ user, tier: plan?.tier ?? "free", cloud_images_per_month: plan?.cloud_images_per_month ?? 0, pack_images_remaining: plan?.pack_images_remaining ?? null });
+    return json(
+      { user, tier: plan?.tier ?? "free", cloud_images_per_month: plan?.cloud_images_per_month ?? 0, pack_images_remaining: plan?.pack_images_remaining ?? null },
+      200,
+      user ? { "set-cookie": sessionHintHeader() } : {},
+    );
   }
   if (route === "POST /api/auth/logout" || route === "GET /api/auth/logout") {
     await endSession(env, request);
