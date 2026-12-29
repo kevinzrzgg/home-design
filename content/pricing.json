@@ -50,7 +50,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pro and Studio, each sold monthly or yearly, plus a one-time pack for a job or two. Cloud-render benefits are not generally available yet: they go live when cloud renders launch. The free on-device preview is not metered, with no sign-up and no daily count.",
+      "body": "Pro and Studio, each sold monthly or yearly, plus a one-time pack for a job or two. Cloud-render benefits are not generally available yet, and no paid cloud render is delivered today. The free on-device preview is not metered, with no sign-up and no daily count.",
       "items": [
         {
           "title": "Free — $0",
@@ -58,7 +58,7 @@
         },
         {
           "title": "Pro — $3.99 the first month, then $9 a month",
-          "body": "40 cloud renders a month from a stronger cloud model — available when cloud renders launch. Cancel anytime."
+          "body": "40 HD cloud renders a month at 1024px, from a stronger cloud model. Cancel anytime."
         },
         {
           "title": "Pro yearly — $90 a year",
