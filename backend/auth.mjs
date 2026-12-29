@@ -13,7 +13,11 @@ const SESSION_TTL_MS = SESSION_DAYS * 24 * 60 * 60 * 1000;
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
 
-const redirect = (location, headers = {}) => new Response(null, { status: 302, headers: { Location: location, "cache-control": "no-store", ...headers } });
+const redirect = (location, headers = {}) => {
+  const out = new Headers({ Location: location, "cache-control": "no-store" });
+  for (const [name, value] of Object.entries(headers)) for (const item of Array.isArray(value) ? value : [value]) out.append(name, item);
+  return new Response(null, { status: 302, headers: out });
+};
 
 function bytesToB64url(bytes) {
   let binary = "";
@@ -71,9 +75,20 @@ function safeReturn(raw) {
   return value;
 }
 
+// The session cookie is HttpOnly; this readable hint cookie is what the header's
+// account area uses to decide to ask /api/auth/me at all (AccountArea.tsx), so it
+// must ride along with every session the site's own flow creates.
+const HINT_COOKIE = "shipsite_session_hint";
+const hintCookie = (maxAgeDays) => `${HINT_COOKIE}=1; Path=/; Max-Age=${maxAgeDays * 86400}; Secure; SameSite=Lax`;
+
 const sessionCookie = (token) => `${SESSION_COOKIE}=${token}; Path=/; Max-Age=${SESSION_DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`;
 
-export const signOutHeaders = () => ({ "set-cookie": `${SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` });
+export const signOutHeaders = () => ({
+  "set-cookie": [
+    `${SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`,
+    `${HINT_COOKIE}=; Path=/; Max-Age=0; Secure; SameSite=Lax`,
+  ],
+});
 
 export function googleConfigured(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
@@ -149,7 +164,7 @@ export async function handleGoogleCallback(request, env) {
   if (!env.DB) return json({ error: "store_unavailable" }, 503);
   const sessionToken = await createSession(env.DB, idClaims);
   const clearState = `${STATE_COOKIE}=; Path=/api/auth/google; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
-  return redirect(claims.r, { "set-cookie": [sessionCookie(sessionToken), clearState] });
+  return redirect(claims.r, { "set-cookie": [sessionCookie(sessionToken), hintCookie(SESSION_DAYS), clearState] });
 }
 
 async function createSession(db, idClaims) {
