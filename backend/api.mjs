@@ -8,8 +8,11 @@ import { startGoogleAuth, handleGoogleCallback, getSessionUser, endSession, sign
 import { payStatus, planForUser, handleCheckout, handleReturn, handleWebhook, handlePortal } from "./waffo.mjs";
 import { handleCloudRender } from "./render.mjs";
 
-const json = (body, status = 200, headers = {}) =>
-  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
+const json = (body, status = 200, headers = {}) => {
+  const out = new Headers({ "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
+  for (const [name, value] of Object.entries(headers)) for (const item of Array.isArray(value) ? value : [value]) out.append(name, item);
+  return new Response(JSON.stringify(body), { status, headers: out });
+};
 
 export async function handleApi(request, env, ctx) {
   const url = new URL(request.url);
