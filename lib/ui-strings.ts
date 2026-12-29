@@ -34,7 +34,8 @@ const primary = {
   plansChecked: "Prices checked",
   checkoutUnavailable: "Checkout is temporarily unavailable. The free tool keeps working, and you can try again later.",
   checkoutPaid: "Payment received — your plan is on this account. Its cloud renders unlock when cloud renders launch.",
-  checkoutLaunchNote: "Plans are purchasable now through hosted checkout. Each plan's cloud-image allowance starts when cloud renders launch; the free on-device preview runs today.",
+  checkoutLaunchNote: "Plans become purchasable when cloud renders launch; the free on-device preview runs today.",
+  checkoutSoonCta: "Available when cloud renders launch",
   // Inner pages
   aboutAsideLabel: "Try the tool",
   aboutAsideTitle: "Try it on your room",
