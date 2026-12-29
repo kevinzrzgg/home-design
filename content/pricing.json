@@ -3,7 +3,7 @@
   "description": "Home Design pricing: the on-device style preview is free. Pro adds 40 cloud renders a month for $9 once cloud renders launch, plus a one-time 10-render credit pack at $3.99. Plans become purchasable when cloud renders launch.",
   "dateModified": "2026-12-23",
   "h1": "Home Design pricing",
-  "heroText": "Plans on this page add cloud renders — the same redesign done for you in the cloud instead of on your device — and every cloud benefit becomes available when cloud renders launch. The free on-device style preview already runs in your browser.",
+  "heroText": "Plans on this page add cloud renders — the same redesign done for you in the cloud instead of on your device. The free on-device style preview already runs in your browser.",
   "ctas": [
     {
       "label": "Get Pro",
@@ -62,19 +62,19 @@
         },
         {
           "title": "Pro yearly — $90 a year",
-          "body": "The same monthly allowance as monthly Pro, billed once a year — available when cloud renders launch."
+          "body": "The same 40-render monthly allowance as monthly Pro, billed once a year: $90 covers twelve months, $18 less than paying month to month."
         },
         {
           "title": "Studio — $29 a month",
-          "body": "150 high-resolution cloud renders a month at 1536px, on the priority lane, with watermark-free downloads for commercial use and render history saved to your account — available when cloud renders launch."
+          "body": "150 high-resolution cloud renders a month at 1536px, on the priority lane, with watermark-free downloads for commercial use and render history saved to your account — the tier for client work and contractor handoffs."
         },
         {
           "title": "Studio yearly — $290 a year",
-          "body": "Everything in Studio, billed once a year — available when cloud renders launch."
+          "body": "Everything in Studio, billed once a year: $290 covers twelve months, $58 less than paying month to month."
         },
         {
           "title": "Credit pack — $3.99 once",
-          "body": "10 cloud renders that never expire, available when cloud renders launch. Pay once, nothing to renew, and the renders stay yours until you use them."
+          "body": "10 cloud renders that never expire. Pay once, nothing to renew, and the renders stay yours until you use them — with no subscription to cancel."
         }
       ],
       "table": {
@@ -154,7 +154,7 @@
         },
         {
           "title": "You redesign every week",
-          "body": "Pro monthly is the plan: an allowance that covers a room a day with room to spare, available when cloud renders launch."
+          "body": "Pro monthly is the plan: 40 renders cover a room a day with room to spare."
         },
         {
           "title": "You are redoing a whole home, or handing renders to your contractor",
