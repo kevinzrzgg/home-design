@@ -8,7 +8,7 @@ import type { PageSection } from "../../lib/content";
 import type { NativeRouteProps } from "./registry";
 
 type CheckoutCta = { label: string; href: string; primary?: boolean; action?: string; product?: string };
-type LaunchCta = { label: string; primary?: boolean };
+type LaunchCta = { label: string; primary?: boolean; href: string };
 
 /** How each approved plan card typesets. The title's price words split into
  *  the big figure, the period and the terms line; a yearly card leads with
@@ -50,17 +50,17 @@ const CARD_LOOK: Record<string, CardLook> = {
 
 /** The pricing page: the four kinds a buyer picks among (free, Pro, Studio,
  *  credit pack) as cards beside the billing toggle, the comparison table,
- *  and the billing FAQ. While checkout is not open, each paid card carries
- *  a non-link notice that plans become purchasable when cloud renders
- *  launch; the featured Pro card wears the brass band and keeps the page's
- *  only filled button; the free card carries none. */
+ * and the billing FAQ. Each paid card's call to action is its real checkout
+ * link (one per tier, monthly and yearly alike; the billing toggle only swaps
+ * which set shows); the featured Pro card wears the brass band and keeps the
+ * page's only filled button; the free card carries none. */
 export default function PricingPage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const ctas = content.ctas as CheckoutCta[];
   const ctaFor = new Map<string, LaunchCta>();
   for (const c of ctas) {
     if (c.action === "checkout" && c.product) {
-      ctaFor.set(c.product, { label: c.label, primary: c.primary });
+      ctaFor.set(c.product, { label: c.label, primary: c.primary, href: c.href });
     }
   }
 
@@ -85,7 +85,14 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
         </p>
         {cta ? (
           <p className="ss-plan-action">
-            <span className="ss-secondary ss-plan-soon">{t.checkoutSoonCta}</span>
+            <a
+              href={cta.href}
+              data-shipsite-checkout=""
+              data-product={look.product}
+              className={cta.primary ? "ss-primary" : "ss-secondary"}
+            >
+              {cta.label}
+            </a>
           </p>
         ) : null}
       </article>
