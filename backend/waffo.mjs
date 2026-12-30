@@ -67,7 +67,11 @@ function payConfig(env) {
     client: new WaffoPancake({
       merchantId: keys.merchantId,
       privateKey: pem(keys.privateKey),
-      environment: keys.mode === "live" ? "prod" : "test",
+      // No `environment` here: the gateway derives the environment from the key
+      // itself, and `environment` on the constructor is only for customer
+      // session tokens. Passing "test" forced the hosted checkout onto
+      // checkout-sandbox.waffo.ai instead of this store's own integration
+      // checkout (owner-accounts.md's approved waffoClient sample omits it).
     }),
     storeId,
     mode: keys.mode,
