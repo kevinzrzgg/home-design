@@ -9,6 +9,54 @@
 // replicate_not_connected and the tool shows its not-connected state.
 import { getSessionUser } from "./auth.mjs";
 import { entitlementFor } from "./waffo.mjs";
+import { recordTrialTask } from "./trial-task.mjs";
+
+// Production measurement: one server-written trial_task per logical cloud job,
+// settled at final task settlement from facts this handler verified itself
+// (the entitlement reserved, the delivered image, the provider's ids). Never
+// from a browser post (events.mjs refuses the name), never on preview, never
+// for QA visits, samples or the owner's own account. Device-side renders have
+// no server settlement and write nothing.
+export const TRIAL_TASK_COVERED_FROM = "2026-12-30T00:00:00.000Z"; // start of continuous, complete accounting under this policy
+const TRIAL_TASK_PROJECT = "prj_2b570730-be8";
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const isOwnUse = (env, request, email) =>
+  request.headers.get("x-shipsite-qa-visit") !== null ||
+  request.headers.get("x-shipsite-qa") !== null ||
+  (typeof env.OWNER_ACCOUNT_EMAIL === "string" && env.OWNER_ACCOUNT_EMAIL.toLowerCase() === email) ||
+  /@shipsite\.(ai|dev)$/i.test(email) || /preview-tester@|qa@|example\.com$/i.test(email);
+const settled = () => new Date().toISOString();
+// access is read from the entitlement this request reserved, never the page or price.
+const accessOf = (ent) =>
+  ent.packRemaining > 0 || (ent.monthlyAllowance > 0 && ent.available > ent.packRemaining)
+    ? "paid" : "free";
+// Consent and opt-out: the site asks no consent (requiresConsent false), so a
+// visitor's own opt-out signal (Global Privacy Control, DNT, opt-out cookie)
+// is what keeps a job out of the measurement.
+const optedOut = (request) =>
+  request.headers.get("sec-gpc") === "1" || request.headers.get("dnt") === "1" ||
+  /(?:^|;\s*)analytics_opt_out=1/.test(request.headers.get("cookie") ?? "");
+const trialTaskProps = (env, request, email, ent, job) => ({
+  projectId: TRIAL_TASK_PROJECT,
+  jobId: job.id,
+  completedAt: settled(),
+  outcome: job.outcome,
+  access: job.access ?? accessOf(ent),
+  costMicros: null, // Replicate reports no per-prediction charge: unknown, never a price estimate
+  allowance: 0,     // the free tier's cloud limit per 30 days (Free is on-device only)
+  hit: false,       // the free cloud limit is 0: no account reaches it on this lane
+  coveredFrom: TRIAL_TASK_COVERED_FROM,
+  production: env.SHIPSITE_ENVIRONMENT === "production",
+  realVisitor: !isOwnUse(env, request, email),
+  probe: request.headers.get("x-shipsite-qa-visit") !== null || request.headers.get("x-shipsite-qa") !== null,
+  test: env.SHIPSITE_ENVIRONMENT !== "production",
+  sample: false,
+  analyticsAllowed: !optedOut(request),
+});
+
+// One row per logical job; no provider id means no job to account for.
+const settle = async (env, request, email, ent, jobId, outcome) =>
+  jobId ? recordTrialTask(env.DB, trialTaskProps(env, request, email, ent, { id: jobId, outcome })).catch(() => false) : false;
 
 const nowSec = () => Math.floor(Date.now() / 1000);
 const json = (body, status = 200) =>
@@ -75,11 +123,17 @@ async function runPrediction(env, model, input, deadlineMs) {
     if (!poll.ok) throw Object.assign(new Error(`replicate poll ${poll.status}`), { code: "provider_error" });
     pred = await poll.json().catch(() => pred);
   }
-  if (pred.status !== "succeeded" || !pred.output) {
+  if (pred.status === "succeeded" && pred.output) {
+    // The logical job is the provider's first prediction of this render.
+    const url = Array.isArray(pred.output) ? pred.output[0] : pred.output;
+    return { url: String(url), jobId: "render:" + pred.id };
+  }
+  {
     console.error("render/replicate", model, pred.status, String(pred.error ?? "").slice(0, 200));
     const err = Object.assign(new Error(String(pred.error ?? pred.status)), { code: "render_failed" });
     if (/flag|nsfw|censor|safety/i.test(String(pred.error ?? ""))) err.code = "content_flagged";
     else if (pred.status !== "succeeded") err.code = "render_timeout";
+    err.predictionId = pred.id; // the logical job's id, for the settlement row
     throw err;
   }
   return Array.isArray(pred.output) ? pred.output[pred.output.length - 1] : pred.output;
@@ -148,20 +202,26 @@ export async function handleCloudRender(request, env) {
   if (!env.REPLICATE_API_TOKEN) return json({ error: "replicate_not_connected" }, 503);
 
   let outputUrl;
+  let jobId = null;
   try {
-    outputUrl = await runPrediction(env, EDIT_MODEL, {
+    ({ url: outputUrl, jobId } = await runPrediction(env, EDIT_MODEL, {
       prompt: promptFor(style),
       image_input: image,
       aspect_ratio: "match_input_image",
       output_format: "jpg",
       safety_tolerance: 2,
-    }, EDIT_DEADLINE_MS);
+    }, EDIT_DEADLINE_MS));
     if (studio) {
       // The Studio tiers sell 1536px renders: upscale the edit chain's output.
       outputUrl = await runPrediction(env, UPSCALE_MODEL, { image: outputUrl, scale: 1.5, face_enhance: false }, UPSCALE_DEADLINE_MS);
     }
   } catch (e) {
     const code = String(e?.code ?? "render_failed");
+    // Settlement of a failed job: error, access = the entitlement reserved
+    // before the attempt. No provider id (never reached the provider) means
+    // no logical job to account: nothing is written rather than a guess.
+    jobId ??= e?.predictionId ? "render:" + e.predictionId : null;
+    await settle(env, request, email, ent, jobId, "error");
     return json({ error: code }, code === "content_flagged" ? 422 : 502);
   }
 
@@ -170,6 +230,8 @@ export async function handleCloudRender(request, env) {
     out = await fetchOutputDataUri(outputUrl);
   } catch (e) {
     console.error("render/output", String(e?.message ?? e).slice(0, 200));
+    // The provider succeeded but nothing usable was delivered: an error.
+    await settle(env, request, email, ent, jobId, "error");
     return json({ error: "render_failed" }, 502);
   }
 
@@ -187,6 +249,8 @@ export async function handleCloudRender(request, env) {
     stmts.push(env.DB.prepare("UPDATE plans SET images_remaining = MAX(0, images_remaining - 1), updated_at = ?3 WHERE buyer_email = ?1 AND tier = 'pack'").bind(email, now, now));
   }
   await env.DB.batch(stmts);
+  // Settlement of a usable delivery: ok, access = the entitlement consumed.
+  await settle(env, request, email, ent, jobId, "ok");
   const remaining = ent.available - 1;
   return json({
     image: out.uri,
