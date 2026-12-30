@@ -81,9 +81,7 @@ main :where(.ss-section p, .ss-section li) { max-inline-size: 60ch; }
 main :where(.ss-section h2, .ss-section h3, .ss-section h4) { max-inline-size: 40ch; }
 .hd-droptext { max-inline-size: 60ch; margin-inline: auto; }
 
-/* Plan columns hold a readable line: the cards sit two per row (one on a
-   narrow screen) instead of four thin columns. */
-.ss-plans { grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); }
+/* (Plan columns are the kit's .ss-plans rule: four offers in one row on a wide page.) */
 
 /* The restyle pipeline, drawn with the page's own tokens: the job's three
    stages in one glance above the step list. */

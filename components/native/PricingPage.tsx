@@ -48,14 +48,15 @@ const CARD_LOOK: Record<string, CardLook> = {
   "Credit pack": { product: "pack", amount: "$3.99", period: "once", unit: "$0.40 a cloud image", offer: "pack" },
 };
 
-/** The pricing page: the four kinds a buyer picks among (free, Pro, Studio,
- *  credit pack) as cards beside the billing toggle, the comparison table,
+/** The pricing page: the billing toggle and the four kinds a buyer picks among (free, Pro, Studio,
+ *  credit pack) as cards open the first screen under the title; the comparison table,
  * and the billing FAQ. Each paid card's call to action is its real checkout
  * link (one per tier, monthly and yearly alike; the billing toggle only swaps
  * which set shows); the featured Pro card wears the brass band and keeps the
  * page's only filled button; the free card carries none. */
 export default function PricingPage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
+  const planItems = content.sections.find((s) => s.id === "plans")?.items;
   const ctas = content.ctas as CheckoutCta[];
   const ctaFor = new Map<string, LaunchCta>();
   for (const c of ctas) {
@@ -79,10 +80,13 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
           {look.period ? <span className="ss-plan-period">{look.period}</span> : null}
         </p>
         {look.terms ? <p className="ss-plan-terms">{look.terms}</p> : null}
-        {look.unit ? <p className="ss-plan-unit">{look.unit}</p> : null}
-        <p>
-          <Rich text={item.body} />
-        </p>
+        <ul className="ss-plan-features">
+          {item.body.split(/(?<=[.?!])\s+/).map((sentence, i) => (
+            <li key={i}>
+              <Rich text={sentence} />
+            </li>
+          ))}
+        </ul>
         {cta ? (
           <p className="ss-plan-action">
             <a
@@ -104,34 +108,34 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
       <PayEvents />
       <Section level={1} id="top" className="ss-pricing-top" title={content.h1} lead={content.heroText}>
         <CheckoutErrorNotice t={t} />
+        {planItems?.length ? (
+          <div className="ss-plans-wrap hd-mat">
+            <fieldset className="ss-plan-periods">
+              <legend>{t.billingLegend}</legend>
+              <label>
+                <input type="radio" name="hd-billing" value="month" defaultChecked />
+                <span>{t.periodMonthly}</span>
+              </label>
+              <label>
+                <input type="radio" name="hd-billing" value="year" />
+                <span>{t.periodYearly}</span>
+                <span className="ss-plan-save">{t.billingSave}</span>
+              </label>
+            </fieldset>
+            <div className="ss-plans">
+              {planItems.map((it) => card({ title: it.title, body: it.body }))}
+            </div>
+            <p className="ss-plan-terms ss-launch-note" data-shipsite-launch-note="">
+              {t.checkoutLaunchNote}
+            </p>
+          </div>
+        ) : null}
       </Section>
       <Updated date={content.dateModified} />
       {content.sections.map((s: PageSection) => {
         if (s.id === "plans") {
           return (
-            <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
-              {s.items?.length ? (
-                <div className="ss-plans-wrap hd-mat">
-                  <fieldset className="ss-plan-periods">
-                    <legend>{t.billingLegend}</legend>
-                    <label>
-                      <input type="radio" name="hd-billing" value="month" defaultChecked />
-                      <span>{t.periodMonthly}</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="hd-billing" value="year" />
-                      <span>{t.periodYearly}</span>
-                      <span className="ss-plan-save">{t.billingSave}</span>
-                    </label>
-                  </fieldset>
-                  <div className="ss-plans">
-                    {s.items.map((it) => card({ title: it.title, body: it.body }))}
-                  </div>
-                  <p className="ss-plan-terms ss-launch-note" data-shipsite-launch-note="">
-                    {t.checkoutLaunchNote}
-                  </p>
-                </div>
-              ) : null}
+            <Section key={s.id} id="plans" title={s.title} lead={s.body}>
               {s.table ? (
                 <>
                   <div className="ss-scroll">
