@@ -135,7 +135,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
       {content.sections.map((s: PageSection) => {
         if (s.id === "plans") {
           return (
-            <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
+            <Section key={s.id} id="plans" title={s.title} lead={s.body}>
               {s.table ? (
                 <>
                   <div className="ss-scroll">
