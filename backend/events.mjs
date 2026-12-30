@@ -10,6 +10,7 @@ const SERVER_ONLY = new Set([
   "checkout_started", "checkout_completed", "purchase",
   "refund", "paid_task", "checkout_expired", "payment_failed",
   "checkout_signin_required",
+  "trial_task",
 ]);
 const MAX_EVENTS_PER_POST = 20;
 

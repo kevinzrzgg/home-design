@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-29 · 绝不再让站长手动试买或填订单号：设置页那张「亲自试买一次」是可选项，一律跳过；收款检查要么自动完成要么直接略过，不折返到站长。 — owner's words: "你要我试什么鬼？waffo都还没审核通过，你变傻了吗" — why: 站长看到站点设置里收款卡建议他亲自在预览试买一次并填订单号，非常恼火；正式收款开通必须平台自动完成，不能把验证步骤摊给站长。 (from dijiang:turn_d79d2305cf044630adbd)
 
 ## Never do
 _(none yet)_
