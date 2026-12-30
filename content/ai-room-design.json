@@ -1,7 +1,7 @@
 {
-  "title": "AI Home Design: How to Redesign Any Room with AI (Free Preview)",
-  "description": "AI home design, explained: how to redesign a room with AI using your own photo, with the free device-side preview on this site — no sign-up, nothing uploaded.",
-  "h1": "AI Home Design: Redesign Any Room with AI — Free Preview, On Your Own Device",
+  "title": "AI Home Design: How to Redesign Any Room with AI (Free, No Sign-Up)",
+  "description": "AI home design, explained: how to redesign any room with AI using your own photo. A free AI home design tool that runs on your own device — no sign-up, nothing uploaded.",
+  "h1": "AI Home Design: Redesign Any Room with AI — Free, On Your Own Device",
   "heroText": "AI home design means this: you upload a room photo, an AI model returns the same room redesigned in a style you picked, and you judge the redesign before spending money on furniture or renovation. This page walks you through doing exactly that with the free preview that runs right on this site. Cloud-based AI room redesign is coming soon; the free on-device preview works today.",
   "dateModified": "2026-12-24",
   "ctas": [
@@ -16,7 +16,12 @@
     }
   ],
   "sections": [
-    {
+      {
+        "id": "what-is-ai-home-design",
+        "title": "What is AI home design?",
+        "body": "AI home design is the use of an AI image model to restyle an existing room photograph: you give the tool a picture of your real room and a look you are considering, and it returns that same room rendered in the new style. Free AI home design tools like the [one on our homepage](/) do exactly this at no cost — add a photo, pick a style, and see the result without creating an account or paying anything. What they do not do is replace measurement or a contractor's quote: a render is a design direction, not a building plan. When to trust a result: trust it for color, furniture shapes, mood and overall direction, and check that windows, doors and built-ins stayed where your photo put them before you spend money on it. If the model has quietly moved the architecture, the render is not an answer worth acting on."
+      },
+      {
       "id": "what-it-is",
       "title": "What the preview actually does",
       "body": "You give the tool a photograph of a room you know — yours — and a style you are considering. The model studies the photo: where the windows are, where the sofa sits, how the light falls. It then returns the same room, same layout, same walls, restyled in the look you chose. The point is not a pretty picture of somebody else's home. The point is answering, on your own walls, the question you would otherwise settle with a credit card: does this style work here? Inspiration boards show you a style in a stranger's room. This shows it in yours, before you buy a single chair or call a contractor."
@@ -88,5 +93,10 @@
       "body": "The free, on-device preview is the whole product until you decide it isn't. When it is — a renovation deadline, a long list of rooms, simply a day when patience runs out — the same redesign will run for you in the cloud instead of on your device — what the paid plans will buy once they open with cloud renders launch. What those plans cost and what each includes lives on the [pricing page](/pricing/), where it can be kept current; this page won't repeat it. And if you are weighing this tool against cloud tools you have seen advertised, the [verified comparison](/about/) lays out the differences with sources, so you can choose on facts rather than on whichever ad you saw last."
     }
   ],
-  "faq": []
+  "faq": [
+    {
+      "question": "Is there a free AI home design tool?",
+      "answer": "Yes. AI home design free of uploads, accounts and fees is exactly what the [preview on our homepage](/) is: add a photo of your room, pick a style, and the redesign is generated right in your browser on your own device — the photo never leaves it, and there is nothing to sign up for. You can run it as many times as you like at no cost. Higher-resolution cloud rendering is planned and launches soon; the free on-device preview works today."
+    }
+  ]
 }
