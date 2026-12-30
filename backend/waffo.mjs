@@ -440,6 +440,9 @@ export async function handleCheckout(request, env, url, isPost) {
     const origin = new URL(request.url).origin;
     const successUrl = `${origin}/checkout/?order=${encodeURIComponent(orderId)}`;
     const base = {
+      // The store binding: without it the SDK creates the session on its
+      // sandbox store, and the buyer never reaches this site's own Waffo store.
+      storeId: cfg.storeId,
       productId,
       currency: "USD",
       successUrl,
