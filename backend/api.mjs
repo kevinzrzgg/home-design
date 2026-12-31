@@ -27,12 +27,24 @@ export async function handleApi(request, env, ctx) {
   if (route === "GET /api/auth/google/callback") return handleGoogleCallback(request, env);
   if (route === "GET /api/auth/me") {
     const user = await getSessionUser(env, request);
-    const plan = user ? await planForUser(env, request) : null;
-    return json({ user, tier: plan?.tier ?? "free", cloud_images_per_month: plan?.cloud_images_per_month ?? 0, pack_images_remaining: plan?.pack_images_remaining ?? null });
+    if (!user) return json({ signedIn: false, user: null, plan: "free", tier: "free", cloud_images_per_month: 0, pack_images_remaining: null }, 401);
+    const plan = await planForUser(env, request);
+    const tier = plan?.tier ?? "free";
+    return json({
+      signedIn: true,
+      user: { email: user.email, name: user.name ?? "", picture: user.picture ?? "" },
+      plan: tier,
+      subscription: tier === "pro" || tier === "pro-annual",
+      tier,
+      cloud_images_per_month: plan?.cloud_images_per_month ?? 0,
+      pack_images_remaining: plan?.pack_images_remaining ?? null,
+    });
   }
   if (route === "POST /api/auth/logout" || route === "GET /api/auth/logout") {
     await endSession(env, request);
-    return json({ ok: true }, 200, signOutHeaders());
+    const wantsJson = request.headers.get("x-requested-with") === "fetch" || !(request.headers.get("accept") ?? "").includes("text/html");
+    if (wantsJson) return json({ ok: true }, 200, signOutHeaders());
+    return new Response(null, { status: 303, headers: { location: "/", "cache-control": "no-store", ...signOutHeaders() } });
   }
 
   // Payments on Waffo, the owner's merchant of record. Only these five paths;

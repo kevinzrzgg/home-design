@@ -296,7 +296,7 @@ export async function grantPaid(env, args) {
   return Boolean(results?.[0]?.meta?.changes);
 }
 
-async function markRefunded(env, cfg, { providerOrderId, orderId, buyerEmail, tier }) {
+export async function markRefunded(env, cfg, { providerOrderId, orderId, buyerEmail, tier }) {
   if (!env.DB) return;
   const now = nowSec();
   const t = TIERS[tier];

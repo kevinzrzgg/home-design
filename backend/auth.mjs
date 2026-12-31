@@ -94,10 +94,27 @@ export function googleConfigured(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
+// Without any configured provider (no site Google client, no bound platform
+// bridge) sign-in is unavailable on this site — never a dead link: a browser
+// navigation is redirected back to where it started with auth_error, a fetch
+// gets the 409 JSON.
+export function signInUnavailable(request, returnTo = "/") {
+  const wantsJson = request.headers.get("x-requested-with") === "fetch" || !(request.headers.get("accept") ?? "").includes("text/html");
+  if (wantsJson) {
+    return new Response(JSON.stringify({ error: "sign_in_unavailable" }), {
+      status: 409,
+      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    });
+  }
+  const safe = safeReturn(returnTo);
+  const joiner = safe.includes("?") ? "&" : "?";
+  return redirect(`${safe}${joiner}auth_error=sign_in_unavailable`);
+}
+
 // GET /api/auth/google/start: sends the visitor to accounts.google.com with this
 // site's own client and its own /api/auth/google/callback, nothing else.
 export async function startGoogleAuth(request, env) {
-  if (!googleConfigured(env)) return json({ error: "google_auth_not_configured" }, 503);
+  if (!googleConfigured(env)) return signInUnavailable(request, new URL(request.url).searchParams.get("returnTo"));
   const url = new URL(request.url);
   const nonce = randomToken(16);
   const payload = bytesToB64url(new TextEncoder().encode(JSON.stringify({ n: nonce, r: safeReturn(url.searchParams.get("returnTo")), t: Date.now() })));
@@ -118,7 +135,7 @@ export async function startGoogleAuth(request, env) {
 // then creates the account row and the D1 session and returns to where the
 // visitor started.
 export async function handleGoogleCallback(request, env) {
-  if (!googleConfigured(env)) return json({ error: "google_auth_not_configured" }, 503);
+  if (!googleConfigured(env)) return signInUnavailable(request);
   const url = new URL(request.url);
   const oauthError = url.searchParams.get("error");
   const state = url.searchParams.get("state");
@@ -193,10 +210,23 @@ async function createSession(db, idClaims) {
 export async function getSessionUser(env, request) {
   const token = parseCookies(request.headers.get("Cookie"))[SESSION_COOKIE];
   if (!token || !env.DB) return null;
+  const hash = await sha256Hex(token);
   const row = await env.DB.prepare(
     "SELECT u.id, u.email, u.name, u.picture, s.expires_at FROM auth_sessions s JOIN auth_users u ON u.id = s.user_id WHERE s.token_hash = ?"
-  ).bind(await sha256Hex(token)).first();
-  if (!row) return null;
+  ).bind(hash).first();
+  if (!row) {
+    // The platform bridge's sessions (lib/shipsite-auth.mjs writes
+    // shipsite_sessions with the same SHA-256 hex token_hash of this cookie).
+    // Both tables keep their sessions valid; neither shadows the other.
+    let bridge = null;
+    try {
+      bridge = await env.DB.prepare("SELECT user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ?").bind(hash).first();
+    } catch { bridge = null; }
+    if (!bridge) return null;
+    if (String(bridge.expires_at) <= new Date().toISOString()) return null;
+    const email = String(bridge.user_email ?? "");
+    return { id: String(bridge.user_sub ?? email), email, name: "", picture: "" };
+  }
   if (String(row.expires_at) <= new Date().toISOString()) {
     await env.DB.prepare("DELETE FROM auth_sessions WHERE token_hash = ?").bind(await sha256Hex(token)).run();
     return null;
@@ -207,6 +237,8 @@ export async function getSessionUser(env, request) {
 export async function endSession(env, request) {
   const token = parseCookies(request.headers.get("Cookie"))[SESSION_COOKIE];
   if (token && env.DB) {
-    try { await env.DB.prepare("DELETE FROM auth_sessions WHERE token_hash = ?").bind(await sha256Hex(token)).run(); } catch { /* the cookie is cleared regardless */ }
+    const hash = await sha256Hex(token);
+    try { await env.DB.prepare("DELETE FROM auth_sessions WHERE token_hash = ?").bind(hash).run(); } catch { /* the cookie is cleared regardless */ }
+    try { await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(hash).run(); } catch { /* the bridge table may not exist yet */ }
   }
 }
