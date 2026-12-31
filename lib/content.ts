@@ -58,7 +58,7 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
-  items?: { title: string; body: string; price?: { amount: string; regular?: string; note?: string } }[];
+  items?: { title: string; body: string; /** Fine-print line: the plan's counts and formats, under the felt benefit. */ spec?: string; price?: { amount: string; regular?: string; note?: string } }[];
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;

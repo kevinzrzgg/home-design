@@ -1,8 +1,8 @@
 {
-  "title": "AI Home Design: How to Redesign Any Room with AI (Free Preview)",
-  "description": "AI home design, explained: how to redesign a room with AI using your own photo, with the free device-side preview on this site — no sign-up, nothing uploaded.",
-  "h1": "AI Home Design: Redesign Any Room with AI — Free Preview, On Your Own Device",
-  "heroText": "AI home design means this: you upload a room photo, an AI model returns the same room redesigned in a style you picked, and you judge the redesign before spending money on furniture or renovation. This page walks you through doing exactly that with the free preview that runs right on this site. Cloud-based AI room redesign is coming soon; the free on-device preview works today.",
+  "title": "AI Room Design: Preview a Redesigned Room Free",
+  "description": "See how AI room design works on your own room photo: preview a redesigned room free in your browser, no sign-up, in a step-by-step walkthrough.",
+  "h1": "AI Room Design: Preview Your Room's New Look, Free, On Your Own Device",
+  "heroText": "AI home design means this: you upload a room photo, an AI model returns the same room redesigned in a style you picked, and you judge the redesign before spending money on furniture or renovation. This page walks you through doing exactly that with the free preview that runs right on this site. Cloud-based AI room design is coming soon; the free on-device preview works today.",
   "dateModified": "2026-12-24",
   "ctas": [
     {
@@ -19,7 +19,7 @@
     {
       "id": "what-it-is",
       "title": "What the preview actually does",
-      "body": "You give the tool a photograph of a room you know — yours — and a style you are considering. The model studies the photo: where the windows are, where the sofa sits, how the light falls. It then returns the same room, same layout, same walls, restyled in the look you chose. The point is not a pretty picture of somebody else's home. The point is answering, on your own walls, the question you would otherwise settle with a credit card: does this style work here? Inspiration boards show you a style in a stranger's room. This shows it in yours, before you buy a single chair or call a contractor."
+      "body": "You give the tool a photograph of a room you know — yours — and a style you are considering. The model studies the photo: where the windows are, where the sofa sits, how the light falls. It then returns the same room, same layout, same walls, restyled in the look you chose. The point is not a pretty picture of somebody else's home. The point is answering, on your own walls, the question you would otherwise settle with a credit card: does this style work here? Inspiration boards show you a style in a stranger's room. This shows it in yours — which is the whole point of AI room design as a decision tool — before you buy a single chair or call a contractor."
     },
     {
       "id": "on-device",
@@ -83,10 +83,102 @@
       ]
     },
     {
+      "id": "limits",
+      "title": "What the preview does not do",
+      "body": "AI room design is easier to trust when you know the tool's edges before you lean on it. The free preview restyles the surfaces of the room in your photograph; it does not redraw the room's structure, and it is not a substitute for the drawings a builder or architect produces. Set against those edges, here is what it will honestly refuse to be.",
+      "items": [
+        {
+          "title": "It does not move walls, windows or doors",
+          "body": "Restyling changes color, material, furniture and mood; it keeps the room's bones where your photo put them. If your real question is \"what if this wall came down?\", that is renovation, and no styling preview answers it — ask a professional who can see the structure."
+        },
+        {
+          "title": "It answers for the angle you shot, not the whole room",
+          "body": "The model works from the one photograph you give it. A corner it never saw is a corner it cannot redesign, so judge the view in your picture, not the rooms beyond the doorway."
+        },
+        {
+          "title": "It is a decision aid, not a print",
+          "body": "The preview is sized for your screen and made for deciding: palette, furniture shape, overall direction. It is not a high-resolution render to hand a contractor, frame on a wall or drop into a listing."
+        },
+        {
+          "title": "Your screen decides the colors",
+          "body": "Every monitor renders color its own way. Before you buy paint matched to a preview, compare a physical sample against your wall in daylight; the preview narrows the choice, the swatch confirms it."
+        },
+        {
+          "title": "Small text and patterns can come back garbled",
+          "body": "Generative models are weakest on fine detail: printed titles on book spines, narrow stripes, intricate tile. Treat odd artifacts there as a known limit of the technique, not a sign your photo was wrong."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "If a run goes wrong",
+      "body": "Most rough AI room design runs trace back to one of five causes, and each has a fix you can try in a minute. Work down the list before concluding the tool is broken — in practice the photo, the browser tab or the wait is to blame far more often than the model.",
+      "items": [
+        {
+          "title": "The progress bar crawls or seems frozen",
+          "body": "The first run fetches the model weights — several gigabytes — before anything renders. Keep the tab in the foreground, check your connection, and give it the estimated time; background tabs can be throttled by the browser. If nothing has moved for many minutes, reload the page and start again; the download resumes from where the cache left it."
+        },
+        {
+          "title": "The result looks dull, muddy or washed out",
+          "body": "That is usually the photograph, not the AI room design model. A dark room, a glare patch on a glossy surface, or a shot taken into a bright window starves the model of light to work with. Re-shoot with the lamps on or in daylight, hold the camera steady, and avoid framing a bare window in the middle of the shot."
+        },
+        {
+          "title": "The room comes back bent or stretched",
+          "body": "Steep angles confuse a model that learned mostly from eye-level rooms. Shoot straight-on from standing height, the way you actually see the space, rather than leaning over furniture or tilting up at the ceiling."
+        },
+        {
+          "title": "The style barely changed anything",
+          "body": "Some pairs are closer than they sound, and a subtle run on a subtle photo can look like nothing happened. Pick a style with a stronger, named palette from the style guide, or run the same photo a second time and compare the two outputs side by side."
+        },
+        {
+          "title": "The photo will not load",
+          "body": "Check the format first: a plain JPEG or PNG works, while some phone-specific formats and very large files may not. Converting or slightly shrinking the picture before adding it takes seconds and usually solves it."
+        }
+      ]
+    },
+    {
+      "id": "free-versus-cloud",
+      "title": "The free preview and the coming cloud renders, side by side",
+      "body": "The same AI room design job — a room photo restyled — can run in two places, and the trade between them is the whole story of this product. The table is factual and current: nothing in the right-hand column can be bought or used today, and each cell there describes what the paid plans are planned to add when cloud renders launch. Where a fact belongs to pricing, the pricing page keeps it.",
+      "table": {
+        "caption": "Free on-device preview today versus planned cloud renders (not yet available)",
+        "columns": ["", "Free preview (today)", "Cloud renders (planned)"],
+        "rows": [
+          { "cells": ["Where the work runs", "On your own device, in the browser", "On a hosted server, no model download"] },
+          { "cells": ["Your photo", "Never leaves your device", "Is uploaded to run the render"] },
+          { "cells": ["Before the first result", "A large model download, once", "Nothing — the wait is the render itself"] },
+          { "cells": ["Wait per run", "Minutes, set by your machine", "Typically far shorter, set by a queue"] },
+          { "cells": ["Output", "Screen-sized, for deciding", "High-resolution, for sharing and print"] },
+          { "cells": ["Price", "Free, no sign-up", "Paid — the pricing page lists the plans"] }
+        ]
+      }
+    },
+    {
       "id": "when-free-is-enough",
       "title": "If the wait is the problem",
       "body": "The free, on-device preview is the whole product until you decide it isn't. When it is — a renovation deadline, a long list of rooms, simply a day when patience runs out — the same redesign will run for you in the cloud instead of on your device — what the paid plans will buy once they open with cloud renders launch. What those plans cost and what each includes lives on the [pricing page](/pricing/), where it can be kept current; this page won't repeat it. And if you are weighing this tool against cloud tools you have seen advertised, the [verified comparison](/about/) lays out the differences with sources, so you can choose on facts rather than on whichever ad you saw last."
     }
   ],
-  "faq": []
+  "faq": [
+    {
+      "question": "Is my photo really never uploaded?",
+      "answer": "Not by the free preview. The model that restyles your room runs inside your browser, on your own machine, so the picture stays in your device's memory the whole time. You can verify it yourself: load the homepage, let the model finish its setup, disconnect from the network, and run a preview — it still works, because nothing needs a server. Cloud renders, when they launch, are the exception: those upload your photo by design, and the [privacy page](/privacy/) explains how an upload is handled."
+    },
+    {
+      "question": "Do I need an account to try it?",
+      "answer": "No. The free AI room design preview has no sign-up, no sign-in and no daily count; you open the tool, add a photo, pick a style and wait. An account only becomes relevant if you later buy a paid plan for cloud renders, and buying is not possible yet."
+    },
+    {
+      "question": "Will it work on my phone or tablet?",
+      "answer": "Modern mobile browsers can run the AI room design preview, but the first-run model download and the generation itself are heavy, and a phone with little free memory may slow down or close the tab. A desktop or laptop is the comfortable way to start; once a device has downloaded the model, later runs on that device are much lighter."
+    },
+    {
+      "question": "Why does my preview look softer than AI room images I see online?",
+      "answer": "Most AI room design images posted online come from big cloud models with far more compute to spend per picture. A model that fits in a browser trades some sharpness for privacy and zero cost. The planned cloud renders exist to close that gap in resolution and polish — until they launch, the free preview is the honest ceiling of what runs locally."
+    },
+    {
+      "question": "Can I show the preview to my family, landlord or clients?",
+      "answer": "On screen, yes — it is your photo and your screen. What it is not, yet, is a polished deliverable: the free preview is screen-sized and made for deciding. Higher-resolution, watermark-free outputs for client work are part of what the paid plans are planned to offer once cloud renders launch."
+    }
+  ]
 }

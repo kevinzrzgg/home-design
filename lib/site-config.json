@@ -313,10 +313,11 @@
       "path": "/ai-room-design/",
       "contentKey": "ai-room-design",
       "role": "guide",
-      "title": "AI Room Design: Redesign Any Room with AI (Free Preview)",
-      "description": "AI home design, explained: how to redesign a room with AI using your own photo, with the free device-side preview on this site — no sign-up, nothing uploaded.",
+      "title": "AI Room Design: Preview a Redesigned Room Free",
+      "description": "See how AI room design works on your own room photo: preview a redesigned room free in your browser, no sign-up, in a step-by-step walkthrough.",
       "index": true,
       "navLabel": "AI Room Design Guide",
+      "h1": "AI Room Design: Preview Your Room's New Look, Free, On Your Own Device",
       "lastModified": "2026-12-24",
       "canonical": "/ai-room-design/"
     }
