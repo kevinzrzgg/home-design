@@ -65,7 +65,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
     }
   }
 
-  const card = (item: { title: string; body: string }) => {
+  const card = (item: { title: string; body: string; spec?: string }) => {
     const dash = item.title.indexOf(" — ");
     const name = dash === -1 ? item.title : item.title.slice(0, dash);
     const look = CARD_LOOK[name];
@@ -87,6 +87,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
             </li>
           ))}
         </ul>
+        {item.spec ? <p className="ss-plan-terms">{item.spec}</p> : null}
         {cta ? (
           <p className="ss-plan-action">
             <a
@@ -123,7 +124,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
               </label>
             </fieldset>
             <div className="ss-plans">
-              {planItems.map((it) => card({ title: it.title, body: it.body }))}
+              {planItems.map((it) => card({ title: it.title, body: it.body, spec: it.spec }))}
             </div>
             <p className="ss-plan-terms ss-launch-note" data-shipsite-launch-note="">
               {t.checkoutLaunchNote}
