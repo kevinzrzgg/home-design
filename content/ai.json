@@ -1,0 +1,181 @@
+{
+  "title": "Free AI Home Design Tools Compared: Privacy, Accounts, Pricing",
+  "description": "Compare free AI home design tools on privacy, accounts and pricing: try the on-device preview first, then choose with facts checked on each competitor's own pages.",
+  "dateModified": "2026-12-30",
+  "h1": "Free AI home design tools, compared before you pick one",
+  "heroText": "You want a free AI home design tool that is actually free, and you would rather compare the main options than trust an ad. This page checks the claims that matter — where your photo goes, whether an account is required, how each tool starts charging — against each competitor's own live pages, and pairs them with a preview you can reproduce on this site in about a minute.",
+  "ctas": [
+    { "label": "Try the free on-device preview", "href": "/", "primary": true },
+    { "label": "Jump to the comparison tables", "href": "#privacy-account" }
+  ],
+  "sections": [
+    {
+      "id": "what-to-check",
+      "title": "What to look for first in a free AI home design tool",
+      "body": "Every 'free' AI room design tool gives you something before it asks for something. Five checks separate the genuinely free from the funnel, and none of them takes more than a minute. Run them on any tool you are considering — including this one.",
+      "items": [
+        {
+          "title": "Where your photo goes",
+          "body": "The dividing line in this category. A tool that renders in your browser keeps the photo on your device; a tool that renders on a server uploads it. Both can be legitimate, but only the first can claim your photo never leaves your machine — and you can test that claim by disconnecting from the network."
+        },
+        {
+          "title": "Whether an account comes first",
+          "body": "Some tools restyle a photo before asking who you are; others put sign-in in front of the first result. An account requirement is not just friction: it ties your photo to an identity before you have seen anything, and it is usually the door to a paid plan."
+        },
+        {
+          "title": "What the free part actually covers",
+          "body": "'Free' can mean unlimited local previews, a handful of cloud generations, or a trial with a card already on file. Check what happens on the second photo, not the first: the first result is the bait, the second is the meter."
+        },
+        {
+          "title": "What the download gives you",
+          "body": "Try the download before you invest time. A screen-sized image with a corner watermark is fine for deciding and useless for showing; a full-size, watermark-free file is a result you can act on."
+        },
+        {
+          "title": "How the free part ends",
+          "body": "Read the pricing page before you sign up, and skim the refund and cancellation terms while you are there. Tools differ most in exactly the paragraph nobody reads on day one."
+        }
+      ]
+    },
+    {
+      "id": "try-the-tool",
+      "title": "Try this site's on-device free preview first",
+      "body": "Before comparing anything on paper, reproduce the claim. The home page tool restyles your own room photo in your browser: no account, no upload, no watermark on the comparison you download. Because the render runs on your device, you can prove the privacy claim yourself — load the page once, then go offline and run a preview; it still works, because nothing is sent anywhere.",
+      "steps": [
+        {
+          "title": "Add a room photo",
+          "body": "Open [the home page](/) and drop in a JPG, PNG or WebP shot of your room, taken straight-on with the lamps on. Nothing uploads; the file is read by your browser."
+        },
+        {
+          "title": "Pick one of the four styles",
+          "body": "Warm Modern, Minimalist, Scandinavian or Industrial. The preview applies on this device and takes seconds to a couple of minutes, depending on your machine."
+        },
+        {
+          "title": "Drag the before-and-after",
+          "body": "The result shows your own photo before and after the style pass, with a comparison slider you can move to inspect exactly what changed."
+        },
+        {
+          "title": "Download the pair",
+          "body": "The comparison downloads without a watermark. If you like the direction, repeat it with another style; the whole loop is free and can be repeated as often as you like."
+        }
+      ]
+    },
+    {
+      "id": "privacy-account",
+      "title": "Comparison: privacy and whether an account is needed",
+      "body": "This is where the tools genuinely differ, and it is the comparison no ranking page settles for you. Each claim below was read on that tool's own live page on 30 December 2026; where a claim is this site's, the section above shows how to verify it yourself.",
+      "table": {
+        "caption": "Privacy and account requirements, checked 30 December 2026",
+        "columns": ["", "Home Design (this site)", "RoomGPT", "Interior AI"],
+        "lastCheckedAt": "2026-12-30",
+        "rows": [
+          { "cells": ["Account before the first result", "No", "Yes — the hosted app sits behind its own authentication", "Yes — email or Google sign-in before the studio opens"] },
+          { "cells": ["Where your photo is processed", "In your browser, on your device", "On RoomGPT's servers", "On Interior AI's servers"] },
+          { "cells": ["Who your photo is tied to", "No one — nothing is uploaded", "An account, before generating", "An account, before generating"] },
+          { "cells": ["What the free path gives", "All four styles, repeatable, watermark-free download", "A first look behind sign-in; the project's own open-source README calls roomgpt.io a paid SaaS with auth and payments", "Access to the studio after sign-up, with paid tiers beyond"] }
+        ]
+      }
+    },
+    {
+      "id": "pricing-models",
+      "title": "Comparison: how charging starts, and the traps to spot",
+      "body": "None of the established tools runs on goodwill; the question is what the free part is for. Where a price is quoted below, it was read on the tool's own page on 30 December 2026 — prices change, so treat every figure as a snapshot and re-check the tool's own pricing page before you decide. This site's own prices live on [the pricing page](/pricing/) and are not repeated here.",
+      "table": {
+        "caption": "Pricing models, read on each tool's own pages on 30 December 2026",
+        "columns": ["Tool", "How charging starts", "What the free part is for"],
+        "lastCheckedAt": "2026-12-30",
+        "rows": [
+          { "cells": ["Home Design", "Not charging yet: paid cloud renders are launch-gated, so there is no buy button today", "The free on-device preview is the product, not a trial"] },
+          { "cells": ["RoomGPT", "Paid plans sold at checkout; its homepage ran a 'FLASH60' code for 60% off all plans when checked", "A taste of redesigned rooms behind sign-in, ahead of a paid plan"] },
+          { "cells": ["Interior AI", "A subscription with a payment card in play at sign-up; an in-tool upsell quoted 'Upgrade to Premium for just $60 more a month', and a yearly plan is pitched as 6+ months free", "A look inside the studio after sign-up, before paid limits bind"] }
+        ]
+      },
+      "items": [
+        {
+          "title": "The trial that converts itself",
+          "body": "A free trial that takes a card first will bill you when the trial ends unless you cancel — and some tools say up front that refunds are not offered. Interior AI's own FAQ states it 'cannot offer refunds' because of the GPU cost of generating images. If you start such a trial, put the renewal date in your calendar the day you sign up."
+        },
+        {
+          "title": "The credit meter",
+          "body": "Some tools charge per generation instead of per month. That looks cheap for one room and gets expensive fast when you compare four styles across three rooms. Work out the real cost per photo before you commit, and prefer a tool that lets you preview without spending first."
+        },
+        {
+          "title": "The watermark wall",
+          "body": "The result looks free until you press download, and the saved file carries a watermark or a shrunken resolution. That is deliberate: the free tier shows you the idea and sells you the usable file. Judge a tool by its download, not by its preview."
+        }
+      ]
+    },
+    {
+      "id": "styles",
+      "title": "What each of the four styles changes (real before-and-after)",
+      "body": "Honesty first: the free preview on this site is a colour and light pass over your own photo, not a furniture rebuild. It re-grades the image — warmth, brightness, contrast, saturation — so you can judge which direction suits your room before anyone spends money. That is the point of a preview that runs free on your own device. The table says exactly what each style does to the picture; the before-and-after pair in the tool is the proof. Once cloud renders launch, the paid render will go further and rebuild walls, furniture and decor in HD.",
+      "table": {
+        "caption": "The four preview styles: what changes in the photo",
+        "columns": ["Style", "What the free preview changes", "Best for judging"],
+        "rows": [
+          { "cells": ["Warm Modern", "Shifts the colour mix warm, and raises contrast and saturation a step, so wood tones and fabrics read richer and cosier", "Whether warmer, livelier rooms suit your space"] },
+          { "cells": ["Minimalist", "Cools the cast slightly, brightens and mutes the saturation, which empties the look and calms busy colour", "Whether a quieter, less decorated room appeals"] },
+          { "cells": ["Scandinavian", "The brightest pass: near-neutral contrast with light, airy tones", "Whether more light and paler surfaces would help a dark room"] },
+          { "cells": ["Industrial", "Darkens the image, raises contrast the most and mutes colour toward grey with a cooler cast", "Whether a moodier, rawer look fits the room"] }
+        ]
+      }
+    },
+    {
+      "id": "verify-free",
+      "title": "How to check whether a 'free' tool is actually free",
+      "body": "Ten minutes, five checks, and you will know more about a tool than most of its reviews tell you.",
+      "steps": [
+        {
+          "title": "Read the pricing page before signing up",
+          "body": "You are looking for the shape, not the number: subscription, credits, or a trial that turns into a bill. If the free tier has no page of its own, that is an answer."
+        },
+        {
+          "title": "Try the free path before making an account",
+          "body": "If a tool demands sign-in before showing you anything, weigh that as part of the price. Prefer tools that let you see a result first."
+        },
+        {
+          "title": "Upload a photo you would not mind public",
+          "body": "For a cloud tool, treat every upload as leaving your device. Use a photo without anything you would not show a stranger, and check the privacy policy for where uploads go and how long they are kept."
+        },
+        {
+          "title": "Press download on the first result",
+          "body": "Check the resolution and the watermark before you spend an hour comparing styles. The download is the deliverable; the preview is the advertisement."
+        },
+        {
+          "title": "Find the cancellation and refund terms",
+          "body": "Search the FAQ for 'refund' and 'cancel' before you pay. What a tool says there is what applies when you want out."
+        }
+      ]
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Take your own room photo back to the tool",
+      "body": "The comparison only matters if it ends in a result on your own walls. Open [the home page](/), add a photo of your room, and run two styles against each other — Warm Modern against Industrial gives you the widest swing. The whole loop is free, needs no account, and keeps your photo on your device; [the step-by-step room design guide](/ai-room-design/) covers what to do when a result comes back dull or bent. And if you later want the HD rebuild, [the pricing page](/pricing/) lists what the paid plans will add once cloud renders launch."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the free preview on this site really free?",
+      "answer": "Yes, and free in the strict sense: no account, no card, no watermark, no generation limit, and the photo is processed on your device rather than uploaded. The paid part of this site — HD cloud renders — does not exist yet, so there is nothing to buy today."
+    },
+    {
+      "question": "Why do the other tools need an account first?",
+      "answer": "Mainly because they render on their own servers and sell plans: an account ties generations to a customer. That model can produce stronger, higher-resolution results than a browser can, but it also means your photo is uploaded and your use is metered."
+    },
+    {
+      "question": "Where does my photo go with each tool compared here?",
+      "answer": "With this site's free preview, nowhere — it is processed in your browser. RoomGPT and Interior AI are cloud services: your photo is uploaded to their servers to be rendered, which is what their own privacy policies cover."
+    },
+    {
+      "question": "Are the competitor details on this page up to date?",
+      "answer": "They were read on each tool's own pages on 30 December 2026, and the date sits next to each claim. Prices and tiers change often, so before you decide, open the tool's own pricing page and confirm what you are about to rely on."
+    },
+    {
+      "question": "What is the difference between the free preview and the paid cloud render?",
+      "answer": "The free preview re-colours your own photo in your browser; it does not add or move furniture. The planned cloud render will rebuild walls, furniture and decor from your photo in high resolution, and it is paid. Until cloud renders launch, there is no way to buy anything on this site."
+    },
+    {
+      "question": "Which style should I try first?",
+      "answer": "Whichever you already lean toward, then its opposite. Warm Modern and Industrial sit at opposite ends of warmth and contrast, so trying both first shows you the widest range; Minimalist and Scandinavian fill in the middle."
+    }
+  ]
+}
