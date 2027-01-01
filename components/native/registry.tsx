@@ -8,6 +8,7 @@ import ContactPage from "./ContactPage";
 import CheckoutPage from "./CheckoutPage";
 import InnerPage from "./InnerPage";
 import AiRoomDesignPage from "./AiRoomDesignPage";
+import AiToolsComparedPage from "./AiToolsComparedPage";
 
 export type NativeRouteProps = {
   route: Route;
@@ -28,4 +29,5 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/acceptable-use/": InnerPage,
   "/help/": InnerPage,
   "/ai-room-design/": AiRoomDesignPage,
+  "/ai/": AiToolsComparedPage,
 };

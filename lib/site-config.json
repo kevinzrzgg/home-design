@@ -320,6 +320,18 @@
       "h1": "AI Room Design: Preview Your Room's New Look, Free, On Your Own Device",
       "lastModified": "2026-12-24",
       "canonical": "/ai-room-design/"
+    },
+    {
+      "path": "/ai/",
+      "contentKey": "ai",
+      "role": "guide",
+      "title": "Free AI Home Design Tools Compared: Privacy, Accounts, Pricing",
+      "description": "Compare free AI home design tools on privacy, accounts and pricing: try the on-device preview first, then choose with facts checked on each competitor's own pages.",
+      "index": true,
+      "navLabel": "Free AI Tools Compared",
+      "h1": "Free AI home design tools, compared before you pick one",
+      "lastModified": "2026-12-30",
+      "canonical": "/ai/"
     }
   ],
   "nav": [
@@ -334,6 +346,10 @@
     {
       "label": "AI Room Design Guide",
       "href": "/ai-room-design/"
+    },
+    {
+      "label": "Free AI Tools Compared",
+      "href": "/ai/"
     }
   ],
   "navGroups": [],
@@ -1171,6 +1187,10 @@
         {
           "label": "AI Room Design Guide",
           "href": "/ai-room-design/"
+        },
+        {
+          "label": "Free AI Tools Compared",
+          "href": "/ai/"
         }
       ]
     },

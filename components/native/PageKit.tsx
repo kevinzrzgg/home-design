@@ -68,9 +68,9 @@ export function Sections({ sections, tail }: { sections: PageSection[]; tail?: (
   );
 }
 
-export function Faqs({ faq }: { faq?: { question: string; answer: string }[] }) {
+export function Faqs({ faq, title = "Questions" }: { faq?: { question: string; answer: string }[]; title?: string }) {
   if (!faq?.length) return null;
-  return <Section id="faq" title="Questions"><Faq items={faq.map((f): FaqEntry => ({ question: f.question, answer: <Rich text={f.answer} /> }))} /></Section>;
+  return <Section id="faq" title={title}><Faq items={faq.map((f): FaqEntry => ({ question: f.question, answer: <Rich text={f.answer} /> }))} /></Section>;
 }
 
 /** The "Last updated" line, shared by every page that carries a dateModified. */
@@ -93,7 +93,7 @@ export function Updated({ date }: { date?: string }) {
 }
 
 /** A plain inner page: hero (h1, heroText, ctas), its sections, its FAQ. */
-export function SimplePage({ content, config, path }: { content: PageContent; config: SiteConfig; path?: string }) {
+export function SimplePage({ content, config, path, faqTitle }: { content: PageContent; config: SiteConfig; path?: string; faqTitle?: string }) {
   return (
     <Chrome config={config} path={path}>
       <Section level={1} id="top" className="ss-page-hero" title={content.h1} lead={content.heroText}>
@@ -101,7 +101,7 @@ export function SimplePage({ content, config, path }: { content: PageContent; co
       </Section>
       <Updated date={content.dateModified} />
       <Sections sections={content.sections} />
-      <Faqs faq={content.faq} />
+      <Faqs faq={content.faq} title={faqTitle} />
     </Chrome>
   );
 }
