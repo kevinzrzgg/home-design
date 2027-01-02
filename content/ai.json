@@ -3,7 +3,7 @@
   "description": "Compare free AI home design tools on privacy, accounts and pricing: try the on-device preview first, then choose with facts checked on each competitor's own pages.",
   "dateModified": "2026-12-30",
   "h1": "Free AI home design tools, compared before you pick one",
-  "heroText": "You want a free AI home design tool that is actually free, and you would rather compare the main options than trust an ad. This page checks the claims that matter — where your photo goes, whether an account is required, how each tool starts charging — against each competitor's own live pages, and pairs them with a preview you can reproduce on this site in about a minute.",
+  "heroText": "You want a free AI home design tool that is actually free, and you would rather compare the main options than trust an ad. This page checks the claims that matter — where your photo goes, whether an account is required, how each tool starts charging — against each competitor's own live pages, and pairs them with a preview you can reproduce on this site in about a minute. If you would rather see one full run spelled out first, the [ai room design](/ai-room-design/) guide on this site walks the same photo-to-result loop one step at a time.",
   "ctas": [
     { "label": "Try the free on-device preview", "href": "/", "primary": true },
     { "label": "Jump to the comparison tables", "href": "#privacy-account" }
